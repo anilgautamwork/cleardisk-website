@@ -692,3 +692,18 @@ The full live HTTP suite against a clean archive of 848cce3 passed 189 HTML rout
 The owner's report observed at 10:05:43 UTC recorded 17 arrival events, 6 download requests, 1 finished-transfer event and 0 checkouts for the complete UTC day November 20. These are aggregate events, not distinct people, installations or sales. The request/completion difference does not identify individual outcomes or prove a delivery problem. Both download HEAD checks succeeded. Verification used the excluded ClearDisk-QA user agent and did not download the binary.
 
 No source/test changes, fresh primary-source review, visual check, deployment or indexing observation today. The November 20 full production check remains 189 HTML routes passed; today's seven checks are only a sample. Unit/lint/typecheck/build were not rerun for this documentation-only entry. Six local guide corrections and queued recommendations remain unpublished, with desktop/narrow review outstanding under the recorded browser-origin denial. No denied browser access was retried or bypassed. Their prior local test counts do not validate the current combined source after subsequent additions. Preserve those drafts, the unrelated audit edit and .impeccable. Next daily review November 22.
+
+
+## November 22 — verification before the weekly measurement
+
+**Kept:** /operation-not-permitted-terminal-mac and /private-var-folders-mac. Both return 200, index/follow and self-canonicals; their sitemap dates remain October 9 and November 7. No editorial change was justified by this delivery check. Historical loss figures and primary-source check dates remain unchanged. The next complete-window Search Console comparison is November 23; use only complete equal-length windows available then. No indexing or recovery inference from HTTP responses.
+
+Separate work advanced production to source a9a72d7 and Worker 9d445af6-b26e-4bf7-8ccd-7f3c055d00d2, created November 21 at 13:20 UTC and serving 100%. It includes technical SEO changes and the preceding processes/WindowServer guide work. /mac-processes-explained and /dasd-high-cpu-memory-mac returned 200 with self-canonicals and index/follow; both have November 21 sitemap dates. The sitemap contains 186 URLs. This run did not create or editorially audit those additions, and made no production change.
+
+Nine sample checks passed across the four guide routes, sitemap, download alias HEAD, versioned 2.2.1 (14) archive HEAD and both anonymous analytics routes. Analytics returned 401 with private/no-store and noindex. Download verification used HEAD, and all checks used the excluded ClearDisk-QA user agent. No archive checksum was recomputed.
+
+The owner report observed at 10:37:12 UTC recorded 28 arrival events, 2 download requests, 1 finished-transfer event and 0 checkouts for the complete UTC day November 21. These are events, not distinct visitors, installs or sales. Aggregate requests and completions cannot identify individual download outcomes.
+
+The six local corrections, queued recommendations, unrelated audit edit and .impeccable remain preserved. No application/test edits, new primary-source research, unit/lint/typecheck/build run, visual review or deployment today. The recorded browser-origin denial still leaves desktop/narrow review outstanding; no denied access was retried or bypassed. Previous draft test counts do not validate the source added since then. Next daily and weekly review November 23.
+
+The full live HTTP suite against a clean archive of a9a72d7 passed 191 HTML routes and the metadata, schema, related-link, 404, sitemap, robots and asset checks under Node 22.23.4. No persistent HTTP failure was observed in this pass. These results validate delivery only.
