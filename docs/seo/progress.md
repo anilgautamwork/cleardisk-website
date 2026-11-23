@@ -1167,3 +1167,8 @@ Web impressions went from 24 to 10 and clicks from 2 to 0 across October 31–No
 ## November 19 — delivery verification and Homebrew follow-up
 
 Kept Steam storage guidance and queued a Homebrew inventory summary correction: a Brewfile records packages, not an entire setup backup. No new guide or source edit from this run. Verified the separate November 19 release at 5acf6f9 with 189 live HTTP routes, 184 sitemap URLs, working download HEAD routes and protected analytics. Pending drafts and their visual-review requirement are preserved. [Evidence, primary sources and next review](recovery-review.md#november-19--homebrew-inventory-follow-up-and-release-reconciliation).
+
+
+## November 23 — weekly search evidence and Xcode archive follow-up
+
+Authenticated Web comparison: **19 impressions and 0 clicks for November 15–21**, versus **12 impressions and 0 clicks for November 8–14**. The two visible query rows remain branded. This small increase does not establish recovery. /xcode-xip-file-mac gained one impression; its query is not exposed. Apple's Xcode 27.3 Beta 2 notes confirm an .aea distribution change, so a scoped format note is queued for the existing XIP guide. Kept Recovery coverage; no duplicate article, source edit or publication. Six live delivery checks passed, including download HEAD and anonymous analytics protection. Sitemap remains 186 URLs. Next weekly review November 30. [Full evidence, proposed paragraph and verification limits](monday-publishing.md#november-23--complete-weekly-comparison-and-xcode-archive-follow-up).

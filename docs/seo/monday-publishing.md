@@ -110,3 +110,44 @@ Both visible query rows are included above, alongside selected page rows from th
 **Keep the Recovery guide.** A public search for the Mac recovery partition and whether to delete it led to Apple's Recovery and Disk Utility instructions. The existing guide already gives startup steps for both chip families, a way to confirm the utilities opened, two read-only disk listings, and guidance to keep Recovery when freeing space. A second article would repeat those steps. The USB guide already has a pending correction for the duplicate track names readers see on media players. Homebrew installation, package inventory and cleaner comparisons also have dedicated routes. The November 9 Keyword Planner estimates retain their original observation date. This week's query rows supply no new nonbrand topic to publish. [Apple’s Recovery guide](https://support.apple.com/guide/mac-help/macos-recovery-a-mac-apple-silicon-mchl82829c17/mac)
 
 **Publication and checks.** Zero public URLs changed. The existing Worker d5fc9998-c0e7-4b84-b77e-d58f76c3b328 serves 100% of production. Four live page checks passed for the homepage, Recovery, snapshots and USB guides, each with HTTP 200, a matching canonical and index/follow. The sitemap returned 177 URLs. November 15's clean production registry passed 182 live HTTP route checks. Only the two review logs changed today, so there was no new unit, lint, typecheck, build or visual run. The earlier free-space, cache, Photos and USB drafts still await desktop and narrow preview. Indexing was not separately inspected. Next Monday review November 23. Compare the next complete weeks and revisit any nonbrand question that the existing pages leave unanswered.
+
+
+## November 23 — complete weekly comparison and Xcode archive follow-up
+
+Authenticated Search Console Web data, observed November 23 at approximately 05:35 UTC, compares **November 15–21 with November 8–14**. Both are complete seven-day windows, verified in the date dialog. The active Google account was Anil Gautam, anilgautamwork@gmail.com, the dot-equivalent of the owner's requested Gmail profile. All countries and devices were included; no query filter was applied. Search Console reported its latest update four hours earlier.
+
+| Metric | November 8–14 | November 15–21 |
+| --- | ---: | ---: |
+| Impressions | 12 | 19 |
+| Clicks | 0 | 0 |
+| CTR | 0% | 0% |
+| Average position | 18.6 | 7.2 |
+
+The later week averaged 2.7 impressions a day, below the owner's target of 100. Seven additional impressions and a different aggregate average position do not establish recovery, explain a ranking change, or measure the effect of any particular publication.
+
+The following are all visible rows: two query rows and four page rows. These are separate dimensions, not query-to-page mappings.
+
+| Row | Earlier impressions | Later impressions | Clicks in each window |
+| --- | ---: | ---: | ---: |
+| Query: cleardisk | 7 | 13 | 0 |
+| Query: clear disk | 1 | 0 | 0 |
+| Page: / | 11 | 15 | 0 |
+| Page: /download | 0 | 2 | 0 |
+| Page: /xcode-xip-file-mac | 0 | 1 | 0 |
+| Page: /mac-recovery-partition | 1 | 1 | 0 |
+
+The query table does not expose a nonbrand query for either guide. Its rows do not sum to site totals because Google omits anonymized queries. No keyword volume or ranking estimate is inferred from these impressions. Earlier Keyword Planner estimates retain their original observation dates. [Google's report-total explanation](https://support.google.com/webmasters/answer/17010575)
+
+**Chosen intent: opening an Xcode download and deciding whether to keep its installer archive.** The existing /xcode-xip-file-mac guide already covers this, so a new article would duplicate its purpose. Free public search surfaced an archive-format change; the primary check then confirmed it in [Apple's Xcode 27.3 Beta 2 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes), under Xcode AEA. Apple's public [DocC JSON](https://developer.apple.com/tutorials/data/documentation/xcode-release-notes/xcode-27_3-release-notes.json) was retrieved directly on November 23 and identifies the notes as Beta 2. Apple describes .aea distribution and the archiveutil extractXcodeAEA command, and identifies 27.3 as the final Xcode release supporting .xip. This is a beta-release statement, not evidence that every current Xcode download has changed format.
+
+**Keep the existing XIP guide; queue an update.** Suggested paragraph for its expansion section:
+
+> Check the file extension before opening an Xcode download. These xip steps apply to .xip files. Apple's Xcode 27.3 beta notes also describe .aea downloads and name archiveutil extractXcodeAEA for command-line extraction. Follow the instructions for the version you downloaded. Apple says 27.3 will be the last Xcode release to support .xip; older .xip archives still need the steps below.
+
+Before publication, verify the current release notes again and confirm the command's full syntax from Apple's documentation. This run did not execute it, download Xcode, or test .aea extraction. Do not present this paragraph as a tested installation procedure or add an invented full command. The existing .xip cleanup guidance remains useful for older downloads. **Keep /mac-recovery-partition**: the November 16 review found its practical steps already cover the observed intent; one further impression supplies no new unanswered question. No consolidation proposed.
+
+**Publication and validation.** Zero public URLs changed; no new guide, source edit, deployment or indexing request. Production remains source a9a72d7 on Worker 9d445af6-b26e-4bf7-8ccd-7f3c055d00d2 at 100%, as verified earlier this run. Six fresh delivery checks passed: both guide pages return 200 with self-canonicals and index/follow; the sitemap returns 186 URLs with both guide dates still September 24; the public download answers HEAD with 200; anonymous /analytics and /api/analytics return 401 with private/no-store and noindex/nofollow. Checks used ClearDisk-QA and no binary GET. November 22's full clean-production HTTP suite remains 191 routes passed; today's six checks are a sample, not a new full suite.
+
+The private aggregate report recorded **4 arrival events, 0 download requests, 0 finished-transfer events and 1 checkout event** for complete UTC November 22. These are events, not unique visitors, installs or sales; a checkout event does not establish a payment. No credential or individual record was saved.
+
+Only review documentation changed. No new unit, lint, typecheck, build or desktop/narrow visual result is claimed. Six existing source corrections remain unpublished, and their earlier test counts predate later source additions. The prior local-origin approval denial still leaves the required visual review unresolved; no denied origin was retried or bypassed. Today's approved native Chrome inspection was limited to Search Console. Preserve those drafts and unrelated audit/.impeccable changes. The Xcode paragraph is a queued recommendation, not a seventh edited guide. Next weekly review **November 30**: refresh equal complete windows, recheck the beta-format source, and finish the pending validation before publication. Google indexing and recovery remain unverified.
