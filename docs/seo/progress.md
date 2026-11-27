@@ -1177,3 +1177,8 @@ Authenticated Web comparison: **19 impressions and 0 clicks for November 15–21
 ## November 23 — two safety-summary regressions corrected locally
 
 A November 7 edit reintroduced overbroad advice in the Terminal permissions and private-var introductions. Confirmed the live copy and Apple sources, then aligned both summaries/descriptions with their more careful body guidance. **Unpublished:** desktop/narrow review remains incomplete under the recorded browser approval rejection. The current combined drafts pass **59 unit tests, zero failures/skips/cancelled/todo**, lint, typecheck, 188 snapshot pairs and **191 local HTTP SEO routes**. Seven production sample checks pass; no deployment or indexing claim. Eight guide corrections now await visual review. [Changes, primary sources, exact preview links and limits](recovery-review.md#november-23--daily-review-found-two-introduction-regressions).
+
+
+## November 27 — separate deployment verified
+
+Verified GitHub source 1d344be and Worker df83643a-3dc8-4cd9-bbe1-fff8ad035b0c from separate work. All 191 live HTTP SEO routes pass, with download delivery and private analytics protection intact. The original eight guide drafts remain local; reconcile them with the new renderer and overlapping free-space changes before further testing/publication. No source edit or deployment by this review. [Evidence and next review](recovery-review.md#november-27--separate-release-reconciled-pending-corrections-retained).
