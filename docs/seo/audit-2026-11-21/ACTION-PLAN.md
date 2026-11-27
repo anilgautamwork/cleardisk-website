@@ -96,4 +96,4 @@ From the audit of 2026-11-21 (health score 70/100). Full findings: [FULL-AUDIT-R
 - **Fixed:** `/pricing` now shows a "Buy ClearDisk · $10 once" button and a download link in the first screen, and carries SoftwareApplication + Offer markup.
 - **Fixed:** homepage FAQ answers are in the served HTML (closed accordion panels use `hidden="until-found"`), so the FAQPage markup matches the page.
 - **Not a defect:** the two `omnistaging.omnigroup.com/omnidisksweeper` links on `/daisydisk-alternative` are where The Omni Group hosts OmniDiskSweeper builds. Left unchanged.
-- **Open:** Cloudflare still returns 403 to PerplexityBot and the training crawlers; robots.txt is unchanged until that policy is decided.
+- **Fixed:** Cloudflare Security > Settings > AI Crawler and Agent access policies: Training changed from "Disallow" to "Allow (do not block)" (owner's choice: allow all AI crawlers). PerplexityBot, GPTBot, ClaudeBot, CCBot, Amazonbot, Bytespider and cohere-ai user agents now get 200. Search was already "Allow"; Agents stays "Block on pages with ads" (the site has none). robots.txt already allows everything, so it is unchanged.
