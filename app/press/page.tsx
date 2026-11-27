@@ -2,7 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowDownToLine, Mail } from 'lucide-react';
 import { Header, Footer } from '@/components/brand';
-import { pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+import { pageMetadata, webPageSchema } from '@/lib/seo';
 import './press.css';
 
 export const metadata = pageMetadata(
@@ -97,8 +98,7 @@ export default function Press() {
               <dd>
                 File scans stay on your Mac. License activation and software
                 updates use the network, as does an optional Apple speed test;
-                files and scan results are not
-                uploaded.
+                files and scan results are not uploaded.
               </dd>
             </div>
             <div>
@@ -281,6 +281,7 @@ export default function Press() {
         </section>
       </main>
       <Footer />
+      <JsonLd data={webPageSchema('/press', 'Press kit', metadata)} />
     </>
   );
 }

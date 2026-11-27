@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Header, Footer, DownloadButton } from '@/components/brand';
 import { JsonLd } from '@/components/json-ld';
-import { pageMetadata, softwareSchema } from '@/lib/seo';
+import { pageMetadata, softwareSchema, webPageSchema } from '@/lib/seo';
 import { visitorPrice } from '@/lib/visitor-price';
 export const metadata = pageMetadata(
   'ClearDisk Pricing: $10 Once, No Subscription',
@@ -114,6 +114,7 @@ export default async function Pricing() {
       </main>
       <Footer />
       <JsonLd data={softwareSchema} />
+      <JsonLd data={webPageSchema('/pricing', 'Pricing', metadata)} />
     </>
   );
 }

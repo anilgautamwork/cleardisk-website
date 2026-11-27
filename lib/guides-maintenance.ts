@@ -137,8 +137,14 @@ export const maintenanceGuides: Guide[] = [
           'The whole Mac feels slow: check CPU and memory pressure first. Deleting caches can make the next launch slower while files rebuild.',
         ],
         links: [
-          { label: 'Check why your Mac is running slowly', href: '/mac-running-slow-low-storage' },
-          { label: 'Find large files before choosing cleanup', href: '/find-large-files-on-mac' },
+          {
+            label: 'Check why your Mac is running slowly',
+            href: '/mac-running-slow-low-storage',
+          },
+          {
+            label: 'Find large files before choosing cleanup',
+            href: '/find-large-files-on-mac',
+          },
         ],
       },
       {
@@ -201,9 +207,18 @@ export const maintenanceGuides: Guide[] = [
           'ClearDisk can help locate large files and measured cache groups after a scan. Its menu-bar storage review opens the main app to inspect results; it does not delete from the menu. Review each path and the scan’s scope before choosing licensed cleanup. You can also follow the app’s own free cleanup controls.',
         ],
         links: [
-          { label: 'Browser-specific steps, including Firefox', href: '/clear-browser-cache-mac' },
-          { label: 'ClearDisk’s cache and large-file review', href: '/features#storage-review' },
-          { label: 'Why storage may not update after deletion', href: '/mac-storage-not-updating-after-deleting-files' },
+          {
+            label: 'Browser-specific steps, including Firefox',
+            href: '/clear-browser-cache-mac',
+          },
+          {
+            label: 'ClearDisk’s cache and large-file review',
+            href: '/features#storage-review',
+          },
+          {
+            label: 'Why storage may not update after deletion',
+            href: '/mac-storage-not-updating-after-deleting-files',
+          },
         ],
       },
     ],
@@ -233,7 +248,10 @@ export const maintenanceGuides: Guide[] = [
     ],
     sources: [
       settings,
-      { label: 'Google: what Chrome browsing-data controls delete', url: 'https://support.google.com/chrome/answer/2392709?co=GENIE.Platform%3DDesktop&hl=en' },
+      {
+        label: 'Google: what Chrome browsing-data controls delete',
+        url: 'https://support.google.com/chrome/answer/2392709?co=GENIE.Platform%3DDesktop&hl=en',
+      },
       {
         label: 'Apple: manage cookies and website data in Safari',
         url: 'https://support.apple.com/en-gb/guide/safari/sfri11471/mac',
@@ -770,7 +788,8 @@ export const maintenanceGuides: Guide[] = [
         code: ['df -h / /System/Volumes/Data'],
         links: [
           {
-            label: 'Looking for the Linux free command on Mac? Use vm_stat and top',
+            label:
+              'Looking for the Linux free command on Mac? Use vm_stat and top',
             href: '/free-command-on-mac',
           },
         ],
@@ -984,15 +1003,74 @@ export const maintenanceGuides: Guide[] = [
         paragraphs: [
           'We checked the makers’ pages on September 26, 2026. We make ClearDisk and have not run a side-by-side performance test. The notes below describe each app’s purpose and payment boundary.',
         ],
-        items: [
-          'macOS Storage settings & Finder (Built in): Free tier = 100% free | One-time option = Included with macOS | System Data scan = Category total only | App uninstaller = Drag to Trash | Menu-bar monitor = No.',
-          'ClearDisk (macOS 15+): Free tier = Unlimited storage scans, System Data breakdown, Why Slow & iCloud diagnostics | One-time option = $10 once (3 Macs, no subscription) | System Data scan = Named groups (Safe / Review / Leave it) | App uninstaller = Blocks unsafe Application Support removal | Menu-bar monitor = Yes (CPU, RAM, disk & top apps).',
-          'AppCleaner (FreeMacSoft): Free tier = 100% free | One-time option = Free | System Data scan = No | App uninstaller = Yes (finds related Library files) | Menu-bar monitor = No.',
-          'OmniDiskSweeper (The Omni Group): Free tier = 100% free | One-time option = Free | System Data scan = Folder size list (with permissions) | App uninstaller = No | Menu-bar monitor = No.',
-          'GrandPerspective (SourceForge): Free tier = Free on SourceForge (paid on Mac App Store) | One-time option = Yes | System Data scan = Visual treemap of files | App uninstaller = No | Menu-bar monitor = No.',
-          'OnyX (Titanium Software): Free tier = 100% free | One-time option = Free | System Data scan = Maintenance & cache tasks (no treemap) | App uninstaller = No | Menu-bar monitor = No.',
-          'CleanMyMac (MacPaw): Free tier = Limited trial | One-time option = Subscription or one-time edition | System Data scan = System Junk module | App uninstaller = Yes | Menu-bar monitor = Yes.',
-        ],
+        table: {
+          head: [
+            'App',
+            'Free tier',
+            'One-time option',
+            'System Data scan',
+            'App uninstaller',
+            'Menu-bar monitor',
+          ],
+          rows: [
+            [
+              'macOS Storage settings & Finder (built in)',
+              '100% free',
+              'Included with macOS',
+              'Category total only',
+              'Drag to Trash',
+              'No',
+            ],
+            [
+              'ClearDisk (macOS 15+)',
+              'Unlimited storage scans, System Data breakdown, Why Slow & iCloud diagnostics',
+              '$10 once (3 Macs, no subscription)',
+              'Named groups (Safe / Review / Leave it)',
+              'Blocks unsafe Application Support removal',
+              'Yes (CPU, RAM, disk & top apps)',
+            ],
+            [
+              'AppCleaner (FreeMacSoft)',
+              '100% free',
+              'Free',
+              'No',
+              'Yes (finds related Library files)',
+              'No',
+            ],
+            [
+              'OmniDiskSweeper (The Omni Group)',
+              '100% free',
+              'Free',
+              'Folder size list (with permissions)',
+              'No',
+              'No',
+            ],
+            [
+              'GrandPerspective (SourceForge)',
+              'Free on SourceForge (paid on Mac App Store)',
+              'Yes',
+              'Visual treemap of files',
+              'No',
+              'No',
+            ],
+            [
+              'OnyX (Titanium Software)',
+              '100% free',
+              'Free',
+              'Maintenance & cache tasks (no treemap)',
+              'No',
+              'No',
+            ],
+            [
+              'CleanMyMac (MacPaw)',
+              'Limited trial',
+              'Subscription or one-time edition',
+              'System Junk module',
+              'Yes',
+              'Yes',
+            ],
+          ],
+        },
         links: [
           {
             label: 'ClearDisk Mac cleaner',
@@ -2001,9 +2079,7 @@ export const maintenanceGuides: Guide[] = [
           'A disposable test on macOS 27.0.1 returned 2.0M for an ExampleApp folder, 128K for a hidden subfolder and 2.1M for their parent. An empty folder returned 0B; a missing path returned an error. Those are fixture results, not installed-app measurements or recoverable-space estimates.',
           'Some app support data can appear in System Data. Apple defines that category as files that do not fit a more specific category; it is not a direct measurement of this folder. Compare the folder sizes you can read instead of assuming they explain the entire total.',
         ],
-        code: [
-          'du -h -d 1 "$HOME/Library/Application Support"',
-        ],
+        code: ['du -h -d 1 "$HOME/Library/Application Support"'],
       },
       {
         id: 'what-grows-and-why',
@@ -2047,7 +2123,7 @@ export const maintenanceGuides: Guide[] = [
       },
       {
         q: "What's usually taking up space in Application Support?",
-        a: "There is no fixed largest category. Measure the folders you can read, identify their owning apps and check those apps for downloaded content or saved projects. A database or profile can hold work you still need; its size alone does not make it safe to remove.",
+        a: 'There is no fixed largest category. Measure the folders you can read, identify their owning apps and check those apps for downloaded content or saved projects. A database or profile can hold work you still need; its size alone does not make it safe to remove.',
       },
       {
         q: 'Can ClearDisk delete files in Application Support for me?',
@@ -2063,7 +2139,8 @@ export const maintenanceGuides: Guide[] = [
     ],
     sources: [
       {
-        label: 'Apple Developer: macOS Library directory conventions (archived)',
+        label:
+          'Apple Developer: macOS Library directory conventions (archived)',
         url: 'https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/MacOSXDirectories/MacOSXDirectories.html',
       },
       {

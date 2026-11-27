@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Header, Footer } from '@/components/brand';
-import { pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+import { pageMetadata, webPageSchema } from '@/lib/seo';
 export const metadata = pageMetadata(
   'ClearDisk support — scans, licenses and refunds',
   'Get help with ClearDisk installation, disk scanning, iCloud Doctor, license activation and refunds. Recover your key or contact the ClearDisk team.',
@@ -87,6 +88,7 @@ export default function Support() {
         </div>
       </main>
       <Footer />
+      <JsonLd data={webPageSchema('/support', 'Support', metadata)} />
     </>
   );
 }

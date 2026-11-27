@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Header, Footer } from '@/components/brand';
 import { faqTopics } from '@/lib/faqs';
-import { pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+import { pageMetadata, webPageSchema } from '@/lib/seo';
 export const metadata = pageMetadata(
   'Mac storage FAQ — ClearDisk',
   'Short answers to the questions people ask about System Data, a full Mac, caches, uninstalling apps, backups and cloud drives, and ClearDisk itself.',
@@ -49,6 +50,7 @@ export default function Faq() {
         </p>
       </main>
       <Footer />
+      <JsonLd data={webPageSchema('/faq', 'FAQ', metadata)} />
     </>
   );
 }

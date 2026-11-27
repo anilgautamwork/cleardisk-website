@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Header, Footer } from '@/components/brand';
 import { blogPosts } from '@/lib/blog';
-import { pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+import { pageMetadata, webPageSchema } from '@/lib/seo';
 
 export const metadata = pageMetadata(
   'ClearDisk Blog — Make room for what matters',
@@ -63,6 +64,7 @@ export default function Blog() {
         </p>
       </main>
       <Footer />
+      <JsonLd data={webPageSchema('/blog', 'Blog', metadata)} />
     </>
   );
 }

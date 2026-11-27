@@ -30,6 +30,47 @@ export const serpGapGuides: Guide[] = [
           'OmniDiskSweeper still runs on modern Macs and remains one of the quickest ways to sort folders from largest to smallest in Miller columns. Most people look for an alternative for three practical reasons: they want a visual treemap or sunburst chart instead of nested text columns, they want safer Trash-first review (OmniDiskSweeper’s Destroy button deletes items immediately without going through Trash), or they want System Data and purgeable APFS space explained alongside raw folder sizes.',
           'Before installing any disk analyzer on macOS 15 or later, grant it Full Disk Access under System Settings → Privacy & Security → Full Disk Access so it can read ~/Library, Mail, Messages, and container folders rather than silently undercounting gigabytes.',
         ],
+        table: {
+          head: ['Tool', 'View style', 'Price', 'Best for'],
+          rows: [
+            [
+              'GrandPerspective',
+              'Proportional rectangular treemap',
+              'Free open source (optional paid Mac App Store build)',
+              'Spotting giant single files visually at zero cost',
+            ],
+            [
+              'ClearDisk',
+              'Interactive visual treemap + categorized System Data & Dev Junk lists',
+              'Free scan and storage map; $10 one-time license for in-app cleanup',
+              'Visual disk mapping plus Trash-first review and guidance on ~/Library folders',
+            ],
+            [
+              'DaisyDisk',
+              'Multi-level interactive sunburst ring chart',
+              '$9.99 one-time license (free trial to scan)',
+              'Fast, polished visual exploration on Apple silicon',
+            ],
+            [
+              'Disk Inventory X',
+              'Side-by-side folder list + file-type colored treemap',
+              'Free (open source)',
+              'Moving from OmniDiskSweeper’s list view to a free visual map beside it',
+            ],
+            [
+              'ncdu',
+              'Keyboard-driven text list with size bars in Terminal',
+              'Free open source via Homebrew',
+              'Developers and power users who prefer Terminal speed over GUI charts',
+            ],
+            [
+              'Built-in macOS Storage settings',
+              'Native category breakdown',
+              'Free, built in',
+              'A quick category check with zero installs',
+            ],
+          ],
+        },
         items: [
           'Want a free open-source visual treemap: GrandPerspective.',
           'Want a modern treemap + System Data safety labels + Trash-first review: ClearDisk (free scan, $10 one-time cleanup).',
@@ -54,7 +95,8 @@ export const serpGapGuides: Guide[] = [
       },
       {
         id: 'cleardisk',
-        title: 'Pick 2: ClearDisk (best modern treemap with safety labels and Trash-first cleanup)',
+        title:
+          'Pick 2: ClearDisk (best modern treemap with safety labels and Trash-first cleanup)',
         paragraphs: [
           'ClearDisk combines a native macOS treemap storage map with categorized System Data, Dev Junk (Xcode, Docker, Homebrew, npm), Large Files, and iCloud Doctor diagnostics. Unlike OmniDiskSweeper’s immediate Destroy button, ClearDisk separates free scanning from a review dialog that defaults to Move to Trash and labels System Data groups Safe, Review, or Leave it.',
           'Scanning and browsing the storage map are completely free on macOS 15 or later (Apple silicon and Intel); unlocking in-app cleanup costs $10 once with no subscription.',
@@ -74,11 +116,13 @@ export const serpGapGuides: Guide[] = [
         ],
         links: [
           {
-            label: 'Compare ClearDisk with DaisyDisk and 5 other visual analyzers',
+            label:
+              'Compare ClearDisk with DaisyDisk and 5 other visual analyzers',
             href: '/daisydisk-alternative',
           },
           {
-            label: 'See ClearDisk pricing and what is included in the free scan',
+            label:
+              'See ClearDisk pricing and what is included in the free scan',
             href: '/pricing',
           },
         ],
@@ -134,7 +178,8 @@ export const serpGapGuides: Guide[] = [
       },
       {
         id: 'macos-storage',
-        title: 'Pick 6: Built-in macOS Storage settings (best zero-install check)',
+        title:
+          'Pick 6: Built-in macOS Storage settings (best zero-install check)',
         paragraphs: [
           'Open Apple menu → System Settings → General → Storage to see Apple’s native breakdown across Applications, Documents, Photos, Developer, macOS, and System Data. Clicking the info (i) button beside Documents opens a Large Files tab you can sort and delete without installing any third-party app.',
           'Trade-off: Apple’s Storage panel does not let you browse inside System Data or drill down into arbitrary ~/Library folders the way OmniDiskSweeper or a dedicated analyzer does.',
@@ -145,7 +190,8 @@ export const serpGapGuides: Guide[] = [
             href: '/how-to-check-storage-on-mac',
           },
           {
-            label: 'What is System Data on Mac and how to inspect what is inside',
+            label:
+              'What is System Data on Mac and how to inspect what is inside',
             href: '/what-is-system-data-on-mac',
           },
         ],
@@ -289,14 +335,16 @@ export const serpGapGuides: Guide[] = [
       },
       {
         id: 'how-long-it-takes',
-        title: '4. How long Spotlight reindexing takes (and how to check progress)',
+        title:
+          '4. How long Spotlight reindexing takes (and how to check progress)',
         paragraphs: [
           'There is no fixed duration: Apple notes a full pass can take hours or even days depending on how much data sits on your SSD. Modern macOS also extracts text (OCR) from images and scanned PDFs and classifies photo content, which takes far longer than plain filenames. Keep your Mac awake, plugged into power, and connected to Wi-Fi or Ethernet so it finishes sooner.',
           'Watch out for a misleading progress bar: Apple notes an indexing indicator may appear at the top of the Spotlight window, yet Oakley found that bar only covers the phase when search is unavailable—heavy background indexing often continues after it vanishes. To see whether indexing is truly still running, open Activity Monitor → CPU tab and look for mds, mds_stores, and mdworker (on Apple silicon, these run mostly on efficiency cores so they rarely bog down normal work).',
         ],
         links: [
           {
-            label: 'mds_stores staying high for days? Fix Spotlight high CPU on Mac',
+            label:
+              'mds_stores staying high for days? Fix Spotlight high CPU on Mac',
             href: '/mds-stores-high-cpu-mac',
           },
           {
@@ -333,7 +381,8 @@ export const serpGapGuides: Guide[] = [
             href: '/disk-utility-first-aid-mac',
           },
           {
-            label: 'What is System Data on Mac and where the bigger culprits live',
+            label:
+              'What is System Data on Mac and where the bigger culprits live',
             href: '/what-is-system-data-on-mac',
           },
         ],
@@ -374,19 +423,23 @@ export const serpGapGuides: Guide[] = [
     ],
     sources: [
       {
-        label: 'Apple Support: rebuild the Spotlight index on your Mac (102321)',
+        label:
+          'Apple Support: rebuild the Spotlight index on your Mac (102321)',
         url: 'https://support.apple.com/en-us/102321',
       },
       {
-        label: 'Apple Mac User Guide: change permissions for files, folders, or disks on Mac',
+        label:
+          'Apple Mac User Guide: change permissions for files, folders, or disks on Mac',
         url: 'https://support.apple.com/guide/mac-help/mchlp1203/mac',
       },
       {
-        label: 'The Eclectic Light Company (Howard Oakley): when and how to rebuild Spotlight indexes',
+        label:
+          'The Eclectic Light Company (Howard Oakley): when and how to rebuild Spotlight indexes',
         url: 'https://eclecticlight.co/2024/11/19/when-and-how-to-rebuild-spotlight-indexes/',
       },
       {
-        label: 'The Eclectic Light Company (Howard Oakley): in the background — Spotlight indexing (2026)',
+        label:
+          'The Eclectic Light Company (Howard Oakley): in the background — Spotlight indexing (2026)',
         url: 'https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/',
       },
       {
@@ -422,7 +475,8 @@ export const serpGapGuides: Guide[] = [
       },
       {
         id: 'measure-first',
-        title: '1. Measure WindowServer CPU and GPU History before changing anything',
+        title:
+          '1. Measure WindowServer CPU and GPU History before changing anything',
         paragraphs: [
           'Write down your baseline first. Every fix below is a controlled test: change one setting, wait 30 seconds, and keep the change only when both Activity Monitor’s number and the lag actually improve.',
         ],
@@ -467,14 +521,16 @@ export const serpGapGuides: Guide[] = [
         ],
         links: [
           {
-            label: 'Change where macOS saves screenshots so your Desktop stays clutter-free',
+            label:
+              'Change where macOS saves screenshots so your Desktop stays clutter-free',
             href: '/change-screenshot-location-mac',
           },
         ],
       },
       {
         id: 'check-external-displays',
-        title: '4. Check external monitors, scaling, refresh rate, and Adobe 4K bugs (Fixes 5–8)',
+        title:
+          '4. Check external monitors, scaling, refresh rate, and Adobe 4K bugs (Fixes 5–8)',
         paragraphs: [
           'External 4K and 5K displays are among the single biggest WindowServer loads because each screen requires its own composited framebuffer, and non-native scaled resolutions force macOS to render an oversized image and downscale every frame.',
           'Known Adobe issue: since macOS 26, Photoshop and Illustrator users on 4K/5K external monitors have reported extreme WindowServer GPU load even with no document open—tracked across Adobe’s community bug threads into macOS 27 Golden Gate (with Illustrator beta fixes rolling out). Keep Adobe apps updated before tearing apart macOS display settings.',
@@ -494,11 +550,13 @@ export const serpGapGuides: Guide[] = [
         ],
         links: [
           {
-            label: 'Mac slow after a macOS update? What settles on its own vs what to fix',
+            label:
+              'Mac slow after a macOS update? What settles on its own vs what to fix',
             href: '/mac-slow-after-macos-update',
           },
           {
-            label: 'Mac background processes explained (distnoted, kernel_task, dasd & more)',
+            label:
+              'Mac background processes explained (distnoted, kernel_task, dasd & more)',
             href: '/mac-processes-explained',
           },
         ],
@@ -512,7 +570,8 @@ export const serpGapGuides: Guide[] = [
         ],
         links: [
           {
-            label: 'Understand Mac swap memory and Memory Pressure in Activity Monitor',
+            label:
+              'Understand Mac swap memory and Memory Pressure in Activity Monitor',
             href: '/mac-swap-memory',
           },
           {
@@ -566,7 +625,8 @@ export const serpGapGuides: Guide[] = [
     ],
     sources: [
       {
-        label: 'The Eclectic Light Company (Howard Oakley): Explainer — WindowServer',
+        label:
+          'The Eclectic Light Company (Howard Oakley): Explainer — WindowServer',
         url: 'https://eclecticlight.co/2025/12/13/explainer-windowserver-2/',
       },
       {
@@ -574,11 +634,13 @@ export const serpGapGuides: Guide[] = [
         url: 'https://support.apple.com/en-us/116946',
       },
       {
-        label: 'Apple Support: change Display settings for accessibility (Reduce transparency)',
+        label:
+          'Apple Support: change Display settings for accessibility (Reduce transparency)',
         url: 'https://support.apple.com/guide/mac-help/change-display-settings-for-accessibility-unac089/mac',
       },
       {
-        label: 'Adobe Community: macOS 26/27 Photoshop high WindowServer GPU usage on 4K displays',
+        label:
+          'Adobe Community: macOS 26/27 Photoshop high WindowServer GPU usage on 4K displays',
         url: 'https://community.adobe.com/bug-reports-711/p-macos26-photoshop-v27-5-later-extremely-high-gpu-usage-from-the-windowserver-process-1558221/index3.html',
       },
       {
@@ -604,7 +666,8 @@ export const serpGapGuides: Guide[] = [
     sections: [
       {
         id: 'why-outlook-bloats-system-data',
-        title: 'Why Outlook for Mac bloats System Data (and which method to pick)',
+        title:
+          'Why Outlook for Mac bloats System Data (and which method to pick)',
         paragraphs: [
           'Microsoft Outlook does not store its cached mail and attachments inside Apple Mail’s folder. Instead, Outlook writes its profile database and local caches inside ~/Library/Group Containers/UBF8T346G9.Office/Outlook and ~/Library/Caches/com.microsoft.Outlook—locations macOS counts under System Data rather than Mail.',
           'Pick the method below that matches your goal: Method 1 or Method 2 for broken sync, missing emails, or stale autocomplete in a cloud mailbox (Exchange, Microsoft 365, Gmail, IMAP), and Method 3/4 when Outlook is consuming 10 GB to 50 GB+ of disk space.',
@@ -616,7 +679,8 @@ export const serpGapGuides: Guide[] = [
         ],
         links: [
           {
-            label: 'Apple Mail taking up space instead? How to shrink Mail storage on Mac',
+            label:
+              'Apple Mail taking up space instead? How to shrink Mail storage on Mac',
             href: '/mail-taking-up-space-on-mac',
           },
           {
@@ -627,7 +691,8 @@ export const serpGapGuides: Guide[] = [
       },
       {
         id: 'new-outlook-reset-account',
-        title: '1. Reset the account in New Outlook for Mac (Microsoft’s official method)',
+        title:
+          '1. Reset the account in New Outlook for Mac (Microsoft’s official method)',
         paragraphs: [
           'In the current “New Outlook” for Mac, Microsoft replaced per-folder Empty Cache with Reset Account. Resetting discards local cached copies of your cloud mailbox and re-downloads fresh headers and messages from your server without deleting anything stored on Exchange, Microsoft 365, or Gmail.',
         ],
@@ -664,7 +729,8 @@ export const serpGapGuides: Guide[] = [
       },
       {
         id: 'manual-cache-cleanup',
-        title: '4. Manually clear Outlook cache files in Finder (with data-loss safeguards)',
+        title:
+          '4. Manually clear Outlook cache files in Finder (with data-loss safeguards)',
         paragraphs: [
           'If Outlook’s cache directory is bloated or resetting inside the app fails, quit Outlook completely (Command + Q) before touching any file inside ~/Library. Always check whether you store local-only mail under “On My Computer” before clearing profile folders—local-only folders do not live on a mail server and must be exported (.olm) or backed up with Time Machine first.',
         ],
@@ -726,11 +792,13 @@ export const serpGapGuides: Guide[] = [
     ],
     sources: [
       {
-        label: 'Microsoft Support: clear the cache in Outlook for Mac (Empty Cache & Reset Account)',
+        label:
+          'Microsoft Support: clear the cache in Outlook for Mac (Empty Cache & Reset Account)',
         url: 'https://support.microsoft.com/en-us/office/clear-the-cache-in-outlook-for-mac-6f230dfa-7f12-4606-bb1a-55ee19087033',
       },
       {
-        label: 'Microsoft Support: manage profiles or identities in Outlook for Mac',
+        label:
+          'Microsoft Support: manage profiles or identities in Outlook for Mac',
         url: 'https://support.microsoft.com/en-us/office/manage-profiles-or-identities-in-outlook-for-mac-fed2a955-74df-4a24-bef6-78a426958c4c',
       },
       {
@@ -766,7 +834,8 @@ export const serpGapGuides: Guide[] = [
         ],
         links: [
           {
-            label: 'Where third-party login items and launch agents live on Mac',
+            label:
+              'Where third-party login items and launch agents live on Mac',
             href: '/remove-background-items-mac',
           },
         ],
@@ -815,7 +884,8 @@ export const serpGapGuides: Guide[] = [
             href: '/windowserver-high-cpu-mac',
           },
           {
-            label: 'mds_stores high CPU on Mac & how to reindex Spotlight safely',
+            label:
+              'mds_stores high CPU on Mac & how to reindex Spotlight safely',
             href: '/mds-stores-high-cpu-mac',
           },
           {
@@ -830,7 +900,8 @@ export const serpGapGuides: Guide[] = [
       },
       {
         id: 'processes-looked-up-by-name',
-        title: 'Processes people look up by name: distnoted, coresymbolicationd, dyld, bird, oahd, logd',
+        title:
+          'Processes people look up by name: distnoted, coresymbolicationd, dyld, bird, oahd, logd',
         paragraphs: [
           'distnoted is macOS’s distributed notification server, broadcasting small system events (“network changed,” “file saved”) between apps—you will normally see multiple copies (for each user, root, and _windowserver alongside WindowServer). If one copy spikes, check its User column and quit recently opened apps one at a time, or restart.',
           'coresymbolicationd manages the OS library symbol cache at /System/Library/Caches/com.apple.coresymbolicationd/ so crash logs show readable function names. Usually a few hundred MB, it has been reported growing to 7 GB or even 33 GB on Macs with repeated crashes or heavy Xcode use. Do not delete that system folder manually—boot into Safe Mode once to clear system caches cleanly, and check Console → Crash Reports if it fills back up.',
@@ -838,11 +909,13 @@ export const serpGapGuides: Guide[] = [
         ],
         links: [
           {
-            label: 'Remove unused iOS simulators to stop update_dyld_sim_shared_cache churn',
+            label:
+              'Remove unused iOS simulators to stop update_dyld_sim_shared_cache churn',
             href: '/remove-unused-ios-simulators',
           },
           {
-            label: 'com.apple.bird taking up space & iCloud Drive stuck uploading',
+            label:
+              'com.apple.bird taking up space & iCloud Drive stuck uploading',
             href: '/com-apple-bird-taking-space',
           },
           {
@@ -865,11 +938,13 @@ export const serpGapGuides: Guide[] = [
         ],
         links: [
           {
-            label: 'Why is my Mac running slow? Full CPU, memory & storage checklist',
+            label:
+              'Why is my Mac running slow? Full CPU, memory & storage checklist',
             href: '/mac-running-slow-low-storage',
           },
           {
-            label: 'How to uninstall unwanted Mac apps and their leftovers completely',
+            label:
+              'How to uninstall unwanted Mac apps and their leftovers completely',
             href: '/uninstall-apps-on-mac',
           },
           {
@@ -915,27 +990,33 @@ export const serpGapGuides: Guide[] = [
     ],
     sources: [
       {
-        label: 'Apple Support: if kernel_task is using a large percentage of your Mac CPU (102172)',
+        label:
+          'Apple Support: if kernel_task is using a large percentage of your Mac CPU (102172)',
         url: 'https://support.apple.com/en-nz/102172',
       },
       {
-        label: 'Apple Platform Support: check app installation and processes on Mac',
+        label:
+          'Apple Platform Support: check app installation and processes on Mac',
         url: 'https://support.apple.com/guide/platform-support/check-app-installation-and-processes-on-mac-supd2dffe733/web',
       },
       {
-        label: 'The Eclectic Light Company (Howard Oakley): when and how to rebuild Spotlight indexes',
+        label:
+          'The Eclectic Light Company (Howard Oakley): when and how to rebuild Spotlight indexes',
         url: 'https://eclecticlight.co/2024/11/19/when-and-how-to-rebuild-spotlight-indexes/',
       },
       {
-        label: 'The Eclectic Light Company (Howard Oakley): Explainer — WindowServer',
+        label:
+          'The Eclectic Light Company (Howard Oakley): Explainer — WindowServer',
         url: 'https://eclecticlight.co/2025/12/13/explainer-windowserver-2/',
       },
       {
-        label: 'Apple Discussions: com.apple.coresymbolicationd cache growing to 7 GB',
+        label:
+          'Apple Discussions: com.apple.coresymbolicationd cache growing to 7 GB',
         url: 'https://discussions.apple.com/thread/7175297',
       },
       {
-        label: 'MacRumors Forums: coresymbolicationd cache reaching 33 GB and safe-mode cleanup',
+        label:
+          'MacRumors Forums: coresymbolicationd cache reaching 33 GB and safe-mode cleanup',
         url: 'https://forums.macrumors.com/threads/is-it-safe-to-delete-the-com-apple-coresymbolicationd-folder-from-system-cache-mine-is-33gb.2156172',
       },
     ],
@@ -1003,14 +1084,16 @@ export const serpGapGuides: Guide[] = [
             href: '/mac-storage-full',
           },
           {
-            label: 'Remove suspicious or noisy third-party background items on Mac',
+            label:
+              'Remove suspicious or noisy third-party background items on Mac',
             href: '/remove-background-items-mac',
           },
         ],
       },
       {
         id: 'inspect-powerlog-db',
-        title: '4. Inspect the PerfPowerTelemetry database (read-only check first)',
+        title:
+          '4. Inspect the PerfPowerTelemetry database (read-only check first)',
         paragraphs: [
           'If dasd still hits 90–100% CPU or multi-gigabyte memory immediately after updating and testing Safe Mode, check whether the reported PerfPowerTelemetry background-processing database exists and is unusually large on your Mac. Start with a read-only check—this deletes nothing.',
         ],
@@ -1020,7 +1103,8 @@ export const serpGapGuides: Guide[] = [
       },
       {
         id: 'reset-corrupted-bgsql-carefully',
-        title: '5. Last resort: back up before resetting a corrupted BGSQL file',
+        title:
+          '5. Last resort: back up before resetting a corrupted BGSQL file',
         paragraphs: [
           'Take a complete Time Machine backup before touching anything inside /private/var/db/powerlog/, and do not run system-directory edits on an IT-managed work Mac without admin approval. Community workarounds for a confirmed macOS 27 dasd telemetry loop back up and remove only the specific CurrentBackgroundProcessingDB.BGSQL* files (rather than wiping all of /private/var/db/powerlog blindly), then reboot immediately so macOS creates a fresh database.',
           'After rebooting, verify dasd returns to near 0% CPU and ~40 MB RAM in Activity Monitor (or keep ClearDisk’s free Why Slow menu-bar monitor open to catch any recurrence early). If the leak returns even on a fresh database, file a sysdiagnose through Apple’s Feedback Assistant so Apple can patch the underlying daemon bug.',
@@ -1032,11 +1116,13 @@ export const serpGapGuides: Guide[] = [
         ],
         links: [
           {
-            label: 'Mac background processes explained (full Activity Monitor guide)',
+            label:
+              'Mac background processes explained (full Activity Monitor guide)',
             href: '/mac-processes-explained',
           },
           {
-            label: 'See ClearDisk’s Why Slow CPU & memory pressure menu-bar monitor',
+            label:
+              'See ClearDisk’s Why Slow CPU & memory pressure menu-bar monitor',
             href: '/features',
           },
         ],
@@ -1090,7 +1176,8 @@ export const serpGapGuides: Guide[] = [
         url: 'https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac',
       },
       {
-        label: 'Apple Platform Support: check app installation and processes on Mac',
+        label:
+          'Apple Platform Support: check app installation and processes on Mac',
         url: 'https://support.apple.com/guide/platform-support/check-app-installation-and-processes-on-mac-supd2dffe733/web',
       },
     ],

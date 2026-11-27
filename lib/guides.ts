@@ -23,6 +23,8 @@ export type GuideSection = {
   paragraphs: string[];
   links?: { label: string; href: string }[];
   code?: string[];
+  // Rendered as a scrollable comparison table after the paragraphs.
+  table?: { head: string[]; rows: string[][] };
   items?: string[];
   figure?: {
     src: string;
@@ -185,7 +187,7 @@ const foundationGuides: Guide[] = [
       },
       {
         q: 'Why does my Mac show 100GB or more of System Data?',
-        a: "A 100GB or 200GB System Data figure usually comes from how you use the Mac, such as developer build folders, creative app media caches, local iPhone or iPad backups, or Time Machine snapshots. Match the largest folder to an app you recognize and use its cleanup controls rather than guessing from the category total.",
+        a: 'A 100GB or 200GB System Data figure usually comes from how you use the Mac, such as developer build folders, creative app media caches, local iPhone or iPad backups, or Time Machine snapshots. Match the largest folder to an app you recognize and use its cleanup controls rather than guessing from the category total.',
       },
       {
         q: 'Why does System Data keep growing back after I clean it?',
@@ -425,7 +427,8 @@ const foundationGuides: Guide[] = [
             href: '/blog/how-should-i-clean-my-mac',
           },
           {
-            label: 'Compare OmniDiskSweeper alternatives and visual disk analyzers',
+            label:
+              'Compare OmniDiskSweeper alternatives and visual disk analyzers',
             href: '/omnidisksweeper-alternative',
           },
         ],

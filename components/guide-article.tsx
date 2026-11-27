@@ -8,6 +8,7 @@ import {
   getGuideCluster,
   type Guide,
 } from '@/lib/guides';
+import { blogPosts } from '@/lib/blog';
 import { guideSchema, softwareSchema } from '@/lib/seo';
 import { visitorPrice } from '@/lib/visitor-price';
 import { JsonLd } from './json-ld';
@@ -32,6 +33,23 @@ export async function GuideArticle({
         .map((item) => [item.slug, item]),
     ).values(),
   ];
+  // Link each page to the next four in its cluster (or blog), wrapping round,
+  // so every guide is linked from its neighbours and not only from the hub.
+  const group = collection === 'blog' ? blogPosts : (cluster?.guides ?? []);
+  const at = group.findIndex((item) => item.slug === guide.slug);
+  const listed = new Set([
+    guide.slug,
+    ...guide.related,
+    ...clusterPeers.map((peer) => peer.slug),
+  ]);
+  const neighbours =
+    at < 0
+      ? []
+      : [
+          ...new Set(
+            [1, 2, 3, 4].map((step) => group[(at + step) % group.length]),
+          ),
+        ].filter((item) => !listed.has(item.slug));
   return (
     <>
       <Header />
@@ -64,7 +82,11 @@ export async function GuideArticle({
                 2,
                 Math.ceil(
                   guide.sections
-                    .flatMap((s) => [...s.paragraphs, ...(s.items || [])])
+                    .flatMap((s) => [
+                      ...s.paragraphs,
+                      ...(s.items || []),
+                      ...(s.table?.rows.flat() || []),
+                    ])
                     .join(' ')
                     .split(/\s+/).length / 200,
                 ),
@@ -130,6 +152,36 @@ export async function GuideArticle({
                   <pre>
                     <code>{section.code.join('\n')}</code>
                   </pre>
+                )}
+                {section.table && (
+                  <div className="guide-table">
+                    <table>
+                      <thead>
+                        <tr>
+                          {section.table.head.map((cell) => (
+                            <th scope="col" key={cell}>
+                              {cell}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row) => (
+                          <tr key={row[0]}>
+                            {row.map((cell, i) =>
+                              i === 0 ? (
+                                <th scope="row" key={i}>
+                                  {cell}
+                                </th>
+                              ) : (
+                                <td key={i}>{cell}</td>
+                              ),
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
                 {section.items && (
                   <ul>
@@ -255,8 +307,22 @@ export async function GuideArticle({
               {clusterPeers.map((peer) => (
                 <li key={peer.slug}>
                   <Link href={'/' + peer.slug}>
-                    {peer.title}{' '}
-                    <ArrowRight size={14} aria-hidden="true" />
+                    {peer.title} <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {neighbours.length > 0 && (
+          <section className="related-guides">
+            <span className="eyebrow">MORE ON THIS TOPIC</span>
+            <h2>Related guides.</h2>
+            <ul className="article-links">
+              {neighbours.map((item) => (
+                <li key={item.slug}>
+                  <Link href={'/' + item.slug}>
+                    {item.title} <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </li>
               ))}

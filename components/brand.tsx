@@ -31,7 +31,7 @@ export async function Header() {
       <SiteNavigation />
       <div className="header-actions">
         <Link className="buy-link" href="/buy-now">
-          Buy for {price.display}
+          Buy<span className="buy-price"> for {price.display}</span>
         </Link>
         <DownloadButton compact />
       </div>

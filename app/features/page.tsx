@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { Header, Footer, DownloadButton } from '@/components/brand';
 import { MonitorPreview } from '@/components/monitor-preview';
-import { pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+import { pageMetadata, webPageSchema } from '@/lib/seo';
 export const metadata = pageMetadata(
   'Mac Performance Monitor & Menu-Bar CPU/Memory Stats | ClearDisk',
   'Mac performance monitor and disk space analyzer in one app. Check menu-bar CPU and memory stats, inspect Why Slow processes, and review large files and caches.',
@@ -218,6 +219,7 @@ export default function Features() {
         </div>
       </main>
       <Footer />
+      <JsonLd data={webPageSchema('/features', 'Features', metadata)} />
     </>
   );
 }

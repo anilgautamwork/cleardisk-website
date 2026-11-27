@@ -228,12 +228,7 @@ for (const path of pages) {
       guide.updated,
       path + ': article:modified_time',
     );
-    const steps = guide.sections.filter((s) => /^\d+\. /.test(s.title));
-    assert.equal(
-      ofType('HowTo')[0]?.step?.length,
-      steps.length >= 3 ? steps.length : undefined,
-      path + ': HowTo',
-    );
+    assert.equal(ofType('HowTo').length, 0, path + ': no HowTo');
     for (const section of guide.sections) {
       for (const link of section.links || []) {
         assert.ok(

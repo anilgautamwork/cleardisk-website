@@ -131,7 +131,7 @@ export const developerGuides: Guide[] = [
     summary:
       'A simulator device and its operating-system runtime are different things. Review both in Xcode, retain your testing requirements, and remove only the entries you no longer need.',
     published: '2026-09-05',
-    updated: '2026-09-05',
+    updated: '2026-11-27',
     sections: [
       {
         id: 'device-versus-runtime',
@@ -139,7 +139,9 @@ export const developerGuides: Guide[] = [
         paragraphs: [
           'An iPhone simulator is a virtual device with its own installed apps and state. A simulator runtime supplies the operating-system version used by one or more virtual devices. Deleting a device does not mean you have removed its shared runtime. Conversely, removing a runtime can leave you unable to run devices that depend on it.',
           'Start by writing down the OS versions and device sizes you actually test. Include the oldest supported version and any reproduction environment for an unresolved bug. The newest runtime alone may not cover your project’s requirements. An old release is not automatically an unused release.',
+          'Terminal can list both without changing anything: xcrun simctl list devices shows every virtual device, and in recent Xcode releases xcrun simctl runtime list shows the installed runtimes.',
         ],
+        code: ['xcrun simctl list devices', 'xcrun simctl runtime list'],
       },
       {
         id: 'review-devices',
@@ -147,7 +149,9 @@ export const developerGuides: Guide[] = [
         paragraphs: [
           'Stop the simulator session and any active tests. In Xcode, choose Window → Devices and Simulators, then select Simulators. Inspect the name, device type and OS version of the entry you plan to remove. If you use custom names, make sure the name still matches what the device is used for.',
           'Control-click the selected simulator, choose Delete, and confirm after reviewing the dialog. Treat the device’s app data as lost when the device is deleted. Export any test documents or fixtures you still need first; reinstalling the app later is not a way to recover its old local state.',
+          'From Terminal, xcrun simctl delete unavailable removes only the devices the current Xcode SDK no longer supports. It leaves every usable device in place.',
         ],
+        code: ['xcrun simctl delete unavailable'],
       },
       {
         id: 'review-runtimes',
@@ -218,7 +222,7 @@ export const developerGuides: Guide[] = [
     summary:
       'To clean up Docker disk space on Mac, run docker system df -v to measure images, containers, volumes, and build cache before pruning, so you reclaim space inside Docker.raw without deleting persistent database volumes.',
     published: '2026-09-05',
-    updated: '2026-11-07',
+    updated: '2026-11-27',
     sections: [
       {
         id: 'measure-docker',
@@ -226,6 +230,11 @@ export const developerGuides: Guide[] = [
         paragraphs: [
           'Docker Desktop stores Linux containers and images inside a disk image. A large apparent Docker.raw size is not necessarily the amount of Mac storage occupied: sparse files can report a maximum size larger than their allocated space. Use Docker Desktop’s storage settings and compare available Mac space before choosing a target.',
           'With Docker running, the read-only command docker system df -v reports detailed usage by object type. Also inspect docker container ls -a and docker image ls, which list containers and images without deleting them. Confirm you are connected to the intended Docker context, especially if you also work with remote engines.',
+        ],
+        code: [
+          'docker system df -v',
+          'docker container ls -a',
+          'docker image ls',
         ],
       },
       {
@@ -270,8 +279,13 @@ export const developerGuides: Guide[] = [
         id: 'understand-pruning',
         title: '4. Understand prune before using it',
         paragraphs: [
-          'Docker’s system prune operation removes several kinds of unused objects, including stopped containers, dangling images, unused networks and build cache. Additional flags broaden its reach. This guide deliberately uses inspection and selected removal instead of offering a bulk prune command to copy without reviewing the consequences.',
+          'Docker’s system prune operation removes several kinds of unused objects, including stopped containers, dangling images, unused networks and build cache. Additional flags broaden its reach. The scoped commands below each remove one kind of object and ask for confirmation first, so you can review stopped containers, dangling images and build cache separately instead of running one bulk prune. None of them removes volumes.',
           'Build cache can save substantial work on the next build. Decide whether recovering that space is worth slower builds and possible downloads. If you choose a prune workflow, consult the official reference for your installed version, check filters and confirmation text, and avoid assuming “unused” means “unimportant.”',
+        ],
+        code: [
+          'docker container prune',
+          'docker image prune',
+          'docker builder prune',
         ],
       },
       {
@@ -349,6 +363,7 @@ export const developerGuides: Guide[] = [
           'Old JavaScript projects can retain installed dependencies long after you stop using them. Begin with the directory where you keep repositories, rather than scanning the whole drive. This reduces unrelated results and makes each finding easier to connect to an actual project. Include old experiments only if you know where they live.',
           'In Terminal, first change into that project directory. Then run: find . -type d -name node_modules -prune -print. This is a read-only listing. The dot means the current directory; confirm that location before running it. The prune option stops descending into a matched dependency tree, keeping the output more manageable.',
         ],
+        code: ['find . -type d -name node_modules -prune -print'],
       },
       {
         id: 'measure-selected-folder',
@@ -357,6 +372,7 @@ export const developerGuides: Guide[] = [
           'In Finder, open a returned path and use Get Info on node_modules. Alternatively, from the parent projects directory, run du -sh "./your-project/node_modules", replacing the example with the exact path you reviewed. Keep the quotes if names contain spaces. This command reports size without changing the folder.',
           'Treat totals carefully when projects use shared package stores or linked files. Different tools may account for shared storage differently, so adding every folder size is not a guarantee of recoverable bytes. Check actual available space after one removal before extrapolating savings across all your projects.',
         ],
+        code: ['du -sh "./your-project/node_modules"'],
       },
       {
         id: 'check-restoration',
@@ -700,7 +716,8 @@ export const developerGuides: Guide[] = [
         code: ['brew leaves', 'brew autoremove -n', 'brew autoremove'],
         links: [
           {
-            label: 'brew uninstall: how to remove a Homebrew formula or cask (--zap)',
+            label:
+              'brew uninstall: how to remove a Homebrew formula or cask (--zap)',
             href: '/brew-uninstall-package',
           },
         ],

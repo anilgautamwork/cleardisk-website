@@ -97,3 +97,13 @@ From the audit of 2026-11-21 (health score 70/100). Full findings: [FULL-AUDIT-R
 - **Fixed:** homepage FAQ answers are in the served HTML (closed accordion panels use `hidden="until-found"`), so the FAQPage markup matches the page.
 - **Not a defect:** the two `omnistaging.omnigroup.com/omnidisksweeper` links on `/daisydisk-alternative` are where The Omni Group hosts OmniDiskSweeper builds. Left unchanged.
 - **Fixed:** Cloudflare Security > Settings > AI Crawler and Agent access policies: Training changed from "Disallow" to "Allow (do not block)" (owner's choice: allow all AI crawlers). PerplexityBot, GPTBot, ClaudeBot, CCBot, Amazonbot, Bytespider and cohere-ai user agents now get 200. Search was already "Allow"; Agents stays "Block on pages with ads" (the site has none). robots.txt already allows everything, so it is unchanged.
+
+## Phase 2 follow-up, 2026-11-27
+
+- **Done:** comparison tables on `/daisydisk-alternative`, `/omnidisksweeper-alternative`, `/cleanmymac-alternative` and `/best-free-mac-cleaner`, built only from facts already on each page. The first column stays visible while the table scrolls sideways on phones.
+- **Done:** copyable command blocks on `/clean-docker-disk-space-mac` (inspection commands plus the three scoped prune commands), `/remove-unused-ios-simulators` and `/find-node-modules-folders-mac`. Checked against the local `docker` and `xcrun simctl` help output.
+- **Done:** HowTo markup removed from guides and blog posts; tests now assert it is absent.
+- **Done:** WebPage and BreadcrumbList markup on `/features`, `/pricing`, `/faq`, `/support`, `/press` and `/blog`.
+- **Done:** every guide and blog post now links to the next four pages in its cluster ("Related guides"). Lowest inlink count went from 2 to 5.
+- **Done:** a short "Buy" link in the mobile header (44px tap target) and a more compact consent banner on phones (about 176px tall at 375px wide). The three consent choices and their wording are unchanged.
+- **Not done:** real screenshots for the homepage, `/features` and the top 20 guides. These need fresh captures from the app and macOS 27 with sample data, so they are still open.

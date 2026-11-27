@@ -72,18 +72,30 @@ export const comparisonGuides: Guide[] = [
           'The one-time price carries an important condition: MacPaw’s own purchase guide states that a one-time license receives updates for your current major version only. When the next major version ships, you either pay again at upgrade pricing or stay on the older version.',
           'The honest pitch for CleanMyMac is breadth plus malware scanning plus vendor support. If you do not use those extra modules, you are paying roughly $40 per year—about $120 over three years—for a cache cleaner.',
         ],
-        items: [
-          'CleanMyMac (yearly launch rate, subscription): approx. $119.85 over 3 years for 1 Mac.',
-          'CleanMyMac (one-time Basic, current major version only): $119.95 for 1 Mac.',
-          'CCleaner Pro for Mac (subscription): approx. $119.85 over 3 years.',
-          'Mole (one-time, 2 Macs): $19 over 3 years.',
-          'ClearDisk (one-time, 3 Macs): $10 over 3 years.',
-          'DaisyDisk (one-time): about $10 over 3 years.',
-          'OnyX, AppCleaner, Pearcleaner (free): $0 over 3 years.',
-        ],
+        table: {
+          head: ['App', 'Pricing model', 'Cost over 3 years'],
+          rows: [
+            [
+              'CleanMyMac (yearly launch rate)',
+              'Subscription',
+              'Approx. $119.85 for 1 Mac',
+            ],
+            [
+              'CleanMyMac (one-time Basic)',
+              'One-time, current major version only',
+              '$119.95 for 1 Mac',
+            ],
+            ['CCleaner Pro for Mac', 'Subscription', 'Approx. $119.85'],
+            ['Mole', 'One-time, 2 Macs', '$19'],
+            ['ClearDisk', 'One-time, 3 Macs', '$10'],
+            ['DaisyDisk', 'One-time', 'About $10'],
+            ['OnyX, AppCleaner, Pearcleaner', 'Free', '$0'],
+          ],
+        },
         links: [
           {
-            label: 'MacPaw: CleanMyMac purchase options and major-version upgrades',
+            label:
+              'MacPaw: CleanMyMac purchase options and major-version upgrades',
             href: 'https://macpaw.com/support/cleanmymac/knowledgebase/purchase-options',
           },
           {
@@ -94,7 +106,8 @@ export const comparisonGuides: Guide[] = [
       },
       {
         id: 'pick-cleardisk',
-        title: 'Pick 1: ClearDisk — best for System Data, developer caches and “why is my Mac slow”',
+        title:
+          'Pick 1: ClearDisk — best for System Data, developer caches and “why is my Mac slow”',
         paragraphs: [
           'We built ClearDisk for one specific frustration: the System Data bar in macOS Storage settings that reports 80 GB or more and explains nothing. A scan breaks System Data into plain-English groups—app caches, browser caches, device backups, app support files, and developer files—and labels each one Safe, Review, or Leave it.',
           'Scans and diagnostics are unlimited and free with no account. A $10 one-time license unlocks cleanup actions inside the app, covers 3 Macs you own, and includes a 30-day money-back guarantee. Cleanup moves selected items to the Trash by default, so you can use Finder’s Put Back before emptying Trash.',
@@ -139,7 +152,8 @@ export const comparisonGuides: Guide[] = [
       },
       {
         id: 'pick-onyx',
-        title: 'Pick 2: OnyX — best free maintenance tool (if you know what each button does)',
+        title:
+          'Pick 2: OnyX — best free maintenance tool (if you know what each button does)',
         paragraphs: [
           'OnyX from Titanium Software is completely free and has been maintained for over 20 years. It verifies your startup disk, runs maintenance tasks, deletes targeted caches, rebuilds Spotlight and LaunchServices indexes, and exposes hidden Finder and Dock preferences.',
           'Titanium Software publishes a separate OnyX build for every major macOS release and warns against running the wrong build. Check your macOS version in About This Mac first, and download the matching edition only from Titanium Software’s official website.',
@@ -147,7 +161,8 @@ export const comparisonGuides: Guide[] = [
         ],
         links: [
           {
-            label: 'Titanium Software: official OnyX downloads by macOS version',
+            label:
+              'Titanium Software: official OnyX downloads by macOS version',
             href: 'https://titanium-software.fr/en/onyx.html',
           },
         ],
@@ -165,7 +180,8 @@ export const comparisonGuides: Guide[] = [
             href: '/blog/appcleaner-os-x',
           },
           {
-            label: 'How to uninstall apps on Mac completely (including manual steps)',
+            label:
+              'How to uninstall apps on Mac completely (including manual steps)',
             href: '/uninstall-apps-on-mac',
           },
         ],
@@ -193,7 +209,8 @@ export const comparisonGuides: Guide[] = [
         ],
         links: [
           {
-            label: 'DaisyDisk alternatives: 6 free and low-cost Mac disk analyzers',
+            label:
+              'DaisyDisk alternatives: 6 free and low-cost Mac disk analyzers',
             href: '/daisydisk-alternative',
           },
           {
@@ -218,7 +235,8 @@ export const comparisonGuides: Guide[] = [
       },
       {
         id: 'pick-ccleaner',
-        title: 'Pick 7: CCleaner for Mac — best if you want a free tier with a familiar button',
+        title:
+          'Pick 7: CCleaner for Mac — best if you want a free tier with a familiar button',
         paragraphs: [
           'CCleaner for Mac offers a free tier for basic browser and junk cleanup, while CCleaner Pro adds scheduled automation and extra modules at $39.95 per year according to Macworld’s review.',
           'Watch out for: CCleaner Pro is an annual subscription, so over three years it costs roughly the same (~$119.85) as CleanMyMac. If escaping recurring billing is why you are switching, CCleaner only makes sense when its free tier is enough. Best for users moving over from Windows who already know CCleaner’s workflow.',
@@ -321,7 +339,8 @@ export const comparisonGuides: Guide[] = [
         url: 'https://www.macrumors.com/2024/10/16/macpaw-releases-redesigned-cleanmymac/',
       },
       {
-        label: 'Macworld: Best Mac cleaner apps tested and compared (July 2026)',
+        label:
+          'Macworld: Best Mac cleaner apps tested and compared (July 2026)',
         url: 'https://www.macworld.com/article/673271/best-mac-cleaner-tested-compared.html',
       },
       {
@@ -420,7 +439,8 @@ export const comparisonGuides: Guide[] = [
             href: '/pricing',
           },
           {
-            label: 'MacPaw: CleanMyMac purchase options and major-version terms',
+            label:
+              'MacPaw: CleanMyMac purchase options and major-version terms',
             href: 'https://macpaw.com/support/cleanmymac/knowledgebase/purchase-options',
           },
         ],
@@ -478,7 +498,8 @@ export const comparisonGuides: Guide[] = [
             href: '/developer-storage-on-mac',
           },
           {
-            label: 'Fix a Mac running slow on low storage or high memory pressure',
+            label:
+              'Fix a Mac running slow on low storage or high memory pressure',
             href: '/mac-running-slow-low-storage',
           },
         ],
@@ -510,7 +531,8 @@ export const comparisonGuides: Guide[] = [
         ],
         links: [
           {
-            label: 'iCloud Doctor: inspect sync status and free local Mac space',
+            label:
+              'iCloud Doctor: inspect sync status and free local Mac space',
             href: '/icloud-doctor',
           },
           {
@@ -604,7 +626,8 @@ export const comparisonGuides: Guide[] = [
         url: 'https://www.macrumors.com/2024/10/16/macpaw-releases-redesigned-cleanmymac/',
       },
       {
-        label: 'Macworld: Best Mac cleaner apps tested and compared (July 2026)',
+        label:
+          'Macworld: Best Mac cleaner apps tested and compared (July 2026)',
         url: 'https://www.macworld.com/article/673271/best-mac-cleaner-tested-compared.html',
       },
       {
@@ -650,13 +673,54 @@ export const comparisonGuides: Guide[] = [
           'DaisyDisk itself is fast, polished, and reasonably priced at about $10 once. People look for a DaisyDisk alternative for three main reasons: they want a 100% free analyzer, they want guidance on which folders are actually safe to delete, or they prefer a treemap or sorted list over a ring chart.',
           'Disclosure: ClearDisk publishes this guide and builds one of the tools below. We list ClearDisk’s macOS and feature limits right alongside every other analyzer. Prices and macOS requirements were checked in November 2026.',
         ],
+        table: {
+          head: ['Tool', 'View', 'Price', 'macOS', 'Best for'],
+          rows: [
+            [
+              'GrandPerspective',
+              'Treemap',
+              'Free on SourceForge, $2.99 on App Store',
+              'macOS 14+',
+              'Best free visual map',
+            ],
+            [
+              'OmniDiskSweeper',
+              'Sorted column list',
+              'Free',
+              'macOS 14+ on recent builds',
+              'Best plain size list for people who dislike charts',
+            ],
+            [
+              'ClearDisk',
+              'Treemap + labeled categories',
+              'Free scan, $10 once to clean on 3 Macs',
+              'macOS 15+',
+              'Best for System Data and Safe / Review / Leave it cleanup labels',
+            ],
+            [
+              'ncdu',
+              'Terminal interactive list',
+              'Free via Homebrew',
+              'Any Mac with Homebrew',
+              'Best for developers and SSH sessions',
+            ],
+            [
+              'macOS Storage + Finder',
+              'Category bar + list',
+              'Free, built in',
+              'Every Mac',
+              'Best quick check with zero downloads',
+            ],
+            [
+              'CleanMyMac Space Lens',
+              'Bubble map',
+              'Subscription or $119.95+ one-time',
+              'macOS 11+',
+              'Best only if you want a full cleaning suite',
+            ],
+          ],
+        },
         items: [
-          'GrandPerspective (Treemap | Free on SourceForge, $2.99 on App Store | macOS 14+): best free visual map.',
-          'OmniDiskSweeper (Sorted column list | Free | macOS 14+ on recent builds): best plain size list for people who dislike charts.',
-          'ClearDisk (Treemap + labeled categories | Free scan, $10 once to clean on 3 Macs | macOS 15+): best for System Data and Safe / Review / Leave it cleanup labels.',
-          'ncdu (Terminal interactive list | Free via Homebrew | Any Mac with Homebrew): best for developers and SSH sessions.',
-          'macOS Storage + Finder (Category bar + list | Free, built in | Every Mac): best quick check with zero downloads.',
-          'CleanMyMac Space Lens (Bubble map | Subscription or $119.95+ one-time | macOS 11+): best only if you want a full cleaning suite.',
           'Note on Disk Inventory X: last updated in 2019 and Intel-only—skip the original unless you use a maintained Apple silicon community fork.',
         ],
       },
@@ -710,7 +774,8 @@ export const comparisonGuides: Guide[] = [
       },
       {
         id: 'pick-cleardisk',
-        title: 'Option 3: ClearDisk — best for System Data and knowing what’s safe to clear',
+        title:
+          'Option 3: ClearDisk — best for System Data and knowing what’s safe to clear',
         paragraphs: [
           'This is our app. ClearDisk includes a visual storage treemap, folder browser, search, and a Large Files view—all unlimited and free with no account. What it adds on top of a pure visualizer like DaisyDisk is safety context.',
           'Where DaisyDisk shows a “hidden space” block and macOS shows a single grey “System Data” bar, ClearDisk groups storage into app caches, browser caches, developer build folders (such as node_modules and Xcode DerivedData), device backups, and app settings, marking each group Safe, Review, or Leave it. A $10 one-time license unlocks in-app cleanup across 3 Macs you own, moving items to Trash first so Finder’s Put Back stays available.',
@@ -726,7 +791,8 @@ export const comparisonGuides: Guide[] = [
         },
         links: [
           {
-            label: 'What System Data on Mac is and which folders are safe to clear',
+            label:
+              'What System Data on Mac is and which folders are safe to clear',
             href: '/what-is-system-data-on-mac',
           },
           {
@@ -760,7 +826,8 @@ export const comparisonGuides: Guide[] = [
       },
       {
         id: 'pick-macos-finder',
-        title: 'Option 5: macOS Storage settings and Finder — already installed',
+        title:
+          'Option 5: macOS Storage settings and Finder — already installed',
         paragraphs: [
           'You may not need a third-party download at all. Open Apple menu → System Settings → General → Storage to inspect categories and click the info button next to Documents to browse large files and old downloads.',
           'In Finder, switch any folder to List view, open View → Show View Options, enable Calculate all sizes, and sort by Size for a built-in OmniDiskSweeper-style breakdown. Watch out for its main blind spot: System Data stays a single grey bar, and ~/Library stays hidden unless you navigate to it explicitly.',
@@ -778,7 +845,8 @@ export const comparisonGuides: Guide[] = [
       },
       {
         id: 'pick-space-lens',
-        title: 'Option 6: CleanMyMac Space Lens — best if you want a full cleaning suite',
+        title:
+          'Option 6: CleanMyMac Space Lens — best if you want a full cleaning suite',
         paragraphs: [
           'CleanMyMac’s Space Lens draws folders as an interactive bubble map and is included in both CleanMyMac Basic and Plus plans alongside System Junk cleanup, an app uninstaller, and malware scanning.',
           'Watch out for price if a disk map is all you wanted: CleanMyMac launched at $39.95/year or $119.95 once, so you are paying full-suite pricing to replace a ~$10 single-purpose analyzer.',
@@ -804,7 +872,8 @@ export const comparisonGuides: Guide[] = [
       },
       {
         id: 'how-to-pick',
-        title: 'How to pick the right DaisyDisk alternative (and the bottom line)',
+        title:
+          'How to pick the right DaisyDisk alternative (and the bottom line)',
         paragraphs: [
           'Ask two quick questions: First, how do you want to see your drive—rectangles (GrandPerspective), map plus labeled categories (ClearDisk), sorted columns (OmniDiskSweeper or Finder), or terminal text (ncdu)? Second, if you land inside ~/Library/Containers, do you already know which folders are safe to touch? If not, choose a tool that labels cache vs app-data groups and back up with Time Machine before your first big cleanup.',
           'Bottom line: if you want DaisyDisk’s visual map for $0, install GrandPerspective; if you want a sorted folder list, grab OmniDiskSweeper; and if you want to see what System Data actually holds and which parts are safe to clear, download ClearDisk and run a free scan.',
@@ -886,7 +955,8 @@ export const comparisonGuides: Guide[] = [
         url: 'https://diskinv.github.io',
       },
       {
-        label: 'Digital Trends: Mac disk space analyzer notes (SquirrelDisk status)',
+        label:
+          'Digital Trends: Mac disk space analyzer notes (SquirrelDisk status)',
         url: 'https://www.digitaltrends.com/computing/if-you-have-a-mac-you-should-try-this-free-and-beautifully-designed-disk-space-tool/',
       },
       {

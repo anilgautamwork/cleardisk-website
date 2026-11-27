@@ -181,7 +181,31 @@ export const softwareSchema = {
     url: SITE_URL + '/buy-now',
   },
 };
-const numbered = /^\d+\. /;
+// WebPage plus a two-level breadcrumb for product pages with no richer type.
+export function webPageSchema(path: string, label: string, meta: Metadata) {
+  const url = canonical(path);
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': url + '#webpage',
+      url,
+      name: typeof meta.title === 'string' ? meta.title : label,
+      description: meta.description ?? undefined,
+      inLanguage: 'en',
+      isPartOf: { '@id': SITE_URL + '/#website' },
+      publisher: { '@id': SITE_URL + '/#organization' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'ClearDisk', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: label, item: url },
+      ],
+    },
+  ];
+}
 export function guideSchema(
   guide: Guide,
   collection: 'guides' | 'blog' = 'guides',
@@ -190,7 +214,6 @@ export function guideSchema(
   const articleImages = guide.sections.flatMap((section) =>
     section.figure ? [canonical(section.figure.src)] : [],
   );
-  const steps = guide.sections.filter((s) => numbered.test(s.title));
   return [
     {
       '@context': 'https://schema.org',
@@ -231,25 +254,6 @@ export function guideSchema(
               '@type': 'Question',
               name: item.q,
               acceptedAnswer: { '@type': 'Answer', text: item.a },
-            })),
-          },
-        ]
-      : []),
-    // Explainers without numbered sections keep Article only; HowTo steps
-    // come straight from the existing numbered headings.
-    ...(steps.length >= 3
-      ? [
-          {
-            '@context': 'https://schema.org',
-            '@type': 'HowTo',
-            name: guide.title,
-            description: guide.description,
-            step: steps.map((section, index) => ({
-              '@type': 'HowToStep',
-              position: index + 1,
-              name: section.title.replace(numbered, ''),
-              text: [...section.paragraphs, ...(section.items ?? [])].join(' '),
-              url: url + '#' + section.id,
             })),
           },
         ]

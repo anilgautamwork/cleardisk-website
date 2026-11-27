@@ -920,6 +920,9 @@ article.guide-card:focus-within {
   }
   .buy-link {
     font-size: 12px;
+    /* Padding only enlarges the tap target; the text stays the same size. */
+    padding: 13px 6px;
+    margin-inline: -6px;
   }
 }
 
@@ -964,6 +967,48 @@ article.guide-card:focus-within {
   white-space: pre;
 }
 
+.guide-table {
+  margin: 4px 0 22px;
+  overflow-x: auto;
+  border: 1px solid #e0d8ee;
+  border-radius: 12px;
+}
+.guide-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.guide-table th,
+.guide-table td {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #e0d8ee;
+}
+.guide-table thead th {
+  background: #f1eef7;
+  color: #2b2340;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.guide-table th,
+.guide-table td {
+  min-width: 132px;
+}
+/* The first column stays put while the rest scrolls sideways on phones. */
+.guide-table tr > :first-child {
+  position: sticky;
+  left: 0;
+}
+.guide-table tbody th {
+  background: var(--background, #fafafc);
+  font-weight: 600;
+}
+.guide-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
 .home-guides .guide-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -973,12 +1018,12 @@ article.guide-card:focus-within {
   }
 }
 
-/* Small phones: brand and one Download button; the buy link lives in the hero. */
+/* Small phones: brand, a short "Buy" link and one Download button. */
 .download-button .label-short {
   display: none;
 }
 @media (max-width: 600px) {
-  .buy-link {
+  .buy-price {
     display: none;
   }
   .download-button.small .label-full {
@@ -1393,6 +1438,30 @@ article.guide-card:focus-within {
 }
 .ads-consent .button {
   min-height: 44px;
+}
+/* Phones: keep the same choices but take less of the first screen. */
+@media (max-width: 600px) {
+  .ads-consent {
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+  .ads-consent p {
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .ads-consent > div {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .ads-consent .button {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
 }
 .ads-preferences {
   display: block;

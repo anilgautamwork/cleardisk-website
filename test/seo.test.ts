@@ -118,7 +118,8 @@ await test('sitemap advertises only canonical published pages when indexing enab
   assert.equal(new Set(urls).size, urls.length);
   for (const entry of entries) {
     assert.ok(
-      entry.lastModified && Number.isFinite(Date.parse(String(entry.lastModified))),
+      entry.lastModified &&
+        Number.isFinite(Date.parse(String(entry.lastModified))),
       entry.url + ': valid lastModified',
     );
   }
@@ -143,7 +144,10 @@ await test('guide titles and descriptions fit search snippets', () => {
       .replace(/'/g, '&#x27;');
   for (const guide of guides) {
     assert.ok(guide.title.length < 60, guide.slug + ': title under 60');
-    assert.ok(esc(guide.title).length < 60, guide.slug + ': html title under 60');
+    assert.ok(
+      esc(guide.title).length < 60,
+      guide.slug + ': html title under 60',
+    );
     assert.ok(
       guide.description.length >= 140 && guide.description.length <= 158,
       guide.slug + ': description 140-158',
@@ -161,7 +165,7 @@ type SchemaNode = {
   publisher?: { logo: { url: string } };
   step?: { name: string }[];
 };
-await test('guide schema derives HowTo steps only from numbered sections', () => {
+await test('guide schema emits Article and FAQPage but no retired HowTo', () => {
   for (const guide of guides) {
     const schema = guideSchema(guide) as readonly SchemaNode[];
     const article = schema.find((s) => s['@type'] === 'Article');
@@ -170,15 +174,12 @@ await test('guide schema derives HowTo steps only from numbered sections', () =>
       article?.publisher?.logo.url,
       'https://cleardisk.app/icon.svg',
     );
-    const howTo = schema.find((s) => s['@type'] === 'HowTo');
-    const numbered = guide.sections.filter((s) => /^\d+\. /.test(s.title));
-    if (numbered.length < 3) assert.equal(howTo, undefined, guide.slug);
-    else
-      assert.deepEqual(
-        howTo?.step?.map((s) => s.name),
-        numbered.map((s) => s.title.replace(/^\d+\. /, '')),
-        guide.slug,
-      );
+    // Google retired HowTo rich results; the markup only added page weight.
+    assert.equal(
+      schema.some((s) => s['@type'] === 'HowTo'),
+      false,
+      guide.slug,
+    );
   }
   const explainer = guideSchema(getGuide('what-is-system-data-on-mac')!);
   assert.equal(
@@ -211,11 +212,6 @@ await test('guide schema derives HowTo steps only from numbered sections', () =>
     'dasd-high-cpu-memory-mac',
   ]) {
     const howToGuide = guideSchema(getGuide(slug)!);
-    assert.equal(
-      howToGuide.some((s) => s['@type'] === 'HowTo'),
-      true,
-      slug + ': emits HowTo',
-    );
     assert.equal(
       howToGuide.some((s) => s['@type'] === 'FAQPage'),
       true,
