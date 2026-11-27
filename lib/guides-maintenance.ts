@@ -16,10 +16,10 @@ const trash = {
 export const maintenanceGuides: Guide[] = [
   {
     slug: 'free-up-space-on-mac',
-    title: 'How to Free Up Space on Mac: 12 Steps Ranked by GB Saved',
+    title: 'How to Free Up Space on Mac: 5 Steps in a Safe Order',
     h1: 'How to free up space on your Mac',
     description:
-      'Learn how to free up space on Mac in 2026 with steps ranked by gigabytes saved: clear Downloads, Trash, old installers, caches, and System Data safely.',
+      'Learn how to free up space on Mac in 2026 in five steps: check Storage, clear Downloads, Trash and old installers, move large media, then review System Data.',
     summary:
       'To free up space on your Mac fastest, start with the highest-yield steps you can verify in minutes: empty Trash, remove leftover macOS installers and large Downloads, offload or move large media, and then inspect System Data.',
     published: '2026-09-05',
@@ -947,7 +947,7 @@ export const maintenanceGuides: Guide[] = [
   },
   {
     slug: 'best-free-mac-cleaner',
-    title: '7 Best Free Mac Cleaners in 2026 (Tested on macOS Sequoia)',
+    title: '7 Best Free Mac Cleaners in 2026, Compared by Job',
     h1: 'Best free Mac cleaners, compared honestly',
     description:
       'Compare the 7 best free Mac cleaners and disk scanners for macOS Sequoia in 2026: see which have a real free tier, one-time pricing, and System Data scans.',

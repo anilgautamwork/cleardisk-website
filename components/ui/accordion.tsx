@@ -60,6 +60,9 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
+      // Keeps closed answers in the served HTML (hidden="until-found") so the
+      // text marked up as FAQPage is on the page for crawlers and find-in-page.
+      hiddenUntilFound
       className="data-open:animate-accordion-down data-closed:animate-accordion-up text-sm overflow-hidden"
       {...props}
     >

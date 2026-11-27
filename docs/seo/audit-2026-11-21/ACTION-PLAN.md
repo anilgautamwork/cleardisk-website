@@ -88,3 +88,12 @@ From the audit of 2026-11-21 (health score 70/100). Full findings: [FULL-AUDIT-R
 - **About 235 KB of JavaScript ships on static text pages** (Performance (CWV)): Avoid client hydration on content routes.
 - **/guides prefetches 179 links** (Performance (CWV)): Set prefetch={false} on that list.
 - **/llms.txt returns 404** (AI Search Readiness): Deploy.
+
+## Follow-up, 2026-11-27
+
+- **Deploy of a9a72d7:** already live when re-checked (security headers, asset caching, 404 page, favicon.ico, llms.txt).
+- **Fixed:** `/free-up-space-on-mac` retitled "How to Free Up Space on Mac: 5 Steps in a Safe Order" with a matching description; `/best-free-mac-cleaner` retitled "7 Best Free Mac Cleaners in 2026, Compared by Job".
+- **Fixed:** `/pricing` now shows a "Buy ClearDisk · $10 once" button and a download link in the first screen, and carries SoftwareApplication + Offer markup.
+- **Fixed:** homepage FAQ answers are in the served HTML (closed accordion panels use `hidden="until-found"`), so the FAQPage markup matches the page.
+- **Not a defect:** the two `omnistaging.omnigroup.com/omnidisksweeper` links on `/daisydisk-alternative` are where The Omni Group hosts OmniDiskSweeper builds. Left unchanged.
+- **Open:** Cloudflare still returns 403 to PerplexityBot and the training crawlers; robots.txt is unchanged until that policy is decided.

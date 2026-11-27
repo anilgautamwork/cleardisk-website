@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Header, Footer, DownloadButton } from '@/components/brand';
-import { pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+import { pageMetadata, softwareSchema } from '@/lib/seo';
 import { visitorPrice } from '@/lib/visitor-price';
 export const metadata = pageMetadata(
   'ClearDisk Pricing: $10 Once, No Subscription',
@@ -19,6 +20,14 @@ export default async function Pricing() {
           cleanup, iCloud Doctor actions and the new WhySlow actions inside
           ClearDisk on up to three Macs you own. No subscription.
         </p>
+        <div className="hero-ctas">
+          <Link className="button primary" href="/buy-now">
+            Buy ClearDisk · {price.display} once
+          </Link>
+          <Link className="button quiet" href="/download">
+            Download for free
+          </Link>
+        </div>
         <div className="product-sections">
           <section>
             <h2>Free scans and diagnostics</h2>
@@ -104,6 +113,7 @@ export default async function Pricing() {
         </div>
       </main>
       <Footer />
+      <JsonLd data={softwareSchema} />
     </>
   );
 }
