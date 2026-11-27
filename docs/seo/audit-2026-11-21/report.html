@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 18mm 25mm 18mm;
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 9pt;
+      color: #6b7280;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-left {
+      content: "Confidential";
+      font-size: 7pt;
+      color: #d6d3cc;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-right {
+      content: "cleardisk.app Google SEO Report";
+      font-size: 8pt;
+      color: #cbd5e1;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  @page toc {
+    @bottom-center {
+      content: counter(page);
+      font-size: 9pt;
+      color: #6b7280;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Georgia, serif;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: #1e293b;
+    background: white;
+  }
+
+  /* ─── Title Page (Clean White) ─── */
+  .title-page {
+    page: first;
+    width: 210mm;
+    height: 297mm;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #1a1a2e;
+    position: relative;
+    padding: 50mm 30mm 40mm 30mm;
+    border-top: 6mm solid #1e3a5f;
+  }
+
+  .title-page .badge {
+    background: #f7f6f3;
+    border: 1px solid #d6d3cc;
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 9pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15mm;
+    color: #1e3a5f;
+  }
+
+  .title-page h1 {
+    font-size: 28pt;
+    font-weight: bold;
+    margin-bottom: 5mm;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    color: #1a1a2e;
+  }
+
+  .title-page .subtitle {
+    font-size: 13pt;
+    color: #6b7280;
+    margin-bottom: 12mm;
+    font-weight: 300;
+  }
+
+  .title-page .url {
+    font-size: 12pt;
+    color: #1e3a5f;
+    margin-bottom: 15mm;
+    padding: 4mm 8mm;
+    border: 1px solid #d6d3cc;
+    border-radius: 6px;
+    background: #faf9f7;
+  }
+
+  .title-page .score-box {
+    background: #faf9f7;
+    border: 2px solid #d6d3cc;
+    border-radius: 12px;
+    padding: 6mm 12mm;
+    margin-bottom: 15mm;
+  }
+
+  .title-page .score-number {
+    font-size: 42pt;
+    font-weight: bold;
+    color: #1e3a5f;
+    line-height: 1;
+  }
+
+  .title-page .score-label {
+    font-size: 10pt;
+    color: #6b7280;
+    margin-top: 2mm;
+  }
+
+  .title-page .meta {
+    font-size: 9pt;
+    color: #6b7280;
+    margin-top: 8mm;
+    padding-top: 5mm;
+    border-top: 1px solid #d6d3cc;
+  }
+
+  .title-page .meta span {
+    margin: 0 8px;
+  }
+
+  /* ─── Table of Contents ─── */
+  .toc-page {
+    page: toc;
+    page-break-before: always;
+  }
+
+  .toc-page h2 {
+    font-size: 18pt;
+    color: #1e3a5f;
+    margin-bottom: 8mm;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid #1e3a5f;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .toc-list li {
+    padding: 2mm 0;
+    border-bottom: 1px solid #f1f5f9;
+    overflow: hidden;
+  }
+
+  .toc-list li.toc-section {
+    font-weight: bold;
+    font-size: 11pt;
+    padding-top: 4mm;
+    color: #0f172a;
+  }
+
+  .toc-list li.toc-sub {
+    padding-left: 8mm;
+    font-size: 9.5pt;
+    color: #475569;
+  }
+
+  .toc-score {
+    display: inline-block;
+    float: right;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 9pt;
+    font-weight: bold;
+    color: white;
+  }
+
+  .score-good { background: #2d6a4f; }
+  .score-warn { background: #d4740e; }
+  .score-bad { background: #c53030; }
+
+  /* ─── Section Styles ─── */
+  div.section {
+    page-break-before: always;
+  }
+
+  .section-header {
+    background: #faf9f7;
+    border-left: 4px solid #1e3a5f;
+    padding: 5mm 6mm;
+    margin-bottom: 6mm;
+    page-break-after: avoid;
+  }
+
+  .section-header h2 {
+    font-size: 16pt;
+    color: #0f172a;
+    margin-bottom: 1mm;
+  }
+
+  .section-header .section-score {
+    font-size: 12pt;
+    font-weight: bold;
+    float: right;
+    margin-top: -6mm;
+  }
+
+  h3 {
+    font-size: 12pt;
+    color: #1e3a5f;
+    margin-top: 6mm;
+    margin-bottom: 3mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 1px solid #d6d3cc;
+    page-break-after: avoid;
+  }
+
+  h4 {
+    font-size: 10.5pt;
+    color: #334155;
+    margin-top: 4mm;
+    margin-bottom: 2mm;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin-bottom: 3mm;
+    color: #334155;
+  }
+
+  .highlight {
+    background: #fef3c7;
+    border-left: 3px solid #d4740e;
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+    /* allow page breaks to prevent white gaps */
+  }
+
+  .critical-box {
+    background: #fef2f2;
+    border-left: 3px solid #c53030;
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+    /* allow page breaks to prevent white gaps */
+  }
+
+  .success-box {
+    background: #f0fdf4;
+    border-left: 3px solid #2d6a4f;
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+    /* allow page breaks to prevent white gaps */
+  }
+
+  /* ─── Tables ─── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4mm 0 6mm 0;
+    font-size: 9pt;
+  }
+
+  thead th {
+    background: #f7f6f3;
+    color: #0f172a;
+    font-weight: bold;
+    padding: 3mm 4mm;
+    text-align: left;
+    border-bottom: 2px solid #d6d3cc;
+    font-size: 9pt;
+  }
+
+  tbody td {
+    padding: 2.5mm 3mm;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #fdfcfa;
+  }
+
+  .status-pass {
+    color: #2d6a4f;
+    font-weight: bold;
+  }
+
+  .status-fail {
+    color: #c53030;
+    font-weight: bold;
+  }
+
+  .status-warn {
+    color: #d4740e;
+    font-weight: bold;
+  }
+
+  .status-partial {
+    color: #4a5568;
+    font-weight: bold;
+  }
+
+  /* ─── Charts ─── */
+  .chart-container {
+    text-align: center;
+    margin: 4mm 0;
+  }
+
+  .chart-container img {
+    max-width: 100%;
+    max-height: 120mm;
+    height: auto;
+  }
+
+  .chart-caption {
+    font-size: 8.5pt;
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 2mm;
+    text-align: center;
+  }
+
+  .chart-half {
+    display: inline-block;
+    width: 48%;
+    vertical-align: top;
+    text-align: center;
+    margin: 2mm 0;
+  }
+
+  .chart-half img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* ─── Two column layout ─── */
+  .two-col {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .two-col .col {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 2mm;
+  }
+
+  .four-col {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .four-col .col {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 1.5mm;
+  }
+
+  /* ─── Metric Cards ─── */
+  .metric-card {
+    background: #faf9f7;
+    border: 1px solid #d6d3cc;
+    border-radius: 6px;
+    padding: 2.5mm 3mm;
+    text-align: center;
+    margin: 2mm 0;
+  }
+
+  .metric-card .value {
+    font-size: 14pt;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+
+  .metric-card .label {
+    font-size: 7.5pt;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1mm;
+  }
+
+  /* ─── Action Plan ─── */
+  .action-item {
+    background: #faf9f7;
+    border-radius: 4px;
+    padding: 3mm 4mm;
+    margin: 3mm 0;
+    border-left: 3px solid #cbd5e1;
+    /* allow page breaks to prevent white gaps */
+  }
+
+  .action-item.critical {
+    border-left-color: #c53030;
+    background: #fdf2f2;
+  }
+
+  .action-item.high {
+    border-left-color: #d4740e;
+    background: #fdf8ef;
+  }
+
+  .action-item.medium {
+    border-left-color: #1e3a5f;
+    background: #f0f4f8;
+  }
+
+  .action-item.low {
+    border-left-color: #94a3b8;
+  }
+
+  .action-item h4 {
+    margin-top: 0;
+    margin-bottom: 1.5mm;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .action-item .effort {
+    font-size: 8.5pt;
+    color: #64748b;
+    float: right;
+  }
+
+  .priority-tag {
+    display: inline-block;
+    padding: 0.5mm 3mm;
+    border-radius: 3px;
+    font-size: 8pt;
+    font-weight: bold;
+    color: white;
+    margin-right: 2mm;
+    vertical-align: middle;
+  }
+
+  .priority-critical { background: #c53030; }
+  .priority-high { background: #d4740e; }
+  .priority-medium { background: #1e3a5f; }
+  .priority-low { background: #94a3b8; }
+
+  /* ─── Code blocks ─── */
+  .code-block {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 3mm 4mm;
+    border-radius: 4px;
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 8pt;
+    line-height: 1.6;
+    margin: 3mm 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    /* allow page breaks to prevent white gaps */
+  }
+
+  /* ─── Divider ─── */
+  .divider {
+    border: none;
+    border-top: 1px solid #d6d3cc;
+    margin: 5mm 0;
+  }
+
+  /* ─── Roadmap ─── */
+  .roadmap-phase {
+    background: #faf9f7;
+    border-radius: 6px;
+    padding: 4mm 5mm;
+    margin: 4mm 0;
+    border: 1px solid #d6d3cc;
+    /* allow page breaks to prevent white gaps */
+  }
+
+  .roadmap-phase h4 {
+    margin-top: 0;
+    border-bottom: none;
+    color: #1e3a5f;
+  }
+
+  .roadmap-phase ul {
+    margin: 2mm 0 0 5mm;
+    padding: 0;
+  }
+
+  .roadmap-phase li {
+    margin-bottom: 1.5mm;
+    font-size: 9.5pt;
+    color: #334155;
+  }
+
+  /* ─── Lists ─── */
+  ul {
+    margin-left: 5mm;
+    margin-bottom: 3mm;
+  }
+
+  li {
+    margin-bottom: 1.5mm;
+  }
+
+  /* ─── Data freshness ─── */
+  .data-freshness {
+    font-size: 8pt;
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 4mm;
+    padding-top: 2mm;
+    border-top: 1px solid #d6d3cc;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ======================================================= TITLE PAGE === -->
+<div class="title-page">
+  <div class="badge">Full SEO Audit Report</div>
+  <h1>cleardisk.app</h1>
+  <div class="subtitle">Prepared by Claude SEO</div>
+  <div class="score-box">
+    <div class="score-number">70<span style="font-size: 20pt; color: #94a3b8;">/100</span></div>
+    <div class="score-label">SEO Health Score</div>
+  </div>
+  <div class="meta">
+    <span>November 21, 2026</span>
+    <span>Full Audit</span>
+  </div>
+</div>
+
+
+<!-- ======================================================= TABLE OF CONTENTS === -->
+<div class="toc-page">
+  <h2>Table of Contents</h2>
+  <ul class="toc-list">
+    <li class="toc-section"><span>1. Executive Summary</span></li>
+    <li class="toc-sub"><span>Key Metrics, Critical Issues &amp; Quick Wins</span></li>
+    <li class="toc-section"><span>2. Audit Categories</span></li>
+    <li class="toc-sub"><span>What Works</span></li>
+    <li class="toc-sub"><span>Findings by Severity</span></li>
+    <li class="toc-section"><span>3. Action Plan</span></li>
+    <li class="toc-sub"><span>Phased Roadmap</span></li>
+    <li class="toc-section"><span>4. Data Sources &amp; Methodology</span></li>
+  </ul>
+</div>
+
+
+<!-- ======================================================= 1. EXECUTIVE SUMMARY === -->
+<div class="section">
+  <div class="section-header">
+    <h2>1. Executive Summary</h2>
+  </div>
+
+  <p>This report presents a comprehensive SEO audit of <strong>cleardisk.app</strong> for a <strong>Software product (paid Mac utility, one-time licence) with a large how-to content library</strong> site, generated on November 21, 2026. Findings combine technical, content, schema, performance, visual, and search-readiness evidence as available.</p>
+
+  <div class="two-col">
+    <div class="col">
+      <div class="metric-card">
+        <div class="value" style="color: #d4740e;">70/100</div>
+        <div class="label">SEO Health Score</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="critical-box">
+    <strong>Critical Issues Found:</strong>
+    <ol>
+      <li>Latest SEO-fix commit (a9a72d7) is not deployed: no security headers, asset caching, favicon or llms.txt live</li>
+      <li>Cloudflare blocks PerplexityBot and other AI crawlers with 403 while robots.txt says allow-all</li>
+      <li>Guide library looks mass-produced: 100 articles published on one day, one template, no named author</li>
+      <li>183 of 191 pages have no image and no page has a table, where ranking competitors use both</li>
+      <li>The name ClearDisk is shared with two other Mac cleaners; the domain is absent from the Common Crawl link graph</li>
+    </ol>
+  </div>
+
+  <div class="success-box">
+    <strong>Quick Wins:</strong>
+    <ol>
+      <li>Deploy main (clears security headers, asset caching, 404 page, favicon, llms.txt, press icon)</li>
+      <li>Allow PerplexityBot in Cloudflare and make robots.txt state the same policy</li>
+      <li>Retitle /best-free-mac-cleaner and /free-up-space-on-mac so the title matches the body</li>
+      <li>Add Offer markup to /pricing and put &#x27;$10 once&#x27; plus a Buy button in the pricing hero</li>
+      <li>Verify the site in Google Search Console and Bing Webmaster Tools to get real indexing and link data</li>
+    </ol>
+  </div>
+
+</div>
+
+<!-- ======================================================= 2. AUDIT CATEGORIES === -->
+<div class="section">
+  <div class="section-header">
+    <h2>2. Audit Categories</h2>
+  </div>
+
+  <h3>2.1 Technical SEO</h3>
+  <p><strong>Score:</strong> <span class="status-warn">78/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>All 201 crawled URLs return 200; no redirect chains or broken internal links</li>
+    <li>Every page has a self-referencing canonical and one H1</li>
+    <li>http to https and www to apex are single 301 hops; trailing-slash variants 308 to the clean URL</li>
+    <li>HTTP/2 with brotli; Googlebot receives byte-identical HTML to a browser</li>
+    <li>Server-rendered static HTML (not an SPA); robots.txt valid with a Sitemap line</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium">
+    <h4>Latest SEO-fix commit is not deployed <span class="status-warn">High</span></h4>
+    <p>Commit a9a72d7 on main (2026-11-21 16:38) adds security headers, long-lived asset caching, a proper 404 page, favicon.ico and llms.txt. The live site has none of them: /llms.txt and /favicon.ico return 404 and no security header is sent.</p>
+    <p><strong>Recommendation:</strong> Deploy main. That alone clears the next four findings.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>No security headers live <span class="status-warn">High</span></h4>
+    <p>No HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy or Permissions-Policy on / or a blog page. public/_headers in a9a72d7 sets all five.</p>
+    <p><strong>Recommendation:</strong> Deploy; then add a Content-Security-Policy in report-only mode.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Hashed static assets are not cached by browsers <span class="status-warn">Medium</span></h4>
+    <p>/_next/static/* CSS returns Cache-Control: public, max-age=0, must-revalidate. Fixed in a9a72d7 (one year, immutable).</p>
+    <p><strong>Recommendation:</strong> Deploy.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>404 page body is malformed <span class="status-warn">Medium</span></h4>
+    <p>A made-up path returns status 404 (correct) but the body carries the homepage title, a canonical to the homepage and two conflicting robots metas. Fixed in a9a72d7.</p>
+    <p><strong>Recommendation:</strong> Deploy, then re-check that the canonical is gone from the 404 body.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>/download?source=guides is indexable and linked from 177 pages <span class="status-warn">Low</span></h4>
+    <p>Same title, description and text as /download; canonical points to /download so the risk is small.</p>
+    <p><strong>Recommendation:</strong> Link plain /download and record the source another way (e.g. a data attribute read by the click handler), or keep it and accept the duplicate crawl.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>/favicon.ico and /apple-touch-icon.png return 404 <span class="status-warn">Low</span></h4>
+    <p>Only /icon.svg is declared. favicon.ico is in a9a72d7; there is no apple-touch-icon.</p>
+    <p><strong>Recommendation:</strong> Deploy and add a 180px apple-touch-icon.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>/privacy and /terms are indexable but not in the sitemap <span class="status-warn">Low</span></h4>
+    <p>Both return index, follow.</p>
+    <p><strong>Recommendation:</strong> Add them or leave them out on purpose.</p>
+  </div>
+  <hr class="divider">
+  <h3>2.2 Content Quality</h3>
+  <p><strong>Score:</strong> <span class="status-warn">62/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>No duplicated titles, descriptions or body text; the median page is 96% unique at the 5-word level</li>
+    <li>Median 1,384 words; only /support, /terms and /blog are under 400</li>
+    <li>macOS claims that were spot-checked are accurate and cite Apple documentation or man pages (355 links to support.apple.com)</li>
+    <li>Comparison pages disclose that ClearDisk wrote them; /about names the company, address and contact</li>
+    <li>Product mentions are restrained (median 2.9 per 1,000 words)</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium">
+    <h4>The guide library looks mass-produced <span class="status-warn">High</span></h4>
+    <p>100 of 168 articles share the publish date 2026-09-24, all 163 guides use the same skeleton and call-to-action, and 143 have exactly four FAQs. The wording is unique, but the pattern is what Google&#x27;s scaled-content and helpful-content systems look for. This is a risk judgement, not an observed penalty.</p>
+    <p><strong>Recommendation:</strong> Stop batch publishing, vary structure by topic, merge sibling pages, and add one first-hand element (screenshot, measured size, terminal output) to each guide that stays.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>No named human author anywhere <span class="status-warn">High</span></h4>
+    <p>All 168 articles carry the byline &#x27;By ClearDisk&#x27; and Organization as schema author. Only 6 of 163 guides describe a hands-on test.</p>
+    <p><strong>Recommendation:</strong> Add a real named author and reviewer with an author page, and a &#x27;Tested on [Mac model], macOS 27.x&#x27; line.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Titles that the body does not deliver <span class="status-warn">High</span></h4>
+    <p>/best-free-mac-cleaner is titled &#x27;Tested on macOS Sequoia&#x27; and mentions Sequoia 22 times while the body says no side-by-side test was run. /free-up-space-on-mac is titled &#x27;12 Steps Ranked by GB Saved&#x27; and has 5 unranked steps.</p>
+    <p><strong>Recommendation:</strong> Retitle both today, then rewrite the bodies to match.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Pages competing for the same query <span class="status-warn">High</span></h4>
+    <p>Judged from titles and H1s, not ranking data: System Data (4 pages), storage full (/free-up-space-on-mac vs /mac-storage-full and others), Docker (9 pages), /clear-npm-cache-mac vs /clear-yarn-pnpm-cache-mac, /disk-utility-mac vs /disk-utility-first-aid-mac.</p>
+    <p><strong>Recommendation:</strong> Confirm in Search Console which URL gets impressions for each query, keep one page per query, retitle or 301-merge the rest.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Modified dates are bulk-bumped <span class="status-warn">Medium</span></h4>
+    <p>69 guides show modified 2026-11-07; the commit behind it mostly changed titles and links. Sitemap lastmod matches these dates exactly.</p>
+    <p><strong>Recommendation:</strong> Change modified date and lastmod only when body content changes.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Old app versions quoted in guides <span class="status-warn">Medium</span></h4>
+    <p>&#x27;ClearDisk 1.1&#x27; on 4 pages and &#x27;2.0.0&#x27; on 8, against the current 2.2.1.</p>
+    <p><strong>Recommendation:</strong> Re-check those passages and add a build check for stale version strings.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Some guides are too cautious to answer the query <span class="status-warn">Medium</span></h4>
+    <p>/clean-docker-disk-space-mac never gives a prune command and has no code block; /what-is-system-data-on-mac promises where it lives but gives no paths.</p>
+    <p><strong>Recommendation:</strong> Lead with the answer and put the caveat beside it.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Fast-changing claims need re-verification <span class="status-warn">Medium</span></h4>
+    <p>/apple-intelligence-storage-mac quotes 8/14 GB from third-party sites while search results quote Apple at 7 GB; competitor prices on /cleardisk-vs-cleanmymac are undated.</p>
+    <p><strong>Recommendation:</strong> Verify against Apple and date-stamp prices.</p>
+  </div>
+  <hr class="divider">
+  <h3>2.3 On-Page SEO</h3>
+  <p><strong>Score:</strong> <span class="status-pass">82/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Unique title and meta description on every page; title median 53 characters, description median 154</li>
+    <li>Exactly one H1 per page; guides carry a median of 16 H2s</li>
+    <li>Every page links to /download and /pricing; click depth from the homepage is at most 2</li>
+    <li>og:title, og:url and twitter:card are set consistently</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium">
+    <h4>No tables on any page <span class="status-warn">High</span></h4>
+    <p>0 of 191 pages contain a &lt;table&gt;, including /daisydisk-alternative, /cleanmymac-alternative, /omnidisksweeper-alternative and /best-free-mac-cleaner, where the ranking competitors use comparison tables.</p>
+    <p><strong>Recommendation:</strong> Add a comparison table under the intro of each alternative and comparison page (price, view type, Trash-first deletion, System Data support, macOS 27 support).</p>
+  </div>
+  <div class="action-item medium">
+    <h4>About 12 guides have only 2-3 internal links pointing at them <span class="status-warn">Medium</span></h4>
+    <p>/omnidisksweeper-alternative and /blog/how-should-i-clean-my-mac have 2; ten more have 3. They depend entirely on the /guides hub.</p>
+    <p><strong>Recommendation:</strong> Add a &#x27;Related guides&#x27; block of 3-4 links per cluster.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>One og:image for the whole site <span class="status-warn">Medium</span></h4>
+    <p>All 190 pages use /og.png.</p>
+    <p><strong>Recommendation:</strong> Generate a per-page social image for guides and comparison pages.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>A promotional block sits between the summary and step 1 on every guide <span class="status-warn">Medium</span></h4>
+    <p>Reported by the search-intent review (&#x27;Your files deserve a second look&#x27;).</p>
+    <p><strong>Recommendation:</strong> Move it below the second step.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>H1 text loses its space at line breaks <span class="status-warn">Low</span></h4>
+    <p>e.g. &#x27;See what’s filling your Mac,and what’s keeping it busy.&#x27;</p>
+    <p><strong>Recommendation:</strong> Add a space at the break.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Footer and nav labels are H2s on every page <span class="status-warn">Low</span></h4>
+    <p>&#x27;Learn&#x27;, &#x27;Support&#x27;, &#x27;Features&#x27;, &#x27;Product&#x27;, &#x27;Legal&#x27;, &#x27;Get ClearDisk&#x27;.</p>
+    <p><strong>Recommendation:</strong> Demote them to non-heading elements.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Outbound links to a staging host <span class="status-warn">Low</span></h4>
+    <p>/daisydisk-alternative links twice to omnistaging.omnigroup.com.</p>
+    <p><strong>Recommendation:</strong> Point them at the public omnigroup.com page.</p>
+  </div>
+  <hr class="divider">
+  <h3>2.4 Schema / Structured Data</h3>
+  <p><strong>Score:</strong> <span class="status-warn">58/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Every JSON-LD block parses; one consistent Organization @id on all 191 pages</li>
+    <li>BreadcrumbList valid on 177 pages</li>
+    <li>Article headlines under 110 characters; visible dates match dateModified</li>
+    <li>WebSite on the homepage only, without SearchAction, is correct</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium">
+    <h4>/pricing has no price markup <span class="status-warn">High</span></h4>
+    <p>/pricing, /features, /faq, /support, /press and /blog carry Organization only. SoftwareApplication with Offer exists only on / and /download.</p>
+    <p><strong>Recommendation:</strong> Add WebPage, BreadcrumbList and an Offer (10 USD) to /pricing; add WebPage and BreadcrumbList to the others. Ready-to-paste JSON-LD is in findings/schema.md.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Homepage FAQ answers are in the markup but not in the served HTML <span class="status-warn">High</span></h4>
+    <p>All 7 questions are in the HTML; none of the 7 answers are, although FAQPage JSON-LD includes them. Marked-up content must be visible on the page.</p>
+    <p><strong>Recommendation:</strong> Server-render the answers (a native &lt;details&gt; element works) or drop FAQPage from the homepage.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>SoftwareApplication cannot earn a rich result <span class="status-warn">Medium</span></h4>
+    <p>Google requires aggregateRating or review; none exist on the site, so none can be added honestly.</p>
+    <p><strong>Recommendation:</strong> Leave as is until there are real, visible reviews.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>HowTo markup on 135 pages no longer does anything <span class="status-warn">Medium</span></h4>
+    <p>Google retired HowTo rich results; the markup adds 3-6 KB per page.</p>
+    <p><strong>Recommendation:</strong> Remove it from the guide and blog templates.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Article markup has no Person author and rarely an image <span class="status-warn">Medium</span></h4>
+    <p>Author is Organization on all 168 articles; image present on 7.</p>
+    <p><strong>Recommendation:</strong> Add a real Person author with a profile page, and an image per article.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Organization is thin <span class="status-warn">Medium</span></h4>
+    <p>sameAs lists two GitHub repos; no contactPoint. A Wikidata entry for the app was reported (Q141806146) and is not linked.</p>
+    <p><strong>Recommendation:</strong> Confirm the Wikidata entry is yours, then add it and other real profiles to sameAs.</p>
+  </div>
+  <hr class="divider">
+  <h3>2.5 Performance (CWV)</h3>
+  <p><strong>Score:</strong> <span class="status-pass">94/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Lab Lighthouse: mobile 87-100, desktop 98-100 across four page types; CLS 0 everywhere</li>
+    <li>LCP is text at 1.2-1.4s on mobile; no web fonts, no render-blocking images</li>
+    <li>Brotli served; /guides is 357 KB raw but 37 KB over the wire</li>
+    <li>Only third party is the Cloudflare Insights beacon</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium">
+    <h4>No field data <span class="status-warn">Medium</span></h4>
+    <p>PageSpeed Insights was rate-limited without an API key and CrUX needs one, so there is no real-user LCP or INP. Scores here are single local Lighthouse runs.</p>
+    <p><strong>Recommendation:</strong> Add a free Google API key to claude-seo, or read Core Web Vitals in Search Console.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Mobile homepage has a 490ms blocking task <span class="status-warn">Medium</span></h4>
+    <p>One 641ms long task around 1.3s, probably hydration of the product demo. Single run.</p>
+    <p><strong>Recommendation:</strong> Re-run to confirm, then lazy-load the demo component.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>About 235 KB of JavaScript ships on static text pages <span class="status-warn">Low</span></h4>
+    <p>Guides and pricing hydrate although they are static.</p>
+    <p><strong>Recommendation:</strong> Avoid client hydration on content routes.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>/guides prefetches 179 links <span class="status-warn">Low</span></h4>
+    <p>RSC prefetches of 57-114 KB.</p>
+    <p><strong>Recommendation:</strong> Set prefetch={false} on that list.</p>
+  </div>
+  <hr class="divider">
+  <h3>2.6 AI Search Readiness</h3>
+  <p><strong>Score:</strong> <span class="status-fail">47/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Googlebot, bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Perplexity-User and Applebot all get full 200 responses</li>
+    <li>Server-rendered HTML; price and refund terms readable without JavaScript</li>
+    <li>Every guide has question-style FAQ headings answered directly in 31-55 words</li>
+    <li>Agent-UX heuristic 100/100 on /, /pricing and /download: every control has an accessible name</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium">
+    <h4>Cloudflare returns 403 to PerplexityBot and other AI crawlers while robots.txt allows everything <span class="status-warn">High</span></h4>
+    <p>PerplexityBot, GPTBot, ClaudeBot, CCBot, Amazonbot, Bytespider and cohere-ai get a 25-byte 403 from Cloudflare. Re-tested 2026-11-21 with spoofed user agents; real bots from verified IPs are assumed to get the same. PerplexityBot builds Perplexity&#x27;s search index, so this removes the site from it.</p>
+    <p><strong>Recommendation:</strong> In Cloudflare&#x27;s AI bot settings, allow PerplexityBot (and Amazonbot if wanted). Blocking training crawlers such as GPTBot and CCBot is a legitimate choice; state it in robots.txt so the two agree.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>The name &#x27;ClearDisk&#x27; resolves to other products <span class="status-warn">High</span></h4>
+    <p>Reported from web searches by two reviewers: Nektony&#x27;s App Store ClearDisk, the open-source bysiber/cleardisk on GitHub (which ranks for the Docker query) and a &#x27;potentially unwanted program&#x27; warning for an unrelated ClearDisk. cleardisk.app did not appear for &#x27;cleardisk mac app&#x27; in those searches.</p>
+    <p><strong>Recommendation:</strong> Use a qualified name in schema (alternateName, sameAs), add a short &#x27;Which ClearDisk?&#x27; note on /about or /faq, and list the app in directories under that qualified name.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Few specific numbers <span class="status-warn">High</span></h4>
+    <p>131 of 191 pages contain no GB/MB/% figure.</p>
+    <p><strong>Recommendation:</strong> Open each answer with a definition, a typical size and the folder path.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Almost no off-site presence <span class="status-warn">Medium</span></h4>
+    <p>No Hacker News, YouTube or press mentions found; MacUpdate 404; no Homebrew cask. Reddit, Product Hunt and AlternativeTo could not be checked.</p>
+    <p><strong>Recommendation:</strong> See Phase 3 of the action plan.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>/llms.txt returns 404 <span class="status-warn">Low</span></h4>
+    <p>File exists in a9a72d7. Google ignores llms.txt; treat it as optional.</p>
+    <p><strong>Recommendation:</strong> Deploy.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Lighthouse Agentic Browsing fraction not measured <span class="status-warn">Info</span></h4>
+    <p>PageSpeed Insights returned 429 without an API key.</p>
+    <p><strong>Recommendation:</strong> Re-run with a key.</p>
+  </div>
+  <hr class="divider">
+  <h3>2.7 Images</h3>
+  <p><strong>Score:</strong> <span class="status-warn">50/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>All 11 &lt;img&gt; elements have width, height and lazy loading</li>
+    <li>Alt text is specific and accurate</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium">
+    <h4>183 of 191 pages contain no image <span class="status-warn">High</span></h4>
+    <p>The homepage, /features, /pricing and /download have none (UI mock-ups are inline SVG). Only three distinct content images exist across about 170 guides. The ranking competitors show screenshots.</p>
+    <p><strong>Recommendation:</strong> Add real app screenshots to the homepage and /features, and annotated macOS 27 screenshots to the top 20 guides.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>Press icon is 676 KB for a 192px display <span class="status-warn">Medium</span></h4>
+    <p>/press/cleardisk-app-icon.png. An 83 KB preview is in a9a72d7.</p>
+    <p><strong>Recommendation:</strong> Deploy.</p>
+  </div>
+  <div class="action-item medium">
+    <h4>No modern formats <span class="status-warn">Medium</span></h4>
+    <p>All images are JPEG or PNG.</p>
+    <p><strong>Recommendation:</strong> Serve WebP or AVIF with srcset.</p>
+  </div>
+  <hr class="divider">
+</div>
+
+<!-- ======================================================= 3. ACTION PLAN === -->
+<div class="section">
+  <div class="section-header">
+    <h2>3. Action Plan</h2>
+  </div>
+
+  <div class="roadmap-phase">
+    <h4>Phase 1: Critical Fixes <span class="effort">Week 1</span></h4>
+    <ul>
+      <li>Deploy main (commit a9a72d7) and re-check headers, /llms.txt, /favicon.ico and the 404 page</li>
+      <li>Cloudflare: allow PerplexityBot; decide the training-crawler policy and mirror it in robots.txt</li>
+      <li>Retitle /best-free-mac-cleaner (drop &#x27;Tested on macOS Sequoia&#x27;) and /free-up-space-on-mac (drop &#x27;12 Steps Ranked by GB Saved&#x27;)</li>
+      <li>Server-render the homepage FAQ answers or remove FAQPage from the homepage</li>
+      <li>Fix the two omnistaging.omnigroup.com links on /daisydisk-alternative</li>
+      <li>Verify Google Search Console and Bing Webmaster Tools; submit the sitemap</li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4>Phase 2: High-Impact Improvements <span class="effort">Weeks 2-3</span></h4>
+    <ul>
+      <li>Pricing page: show &#x27;$10 once&#x27; and a Buy button in the first mobile screen; add Buy to the mobile header</li>
+      <li>Shrink the consent banner on mobile to a slim bar</li>
+      <li>Add Offer, WebPage and BreadcrumbList markup to /pricing; WebPage and BreadcrumbList to /features, /faq, /support, /press, /blog</li>
+      <li>Add comparison tables to the four alternative and comparison pages</li>
+      <li>Add copyable command blocks to /clean-docker-disk-space-mac and the other developer-cache guides that lack them</li>
+      <li>Add real screenshots to the homepage, /features and the top 20 guides</li>
+      <li>Add a &#x27;Related guides&#x27; block so no guide has fewer than 5 inlinks</li>
+      <li>Remove HowTo markup from the guide and blog templates</li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4>Phase 3: Content &amp; Authority <span class="effort">Month 2</span></h4>
+    <ul>
+      <li>Add a named author and reviewer, an author page, and a &#x27;Tested on&#x27; line to every guide</li>
+      <li>Use Search Console data to resolve competing pages (System Data, storage full, Docker, npm/yarn caches): one page per query, 301 the rest</li>
+      <li>Retest /best-free-mac-cleaner on macOS 27 and update the stale ClearDisk 1.1 / 2.0.0 passages</li>
+      <li>Disambiguate the brand: qualified name in schema, Wikidata link, a &#x27;Which ClearDisk?&#x27; note, directory listings</li>
+      <li>Launch /icloud-doctor on Show HN, Product Hunt and Mac forums; pitch the alternative-list editors; offer developer-cache guides to newsletters</li>
+      <li>Publish one original dataset (e.g. what fills System Data) for Mac press to cite</li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4>Phase 4: Monitoring &amp; Iteration <span class="effort">Ongoing</span></h4>
+    <ul>
+      <li>Set lastmod and modified dates only on real body changes</li>
+      <li>Add a free Google API key to claude-seo for field Core Web Vitals and the Lighthouse agentic score, then re-run this audit</li>
+      <li>Capture a drift baseline (claude-seo drift baseline) after the Phase 1 deploy</li>
+      <li>Publish in small batches with a first-hand element per guide</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======================================================= DATA SOURCES & METHODOLOGY === -->
+<div class="section" style="text-align: center; padding-top: 15mm;">
+  <hr class="divider">
+  <h3 style="text-align: left;">Data Sources &amp; Methodology</h3>
+  <table>
+    <thead>
+      <tr><th>Source</th><th>Description</th><th>Update Frequency</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>PageSpeed Insights API</td>
+          <td>Lighthouse lab audit (mobile emulation, Moto G Power, slow 4G)</td>
+          <td>Real-time</td></tr>
+      <tr><td>Chrome UX Report (CrUX)</td>
+          <td>28-day rolling field data from real Chrome users</td>
+          <td>Daily ~04:00 UTC</td></tr>
+      <tr><td>CrUX History API</td>
+          <td>25-week p75 trend data per metric</td>
+          <td>Weekly</td></tr>
+      <tr><td>Google Search Console</td>
+          <td>Search Analytics (clicks, impressions, CTR, position)</td>
+          <td>2-3 day lag</td></tr>
+      <tr><td>URL Inspection API</td>
+          <td>Per-URL index status, coverage state, crawl info</td>
+          <td>Real-time (2,000/day)</td></tr>
+    </tbody>
+  </table>
+  <p style="color: #94a3b8; font-size: 9pt; margin-top: 5mm;">
+    Report generated by Claude SEO (Google SEO Intelligence Skill), November 21, 2026<br>
+    Methodology based on Google Web Vitals thresholds, Search Console documentation, and Lighthouse scoring algorithms.
+  </p>
+</div>
+
+</body>
+</html>

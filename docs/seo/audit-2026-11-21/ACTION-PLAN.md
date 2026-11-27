@@ -1,0 +1,90 @@
+# cleardisk.app — SEO Action Plan
+
+From the audit of 2026-11-21 (health score 70/100). Full findings: [FULL-AUDIT-REPORT.md](FULL-AUDIT-REPORT.md)
+
+## Phase 1: Critical Fixes (Week 1)
+
+- [ ] Deploy main (commit a9a72d7) and re-check headers, /llms.txt, /favicon.ico and the 404 page
+- [ ] Cloudflare: allow PerplexityBot; decide the training-crawler policy and mirror it in robots.txt
+- [ ] Retitle /best-free-mac-cleaner (drop 'Tested on macOS Sequoia') and /free-up-space-on-mac (drop '12 Steps Ranked by GB Saved')
+- [ ] Server-render the homepage FAQ answers or remove FAQPage from the homepage
+- [ ] Fix the two omnistaging.omnigroup.com links on /daisydisk-alternative
+- [ ] Verify Google Search Console and Bing Webmaster Tools; submit the sitemap
+
+## Phase 2: High-Impact Improvements (Weeks 2-3)
+
+- [ ] Pricing page: show '$10 once' and a Buy button in the first mobile screen; add Buy to the mobile header
+- [ ] Shrink the consent banner on mobile to a slim bar
+- [ ] Add Offer, WebPage and BreadcrumbList markup to /pricing; WebPage and BreadcrumbList to /features, /faq, /support, /press, /blog
+- [ ] Add comparison tables to the four alternative and comparison pages
+- [ ] Add copyable command blocks to /clean-docker-disk-space-mac and the other developer-cache guides that lack them
+- [ ] Add real screenshots to the homepage, /features and the top 20 guides
+- [ ] Add a 'Related guides' block so no guide has fewer than 5 inlinks
+- [ ] Remove HowTo markup from the guide and blog templates
+
+## Phase 3: Content & Authority (Month 2)
+
+- [ ] Add a named author and reviewer, an author page, and a 'Tested on' line to every guide
+- [ ] Use Search Console data to resolve competing pages (System Data, storage full, Docker, npm/yarn caches): one page per query, 301 the rest
+- [ ] Retest /best-free-mac-cleaner on macOS 27 and update the stale ClearDisk 1.1 / 2.0.0 passages
+- [ ] Disambiguate the brand: qualified name in schema, Wikidata link, a 'Which ClearDisk?' note, directory listings
+- [ ] Launch /icloud-doctor on Show HN, Product Hunt and Mac forums; pitch the alternative-list editors; offer developer-cache guides to newsletters
+- [ ] Publish one original dataset (e.g. what fills System Data) for Mac press to cite
+
+## Phase 4: Monitoring & Iteration (Ongoing)
+
+- [ ] Set lastmod and modified dates only on real body changes
+- [ ] Add a free Google API key to claude-seo for field Core Web Vitals and the Lighthouse agentic score, then re-run this audit
+- [ ] Capture a drift baseline (claude-seo drift baseline) after the Phase 1 deploy
+- [ ] Publish in small batches with a first-hand element per guide
+
+## All findings by priority
+
+### High
+
+- **Latest SEO-fix commit is not deployed** (Technical SEO): Deploy main. That alone clears the next four findings.
+- **No security headers live** (Technical SEO): Deploy; then add a Content-Security-Policy in report-only mode.
+- **The guide library looks mass-produced** (Content Quality): Stop batch publishing, vary structure by topic, merge sibling pages, and add one first-hand element (screenshot, measured size, terminal output) to each guide that stays.
+- **No named human author anywhere** (Content Quality): Add a real named author and reviewer with an author page, and a 'Tested on [Mac model], macOS 27.x' line.
+- **Titles that the body does not deliver** (Content Quality): Retitle both today, then rewrite the bodies to match.
+- **Pages competing for the same query** (Content Quality): Confirm in Search Console which URL gets impressions for each query, keep one page per query, retitle or 301-merge the rest.
+- **No tables on any page** (On-Page SEO): Add a comparison table under the intro of each alternative and comparison page (price, view type, Trash-first deletion, System Data support, macOS 27 support).
+- **/pricing has no price markup** (Schema / Structured Data): Add WebPage, BreadcrumbList and an Offer (10 USD) to /pricing; add WebPage and BreadcrumbList to the others. Ready-to-paste JSON-LD is in findings/schema.md.
+- **Homepage FAQ answers are in the markup but not in the served HTML** (Schema / Structured Data): Server-render the answers (a native <details> element works) or drop FAQPage from the homepage.
+- **Cloudflare returns 403 to PerplexityBot and other AI crawlers while robots.txt allows everything** (AI Search Readiness): In Cloudflare's AI bot settings, allow PerplexityBot (and Amazonbot if wanted). Blocking training crawlers such as GPTBot and CCBot is a legitimate choice; state it in robots.txt so the two agree.
+- **The name 'ClearDisk' resolves to other products** (AI Search Readiness): Use a qualified name in schema (alternateName, sameAs), add a short 'Which ClearDisk?' note on /about or /faq, and list the app in directories under that qualified name.
+- **Few specific numbers** (AI Search Readiness): Open each answer with a definition, a typical size and the folder path.
+- **183 of 191 pages contain no image** (Images): Add real app screenshots to the homepage and /features, and annotated macOS 27 screenshots to the top 20 guides.
+
+### Medium
+
+- **Hashed static assets are not cached by browsers** (Technical SEO): Deploy.
+- **404 page body is malformed** (Technical SEO): Deploy, then re-check that the canonical is gone from the 404 body.
+- **Modified dates are bulk-bumped** (Content Quality): Change modified date and lastmod only when body content changes.
+- **Old app versions quoted in guides** (Content Quality): Re-check those passages and add a build check for stale version strings.
+- **Some guides are too cautious to answer the query** (Content Quality): Lead with the answer and put the caveat beside it.
+- **Fast-changing claims need re-verification** (Content Quality): Verify against Apple and date-stamp prices.
+- **About 12 guides have only 2-3 internal links pointing at them** (On-Page SEO): Add a 'Related guides' block of 3-4 links per cluster.
+- **One og:image for the whole site** (On-Page SEO): Generate a per-page social image for guides and comparison pages.
+- **A promotional block sits between the summary and step 1 on every guide** (On-Page SEO): Move it below the second step.
+- **SoftwareApplication cannot earn a rich result** (Schema / Structured Data): Leave as is until there are real, visible reviews.
+- **HowTo markup on 135 pages no longer does anything** (Schema / Structured Data): Remove it from the guide and blog templates.
+- **Article markup has no Person author and rarely an image** (Schema / Structured Data): Add a real Person author with a profile page, and an image per article.
+- **Organization is thin** (Schema / Structured Data): Confirm the Wikidata entry is yours, then add it and other real profiles to sameAs.
+- **No field data** (Performance (CWV)): Add a free Google API key to claude-seo, or read Core Web Vitals in Search Console.
+- **Mobile homepage has a 490ms blocking task** (Performance (CWV)): Re-run to confirm, then lazy-load the demo component.
+- **Almost no off-site presence** (AI Search Readiness): See Phase 3 of the action plan.
+- **Press icon is 676 KB for a 192px display** (Images): Deploy.
+- **No modern formats** (Images): Serve WebP or AVIF with srcset.
+
+### Low
+
+- **/download?source=guides is indexable and linked from 177 pages** (Technical SEO): Link plain /download and record the source another way (e.g. a data attribute read by the click handler), or keep it and accept the duplicate crawl.
+- **/favicon.ico and /apple-touch-icon.png return 404** (Technical SEO): Deploy and add a 180px apple-touch-icon.
+- **/privacy and /terms are indexable but not in the sitemap** (Technical SEO): Add them or leave them out on purpose.
+- **H1 text loses its space at line breaks** (On-Page SEO): Add a space at the break.
+- **Footer and nav labels are H2s on every page** (On-Page SEO): Demote them to non-heading elements.
+- **Outbound links to a staging host** (On-Page SEO): Point them at the public omnigroup.com page.
+- **About 235 KB of JavaScript ships on static text pages** (Performance (CWV)): Avoid client hydration on content routes.
+- **/guides prefetches 179 links** (Performance (CWV)): Set prefetch={false} on that list.
+- **/llms.txt returns 404** (AI Search Readiness): Deploy.

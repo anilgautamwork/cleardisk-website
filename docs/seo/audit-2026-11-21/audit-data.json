@@ -1,0 +1,408 @@
+{
+  "summary": {
+    "health_score": 70,
+    "business_type": "Software product (paid Mac utility, one-time licence) with a large how-to content library",
+    "top_findings": [
+      "Latest SEO-fix commit (a9a72d7) is not deployed: no security headers, asset caching, favicon or llms.txt live",
+      "Cloudflare blocks PerplexityBot and other AI crawlers with 403 while robots.txt says allow-all",
+      "Guide library looks mass-produced: 100 articles published on one day, one template, no named author",
+      "183 of 191 pages have no image and no page has a table, where ranking competitors use both",
+      "The name ClearDisk is shared with two other Mac cleaners; the domain is absent from the Common Crawl link graph"
+    ],
+    "quick_wins": [
+      "Deploy main (clears security headers, asset caching, 404 page, favicon, llms.txt, press icon)",
+      "Allow PerplexityBot in Cloudflare and make robots.txt state the same policy",
+      "Retitle /best-free-mac-cleaner and /free-up-space-on-mac so the title matches the body",
+      "Add Offer markup to /pricing and put '$10 once' plus a Buy button in the pricing hero",
+      "Verify the site in Google Search Console and Bing Webmaster Tools to get real indexing and link data"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 78,
+      "what_works": [
+        "All 201 crawled URLs return 200; no redirect chains or broken internal links",
+        "Every page has a self-referencing canonical and one H1",
+        "http to https and www to apex are single 301 hops; trailing-slash variants 308 to the clean URL",
+        "HTTP/2 with brotli; Googlebot receives byte-identical HTML to a browser",
+        "Server-rendered static HTML (not an SPA); robots.txt valid with a Sitemap line"
+      ],
+      "findings": [
+        {
+          "title": "Latest SEO-fix commit is not deployed",
+          "severity": "High",
+          "description": "Commit a9a72d7 on main (2026-11-21 16:38) adds security headers, long-lived asset caching, a proper 404 page, favicon.ico and llms.txt. The live site has none of them: /llms.txt and /favicon.ico return 404 and no security header is sent.",
+          "recommendation": "Deploy main. That alone clears the next four findings."
+        },
+        {
+          "title": "No security headers live",
+          "severity": "High",
+          "description": "No HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy or Permissions-Policy on / or a blog page. public/_headers in a9a72d7 sets all five.",
+          "recommendation": "Deploy; then add a Content-Security-Policy in report-only mode."
+        },
+        {
+          "title": "Hashed static assets are not cached by browsers",
+          "severity": "Medium",
+          "description": "/_next/static/* CSS returns Cache-Control: public, max-age=0, must-revalidate. Fixed in a9a72d7 (one year, immutable).",
+          "recommendation": "Deploy."
+        },
+        {
+          "title": "404 page body is malformed",
+          "severity": "Medium",
+          "description": "A made-up path returns status 404 (correct) but the body carries the homepage title, a canonical to the homepage and two conflicting robots metas. Fixed in a9a72d7.",
+          "recommendation": "Deploy, then re-check that the canonical is gone from the 404 body."
+        },
+        {
+          "title": "/download?source=guides is indexable and linked from 177 pages",
+          "severity": "Low",
+          "description": "Same title, description and text as /download; canonical points to /download so the risk is small.",
+          "recommendation": "Link plain /download and record the source another way (e.g. a data attribute read by the click handler), or keep it and accept the duplicate crawl."
+        },
+        {
+          "title": "/favicon.ico and /apple-touch-icon.png return 404",
+          "severity": "Low",
+          "description": "Only /icon.svg is declared. favicon.ico is in a9a72d7; there is no apple-touch-icon.",
+          "recommendation": "Deploy and add a 180px apple-touch-icon."
+        },
+        {
+          "title": "/privacy and /terms are indexable but not in the sitemap",
+          "severity": "Low",
+          "description": "Both return index, follow.",
+          "recommendation": "Add them or leave them out on purpose."
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 62,
+      "what_works": [
+        "No duplicated titles, descriptions or body text; the median page is 96% unique at the 5-word level",
+        "Median 1,384 words; only /support, /terms and /blog are under 400",
+        "macOS claims that were spot-checked are accurate and cite Apple documentation or man pages (355 links to support.apple.com)",
+        "Comparison pages disclose that ClearDisk wrote them; /about names the company, address and contact",
+        "Product mentions are restrained (median 2.9 per 1,000 words)"
+      ],
+      "findings": [
+        {
+          "title": "The guide library looks mass-produced",
+          "severity": "High",
+          "description": "100 of 168 articles share the publish date 2026-09-24, all 163 guides use the same skeleton and call-to-action, and 143 have exactly four FAQs. The wording is unique, but the pattern is what Google's scaled-content and helpful-content systems look for. This is a risk judgement, not an observed penalty.",
+          "recommendation": "Stop batch publishing, vary structure by topic, merge sibling pages, and add one first-hand element (screenshot, measured size, terminal output) to each guide that stays."
+        },
+        {
+          "title": "No named human author anywhere",
+          "severity": "High",
+          "description": "All 168 articles carry the byline 'By ClearDisk' and Organization as schema author. Only 6 of 163 guides describe a hands-on test.",
+          "recommendation": "Add a real named author and reviewer with an author page, and a 'Tested on [Mac model], macOS 27.x' line."
+        },
+        {
+          "title": "Titles that the body does not deliver",
+          "severity": "High",
+          "description": "/best-free-mac-cleaner is titled 'Tested on macOS Sequoia' and mentions Sequoia 22 times while the body says no side-by-side test was run. /free-up-space-on-mac is titled '12 Steps Ranked by GB Saved' and has 5 unranked steps.",
+          "recommendation": "Retitle both today, then rewrite the bodies to match."
+        },
+        {
+          "title": "Pages competing for the same query",
+          "severity": "High",
+          "description": "Judged from titles and H1s, not ranking data: System Data (4 pages), storage full (/free-up-space-on-mac vs /mac-storage-full and others), Docker (9 pages), /clear-npm-cache-mac vs /clear-yarn-pnpm-cache-mac, /disk-utility-mac vs /disk-utility-first-aid-mac.",
+          "recommendation": "Confirm in Search Console which URL gets impressions for each query, keep one page per query, retitle or 301-merge the rest."
+        },
+        {
+          "title": "Modified dates are bulk-bumped",
+          "severity": "Medium",
+          "description": "69 guides show modified 2026-11-07; the commit behind it mostly changed titles and links. Sitemap lastmod matches these dates exactly.",
+          "recommendation": "Change modified date and lastmod only when body content changes."
+        },
+        {
+          "title": "Old app versions quoted in guides",
+          "severity": "Medium",
+          "description": "'ClearDisk 1.1' on 4 pages and '2.0.0' on 8, against the current 2.2.1.",
+          "recommendation": "Re-check those passages and add a build check for stale version strings."
+        },
+        {
+          "title": "Some guides are too cautious to answer the query",
+          "severity": "Medium",
+          "description": "/clean-docker-disk-space-mac never gives a prune command and has no code block; /what-is-system-data-on-mac promises where it lives but gives no paths.",
+          "recommendation": "Lead with the answer and put the caveat beside it."
+        },
+        {
+          "title": "Fast-changing claims need re-verification",
+          "severity": "Medium",
+          "description": "/apple-intelligence-storage-mac quotes 8/14 GB from third-party sites while search results quote Apple at 7 GB; competitor prices on /cleardisk-vs-cleanmymac are undated.",
+          "recommendation": "Verify against Apple and date-stamp prices."
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 82,
+      "what_works": [
+        "Unique title and meta description on every page; title median 53 characters, description median 154",
+        "Exactly one H1 per page; guides carry a median of 16 H2s",
+        "Every page links to /download and /pricing; click depth from the homepage is at most 2",
+        "og:title, og:url and twitter:card are set consistently"
+      ],
+      "findings": [
+        {
+          "title": "No tables on any page",
+          "severity": "High",
+          "description": "0 of 191 pages contain a <table>, including /daisydisk-alternative, /cleanmymac-alternative, /omnidisksweeper-alternative and /best-free-mac-cleaner, where the ranking competitors use comparison tables.",
+          "recommendation": "Add a comparison table under the intro of each alternative and comparison page (price, view type, Trash-first deletion, System Data support, macOS 27 support)."
+        },
+        {
+          "title": "About 12 guides have only 2-3 internal links pointing at them",
+          "severity": "Medium",
+          "description": "/omnidisksweeper-alternative and /blog/how-should-i-clean-my-mac have 2; ten more have 3. They depend entirely on the /guides hub.",
+          "recommendation": "Add a 'Related guides' block of 3-4 links per cluster."
+        },
+        {
+          "title": "One og:image for the whole site",
+          "severity": "Medium",
+          "description": "All 190 pages use /og.png.",
+          "recommendation": "Generate a per-page social image for guides and comparison pages."
+        },
+        {
+          "title": "A promotional block sits between the summary and step 1 on every guide",
+          "severity": "Medium",
+          "description": "Reported by the search-intent review ('Your files deserve a second look').",
+          "recommendation": "Move it below the second step."
+        },
+        {
+          "title": "H1 text loses its space at line breaks",
+          "severity": "Low",
+          "description": "e.g. 'See what’s filling your Mac,and what’s keeping it busy.'",
+          "recommendation": "Add a space at the break."
+        },
+        {
+          "title": "Footer and nav labels are H2s on every page",
+          "severity": "Low",
+          "description": "'Learn', 'Support', 'Features', 'Product', 'Legal', 'Get ClearDisk'.",
+          "recommendation": "Demote them to non-heading elements."
+        },
+        {
+          "title": "Outbound links to a staging host",
+          "severity": "Low",
+          "description": "/daisydisk-alternative links twice to omnistaging.omnigroup.com.",
+          "recommendation": "Point them at the public omnigroup.com page."
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 58,
+      "what_works": [
+        "Every JSON-LD block parses; one consistent Organization @id on all 191 pages",
+        "BreadcrumbList valid on 177 pages",
+        "Article headlines under 110 characters; visible dates match dateModified",
+        "WebSite on the homepage only, without SearchAction, is correct"
+      ],
+      "findings": [
+        {
+          "title": "/pricing has no price markup",
+          "severity": "High",
+          "description": "/pricing, /features, /faq, /support, /press and /blog carry Organization only. SoftwareApplication with Offer exists only on / and /download.",
+          "recommendation": "Add WebPage, BreadcrumbList and an Offer (10 USD) to /pricing; add WebPage and BreadcrumbList to the others. Ready-to-paste JSON-LD is in findings/schema.md."
+        },
+        {
+          "title": "Homepage FAQ answers are in the markup but not in the served HTML",
+          "severity": "High",
+          "description": "All 7 questions are in the HTML; none of the 7 answers are, although FAQPage JSON-LD includes them. Marked-up content must be visible on the page.",
+          "recommendation": "Server-render the answers (a native <details> element works) or drop FAQPage from the homepage."
+        },
+        {
+          "title": "SoftwareApplication cannot earn a rich result",
+          "severity": "Medium",
+          "description": "Google requires aggregateRating or review; none exist on the site, so none can be added honestly.",
+          "recommendation": "Leave as is until there are real, visible reviews."
+        },
+        {
+          "title": "HowTo markup on 135 pages no longer does anything",
+          "severity": "Medium",
+          "description": "Google retired HowTo rich results; the markup adds 3-6 KB per page.",
+          "recommendation": "Remove it from the guide and blog templates."
+        },
+        {
+          "title": "Article markup has no Person author and rarely an image",
+          "severity": "Medium",
+          "description": "Author is Organization on all 168 articles; image present on 7.",
+          "recommendation": "Add a real Person author with a profile page, and an image per article."
+        },
+        {
+          "title": "Organization is thin",
+          "severity": "Medium",
+          "description": "sameAs lists two GitHub repos; no contactPoint. A Wikidata entry for the app was reported (Q141806146) and is not linked.",
+          "recommendation": "Confirm the Wikidata entry is yours, then add it and other real profiles to sameAs."
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 94,
+      "what_works": [
+        "Lab Lighthouse: mobile 87-100, desktop 98-100 across four page types; CLS 0 everywhere",
+        "LCP is text at 1.2-1.4s on mobile; no web fonts, no render-blocking images",
+        "Brotli served; /guides is 357 KB raw but 37 KB over the wire",
+        "Only third party is the Cloudflare Insights beacon"
+      ],
+      "findings": [
+        {
+          "title": "No field data",
+          "severity": "Medium",
+          "description": "PageSpeed Insights was rate-limited without an API key and CrUX needs one, so there is no real-user LCP or INP. Scores here are single local Lighthouse runs.",
+          "recommendation": "Add a free Google API key to claude-seo, or read Core Web Vitals in Search Console."
+        },
+        {
+          "title": "Mobile homepage has a 490ms blocking task",
+          "severity": "Medium",
+          "description": "One 641ms long task around 1.3s, probably hydration of the product demo. Single run.",
+          "recommendation": "Re-run to confirm, then lazy-load the demo component."
+        },
+        {
+          "title": "About 235 KB of JavaScript ships on static text pages",
+          "severity": "Low",
+          "description": "Guides and pricing hydrate although they are static.",
+          "recommendation": "Avoid client hydration on content routes."
+        },
+        {
+          "title": "/guides prefetches 179 links",
+          "severity": "Low",
+          "description": "RSC prefetches of 57-114 KB.",
+          "recommendation": "Set prefetch={false} on that list."
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 47,
+      "what_works": [
+        "Googlebot, bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Perplexity-User and Applebot all get full 200 responses",
+        "Server-rendered HTML; price and refund terms readable without JavaScript",
+        "Every guide has question-style FAQ headings answered directly in 31-55 words",
+        "Agent-UX heuristic 100/100 on /, /pricing and /download: every control has an accessible name"
+      ],
+      "findings": [
+        {
+          "title": "Cloudflare returns 403 to PerplexityBot and other AI crawlers while robots.txt allows everything",
+          "severity": "High",
+          "description": "PerplexityBot, GPTBot, ClaudeBot, CCBot, Amazonbot, Bytespider and cohere-ai get a 25-byte 403 from Cloudflare. Re-tested 2026-11-21 with spoofed user agents; real bots from verified IPs are assumed to get the same. PerplexityBot builds Perplexity's search index, so this removes the site from it.",
+          "recommendation": "In Cloudflare's AI bot settings, allow PerplexityBot (and Amazonbot if wanted). Blocking training crawlers such as GPTBot and CCBot is a legitimate choice; state it in robots.txt so the two agree."
+        },
+        {
+          "title": "The name 'ClearDisk' resolves to other products",
+          "severity": "High",
+          "description": "Reported from web searches by two reviewers: Nektony's App Store ClearDisk, the open-source bysiber/cleardisk on GitHub (which ranks for the Docker query) and a 'potentially unwanted program' warning for an unrelated ClearDisk. cleardisk.app did not appear for 'cleardisk mac app' in those searches.",
+          "recommendation": "Use a qualified name in schema (alternateName, sameAs), add a short 'Which ClearDisk?' note on /about or /faq, and list the app in directories under that qualified name."
+        },
+        {
+          "title": "Few specific numbers",
+          "severity": "High",
+          "description": "131 of 191 pages contain no GB/MB/% figure.",
+          "recommendation": "Open each answer with a definition, a typical size and the folder path."
+        },
+        {
+          "title": "Almost no off-site presence",
+          "severity": "Medium",
+          "description": "No Hacker News, YouTube or press mentions found; MacUpdate 404; no Homebrew cask. Reddit, Product Hunt and AlternativeTo could not be checked.",
+          "recommendation": "See Phase 3 of the action plan."
+        },
+        {
+          "title": "/llms.txt returns 404",
+          "severity": "Low",
+          "description": "File exists in a9a72d7. Google ignores llms.txt; treat it as optional.",
+          "recommendation": "Deploy."
+        },
+        {
+          "title": "Lighthouse Agentic Browsing fraction not measured",
+          "severity": "Info",
+          "description": "PageSpeed Insights returned 429 without an API key.",
+          "recommendation": "Re-run with a key."
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 50,
+      "what_works": [
+        "All 11 <img> elements have width, height and lazy loading",
+        "Alt text is specific and accurate"
+      ],
+      "findings": [
+        {
+          "title": "183 of 191 pages contain no image",
+          "severity": "High",
+          "description": "The homepage, /features, /pricing and /download have none (UI mock-ups are inline SVG). Only three distinct content images exist across about 170 guides. The ranking competitors show screenshots.",
+          "recommendation": "Add real app screenshots to the homepage and /features, and annotated macOS 27 screenshots to the top 20 guides."
+        },
+        {
+          "title": "Press icon is 676 KB for a 192px display",
+          "severity": "Medium",
+          "description": "/press/cleardisk-app-icon.png. An 83 KB preview is in a9a72d7.",
+          "recommendation": "Deploy."
+        },
+        {
+          "title": "No modern formats",
+          "severity": "Medium",
+          "description": "All images are JPEG or PNG.",
+          "recommendation": "Serve WebP or AVIF with srcset."
+        }
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Fixes",
+        "timeframe": "Week 1",
+        "items": [
+          "Deploy main (commit a9a72d7) and re-check headers, /llms.txt, /favicon.ico and the 404 page",
+          "Cloudflare: allow PerplexityBot; decide the training-crawler policy and mirror it in robots.txt",
+          "Retitle /best-free-mac-cleaner (drop 'Tested on macOS Sequoia') and /free-up-space-on-mac (drop '12 Steps Ranked by GB Saved')",
+          "Server-render the homepage FAQ answers or remove FAQPage from the homepage",
+          "Fix the two omnistaging.omnigroup.com links on /daisydisk-alternative",
+          "Verify Google Search Console and Bing Webmaster Tools; submit the sitemap"
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact Improvements",
+        "timeframe": "Weeks 2-3",
+        "items": [
+          "Pricing page: show '$10 once' and a Buy button in the first mobile screen; add Buy to the mobile header",
+          "Shrink the consent banner on mobile to a slim bar",
+          "Add Offer, WebPage and BreadcrumbList markup to /pricing; WebPage and BreadcrumbList to /features, /faq, /support, /press, /blog",
+          "Add comparison tables to the four alternative and comparison pages",
+          "Add copyable command blocks to /clean-docker-disk-space-mac and the other developer-cache guides that lack them",
+          "Add real screenshots to the homepage, /features and the top 20 guides",
+          "Add a 'Related guides' block so no guide has fewer than 5 inlinks",
+          "Remove HowTo markup from the guide and blog templates"
+        ]
+      },
+      {
+        "name": "Phase 3: Content & Authority",
+        "timeframe": "Month 2",
+        "items": [
+          "Add a named author and reviewer, an author page, and a 'Tested on' line to every guide",
+          "Use Search Console data to resolve competing pages (System Data, storage full, Docker, npm/yarn caches): one page per query, 301 the rest",
+          "Retest /best-free-mac-cleaner on macOS 27 and update the stale ClearDisk 1.1 / 2.0.0 passages",
+          "Disambiguate the brand: qualified name in schema, Wikidata link, a 'Which ClearDisk?' note, directory listings",
+          "Launch /icloud-doctor on Show HN, Product Hunt and Mac forums; pitch the alternative-list editors; offer developer-cache guides to newsletters",
+          "Publish one original dataset (e.g. what fills System Data) for Mac press to cite"
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & Iteration",
+        "timeframe": "Ongoing",
+        "items": [
+          "Set lastmod and modified dates only on real body changes",
+          "Add a free Google API key to claude-seo for field Core Web Vitals and the Lighthouse agentic score, then re-run this audit",
+          "Capture a drift baseline (claude-seo drift baseline) after the Phase 1 deploy",
+          "Publish in small batches with a first-hand element per guide"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/"
+  }
+}
