@@ -106,14 +106,171 @@ export const spaceQaGuides: Guide[] = [
   {
     slug: 'find-what-is-filling-disk-mac',
     title: 'What Is Taking Up Space on My Mac? Find Hidden Storage Hogs',
-    h1: 'How to find what is filling up your Mac disk',
+    h1: 'How to find what is taking up space on your Mac',
     description:
-      'Find what is taking up space on your Mac and slowly filling the disk: check Bytes Written in Activity Monitor, list recent large files, and diff folders.',
+      'Find what is taking up space on your Mac: read Storage settings, sort folders by size in Finder, run one Terminal command, and trace a disk that fills up.',
     summary:
-      'To find what is taking up space on your Mac or slowly filling the startup disk, sort Activity Monitor’s Disk tab by Bytes Written to spot heavy writers, list files over 500 MB modified in the last two days with find, and compare folder sizes a day apart with du. Pinning growth to a specific path in ~/Library or a specific process tells you whether a cache, sync folder, or local snapshot is responsible.',
+      'To see what is taking up space on your Mac, open System Settings → General → Storage and read the categories, then sort your home and Library folders by size in Finder or with one du command to find the folders behind them. If the disk keeps filling after that, sort Activity Monitor’s Disk tab by Bytes Written to spot heavy writers, list files over 500 MB modified in the last two days with find, and compare folder sizes a day apart with du. Pinning growth to a specific path in ~/Library or a specific process tells you whether a cache, sync folder, or local snapshot is responsible.',
     published: '2026-09-24',
-    updated: '2026-09-24',
+    updated: '2026-11-29',
     sections: [
+      {
+        id: 'read-storage-settings',
+        title: 'Start with the Storage settings page',
+        paragraphs: [
+          'Storage settings is built in and gives you the big categories in about a minute. Wait for the colored bar to finish calculating before you read it; a bar that is still working shows numbers that will change.',
+          'System Data is the category macOS will not break down for you. Apple describes it as the files that do not fall into the other categories, which is why it is so often the largest unexplained number. Finder, Terminal or a disk analyzer is how you see inside it.',
+        ],
+        items: [
+          'Choose Apple menu → System Settings, click General, then Storage.',
+          'Hover over each color in the bar to see its name and size.',
+          'Scroll to the category list and click the info (i) button next to a category for details.',
+        ],
+        table: {
+          head: ['Category', 'What is in it'],
+          rows: [
+            ['Applications', 'Apps in your Applications folders'],
+            [
+              'Documents',
+              'Files in your home folder, including Downloads and large files',
+            ],
+            ['Photos', 'Your Photos library'],
+            ['iCloud Drive', 'Local copies of iCloud Drive files'],
+            ['Messages', 'Message attachments, photos and videos'],
+            ['Mail', 'Downloaded mail and attachments'],
+            ['iOS Files', 'iPhone and iPad backups and software updates'],
+            ['Developer', 'Xcode data, simulators and developer tools'],
+            ['Trash', 'Files you deleted but have not emptied'],
+            ['macOS', 'The operating system'],
+            [
+              'System Data',
+              'Everything else: caches, logs, snapshots and app support files',
+            ],
+          ],
+        },
+        links: [
+          {
+            label: 'Storage stuck on Calculating',
+            href: '/mac-storage-calculating',
+          },
+          { label: 'What System Data is', href: '/what-is-system-data-on-mac' },
+          {
+            label: 'Developer storage on Mac',
+            href: '/developer-storage-on-mac',
+          },
+          { label: 'iOS Files on Mac', href: '/ios-files-on-mac' },
+        ],
+      },
+      {
+        id: 'finder-folder-sizes',
+        title: 'Check folder sizes in Finder',
+        paragraphs: [
+          'Storage settings gives you categories; Finder tells you which folders. Your Library folder is hidden by default, and it is where caches, app support files and device backups live. To open it, press Command-Shift-G in Finder and type ~/Library.',
+          'Inside Library, look first at Caches, Application Support, Containers, Developer (if you have used Xcode) and Application Support/MobileSync/Backup, which holds iPhone and iPad backups.',
+        ],
+        items: [
+          'Open a Finder window and press Command-Shift-H to go to your home folder.',
+          'Switch to List view with Command-2.',
+          'Choose View → Show View Options and turn on Calculate all sizes.',
+          'Click the Size column heading to sort largest first, then open the biggest folders and repeat.',
+        ],
+        links: [
+          {
+            label: 'Show folder sizes in Finder',
+            href: '/show-folder-sizes-finder-mac',
+          },
+          {
+            label: 'Show the Library folder',
+            href: '/show-library-folder-mac',
+          },
+        ],
+      },
+      {
+        id: 'terminal-largest-folders',
+        title: 'List the largest folders with one Terminal command',
+        paragraphs: [
+          'If clicking through folders takes too long, the first command below lists the 20 largest items in your home folder and its Library, largest last. It only reads. The second scans the whole data volume two levels deep; it takes a few minutes and asks for your administrator password.',
+          'If Terminal prints “Operation not permitted” for some folders, macOS is protecting them. Give Terminal Full Disk Access under System Settings → Privacy & Security if you want those folders counted.',
+        ],
+        code: [
+          'du -sh ~/* ~/Library/* 2>/dev/null | sort -h | tail -20',
+          'sudo du -xh -d 2 /System/Volumes/Data 2>/dev/null | sort -h | tail -25',
+        ],
+        links: [
+          {
+            label: 'Fix “Operation not permitted” in Terminal',
+            href: '/operation-not-permitted-terminal-mac',
+          },
+          {
+            label: 'Check disk space from Terminal',
+            href: '/check-disk-space-mac-terminal',
+          },
+          { label: 'ncdu on Mac', href: '/ncdu-on-mac' },
+        ],
+      },
+      {
+        id: 'numbers-do-not-add-up',
+        title: 'When the numbers don’t add up',
+        paragraphs: [
+          'Sometimes the categories, the folder sizes and Finder’s free space disagree. Purgeable space is the usual reason: macOS counts files it can remove on its own as available in some places and not in others.',
+          'Local Time Machine snapshots can hold on to the space of files you have already deleted until they age out. And if you deleted files but the space did not come back, check that the Trash is empty and give Storage settings time to recalculate.',
+        ],
+        links: [
+          { label: 'Purgeable space on Mac', href: '/purgeable-space-on-mac' },
+          {
+            label: 'Time Machine local snapshots',
+            href: '/time-machine-snapshots',
+          },
+          {
+            label: 'Storage not updating after deleting files',
+            href: '/mac-storage-not-updating-after-deleting-files',
+          },
+          {
+            label: 'Apple Intelligence storage on Mac',
+            href: '/apple-intelligence-storage-mac',
+          },
+        ],
+      },
+      {
+        id: 'what-to-clear-first',
+        title: 'What to clear first',
+        paragraphs: [
+          'Find first, delete second: knowing what a folder is matters more than how big it is. Once you know where the space went, start with the items that are both large and easy to judge.',
+          'A free ClearDisk scan shows a storage map, a large-file list and a System Data breakdown, and labels System Data groups Safe, Review or Leave it. The labels are a starting point for your own review, not a guarantee. Scanning is free; removing files from the app needs the license and moves them to the Trash first.',
+        ],
+        items: [
+          'Empty the Trash.',
+          'Delete iPhone and iPad backups for devices you no longer own.',
+          'Clear installers and old files out of Downloads.',
+          'Developers: clear Xcode DerivedData and old simulators.',
+          'Move or delete large media files you have already backed up.',
+        ],
+        links: [
+          {
+            label: 'Delete iPhone backups on Mac',
+            href: '/delete-iphone-backups-on-mac',
+          },
+          {
+            label: 'Clear the Downloads folder',
+            href: '/clear-downloads-folder-mac',
+          },
+          {
+            label: 'Clear Xcode DerivedData',
+            href: '/clear-xcode-derived-data',
+          },
+          {
+            label: 'How to free up space on Mac',
+            href: '/free-up-space-on-mac',
+          },
+        ],
+      },
+      {
+        id: 'disk-keeps-filling',
+        title: 'If the disk keeps filling up',
+        paragraphs: [
+          'The steps above show what is using space today. If free space keeps shrinking after you have cleared the obvious items, something is still writing. The five numbered steps below measure that growth and trace it to a folder or a process.',
+        ],
+      },
       {
         id: 'log-free-space',
         title: '1. Log free space at the same times each day',
@@ -187,6 +344,18 @@ export const spaceQaGuides: Guide[] = [
     ],
     questions: [
       {
+        q: 'How do I see what is taking up space on my Mac?',
+        a: 'Open Apple menu, System Settings, General, then Storage. The bar shows space by category and the info button next to each category shows details. For System Data and hidden folders, sort folders by size in Finder with Calculate all sizes turned on, run a du command in Terminal, or use a disk analyzer.',
+      },
+      {
+        q: 'Why is my Mac storage full when I don’t have many files?',
+        a: 'Usually because of space that is not in your own folders: System Data such as caches, snapshots and app data, a Trash that was never emptied, old iPhone backups, or developer tools. Check Storage settings first, then sort the folders inside your Library folder by size.',
+      },
+      {
+        q: 'Is it safe to delete files in the Library folder?',
+        a: 'Some of them. Files in the Caches folder are generally rebuilt by their apps. Application Support and Containers hold app data and settings, so remove only folders that belong to apps you have already uninstalled, and never delete anything inside the System folder.',
+      },
+      {
         q: "How do I find out what's slowly filling up my Mac's disk?",
         a: "Measure first, then catch the writer: log free space with df at the same times each day, check which apps write the most in Activity Monitor's Disk tab, and list large files changed in the last two days. Growth you can pin to one path or app has a fix; growth you only see in a total doesn't yet.",
       },
@@ -208,8 +377,10 @@ export const spaceQaGuides: Guide[] = [
       'check-disk-space-mac-terminal',
       'time-machine-snapshots',
       'find-large-files-on-mac',
+      'what-is-system-data-on-mac',
     ],
     sources: [
+      freeUpStorage,
       {
         label: 'Apple: view disk activity in Activity Monitor',
         url: 'https://support.apple.com/guide/activity-monitor/view-disk-activity-actmntr1005/mac',
