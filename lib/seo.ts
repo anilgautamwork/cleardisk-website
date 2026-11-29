@@ -89,16 +89,17 @@ export function sitemapEntries(indexable = INDEXABLE) {
     (max, t) => (t.updated > max ? t.updated : max),
     '2026-11-07',
   );
+  // Change a date here only when that page's content changes.
   const coreLastModified: Record<string, string> = {
-    '/': '2026-11-07',
+    '/': '2026-11-29',
     '/guides': latestGuideUpdate,
     '/blog': latestBlogUpdate,
     '/icloud-doctor': '2026-11-07',
     '/download': '2026-11-07',
-    '/about': '2026-10-15',
+    '/about': '2026-11-29',
     '/press': '2026-10-15',
-    '/features': '2026-11-07',
-    '/pricing': '2026-11-07',
+    '/features': '2026-11-29',
+    '/pricing': '2026-11-27',
     '/support': '2026-10-15',
   };
   return [
