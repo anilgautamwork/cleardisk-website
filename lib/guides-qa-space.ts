@@ -147,6 +147,14 @@ export const spaceQaGuides: Guide[] = [
       },
       {
         id: 'compare-folder-sizes',
+        figure: {
+          src: '/guides/cleardisk-browse.jpg',
+          alt: 'ClearDisk 2.2.1 Browse view of a generated sample folder with five folders sorted by size, from Movies at 1.87 GB to Documents at 5.2 MB',
+          width: 2200,
+          height: 1496,
+          caption:
+            'ClearDisk’s Browse view lists the folders in a scanned location, biggest first. This is a folder of generated sample files, not a real home folder.',
+        },
         title: '4. Compare folder sizes a day apart',
         paragraphs: [
           'Run the first command now and the second a day later. Each writes the size of every folder up to three levels inside your home folder to a text file; it only reads your files, but it can take several minutes. The third command lines the two lists up and prints the folders that grew by 500 MB or more, largest first.',

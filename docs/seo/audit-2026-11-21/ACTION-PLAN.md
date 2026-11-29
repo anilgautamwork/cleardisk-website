@@ -18,7 +18,7 @@ From the audit of 2026-11-21 (health score 70/100). Full findings: [FULL-AUDIT-R
 - [ ] Add Offer, WebPage and BreadcrumbList markup to /pricing; WebPage and BreadcrumbList to /features, /faq, /support, /press, /blog
 - [ ] Add comparison tables to the four alternative and comparison pages
 - [ ] Add copyable command blocks to /clean-docker-disk-space-mac and the other developer-cache guides that lack them
-- [ ] Add real screenshots to the homepage, /features and the top 20 guides
+- [x] Add real screenshots to the homepage, /features and the top 20 guides
 - [ ] Add a 'Related guides' block so no guide has fewer than 5 inlinks
 - [ ] Remove HowTo markup from the guide and blog templates
 
@@ -106,4 +106,4 @@ From the audit of 2026-11-21 (health score 70/100). Full findings: [FULL-AUDIT-R
 - **Done:** WebPage and BreadcrumbList markup on `/features`, `/pricing`, `/faq`, `/support`, `/press` and `/blog`.
 - **Done:** every guide and blog post now links to the next four pages in its cluster ("Related guides"). Lowest inlink count went from 2 to 5.
 - **Done:** a short "Buy" link in the mobile header (44px tap target) and a more compact consent banner on phones (about 176px tall at 375px wide). The three consent choices and their wording are unchanged.
-- **Not done:** real screenshots for the homepage, `/features` and the top 20 guides. These need fresh captures from the app and macOS 27 with sample data, so they are still open.
+- **Screenshots, 2026-11-29:** seven real captures added under `public/guides/`: five ClearDisk 2.2.1 views (Treemap, Large Files, Dev Junk, Browse, removal review) of a generated 4 GB sample folder, the macOS 27.0.1 Storage pane cropped to exclude the account sidebar, and Finder Get Info on the sample folder. Placed on the homepage, `/features` (three) and 19 guides (17 that had no image, plus second figures on `/find-large-files-on-mac` and a second on `/developer-storage-on-mac`). The Storage pane is reused on ten guides. Still open: annotations on the captures, per-guide before/after measurements, and Terminal-output images.

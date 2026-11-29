@@ -485,7 +485,8 @@ export const systemQaGuides: Guide[] = [
         ],
         links: [
           {
-            label: '5 ways to find Intel apps on Mac before macOS 28 drops Rosetta',
+            label:
+              '5 ways to find Intel apps on Mac before macOS 28 drops Rosetta',
             href: '/find-intel-apps-on-mac',
           },
         ],
@@ -503,15 +504,15 @@ export const systemQaGuides: Guide[] = [
     questions: [
       {
         q: 'Can you uninstall Rosetta 2 on Mac?',
-        a: "Apple’s current installation guidance provides no uninstall procedure. Leave protected Rosetta files alone and update the Intel apps and add-ons you rely on. Do not disable Mac security to remove them.",
+        a: 'Apple’s current installation guidance provides no uninstall procedure. Leave protected Rosetta files alone and update the Intel apps and add-ons you rely on. Do not disable Mac security to remove them.',
       },
       {
         q: 'How much space does Rosetta 2 take up on Mac?',
-        a: "A measurement of its visible program folders is not a total. Rosetta also keeps translated code in a protected cache, as Apple’s security documentation explains. This guide does not establish a universal size or an amount that is safe to reclaim.",
+        a: 'A measurement of its visible program folders is not a total. Rosetta also keeps translated code in a protected cache, as Apple’s security documentation explains. This guide does not establish a universal size or an amount that is safe to reclaim.',
       },
       {
         q: 'How do I check if an app needs Rosetta 2 on Mac?',
-        a: "In Finder, select the app and choose File then Get Info. Intel apps need translation on Apple silicon. Universal apps can run natively but may be set to Open using Rosetta for Intel-only add-ons. Check plug-ins, extensions and updaters as well as the main app.",
+        a: 'In Finder, select the app and choose File then Get Info. Intel apps need translation on Apple silicon. Universal apps can run natively but may be set to Open using Rosetta for Intel-only add-ons. Check plug-ins, extensions and updaters as well as the main app.',
       },
       {
         q: 'Will Rosetta 2 stop working on newer macOS?',
@@ -536,7 +537,8 @@ export const systemQaGuides: Guide[] = [
         url: 'https://support.apple.com/en-us/102149',
       },
       {
-        label: 'Apple Platform Security: Rosetta translation and its protected cache',
+        label:
+          'Apple Platform Security: Rosetta translation and its protected cache',
         url: 'https://support.apple.com/guide/security/secebb113be1/web',
       },
       {
@@ -875,6 +877,14 @@ export const systemQaGuides: Guide[] = [
       },
       {
         id: 'get-info-one-folder',
+        figure: {
+          src: '/guides/finder-get-info-sample-folder.jpg',
+          alt: 'Finder Get Info window for our generated ClearDisk Sample Folder showing its size in bytes, 4 GB on disk and 54 items',
+          width: 800,
+          height: 744,
+          caption:
+            'Get Info on a folder of generated sample files in macOS 27.0.1. The Size line gives the bytes, the space used on disk and the item count.',
+        },
         title: '3. Check one folder with Get Info',
         paragraphs: [
           'Select a folder and press Command-I. The Size line counts up while Finder works through the contents, then shows the total in bytes, the space used on disk and the number of items. For a large folder, wait until the count stops before you trust the number.',

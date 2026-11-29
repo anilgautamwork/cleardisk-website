@@ -74,6 +74,14 @@ export const storageGuides: Guide[] = [
       },
       {
         id: 'decision-checks',
+        figure: {
+          src: '/guides/cleardisk-large-files.jpg',
+          alt: 'ClearDisk 2.2.1 Large Files list of generated sample files over 100 MB, from a 1.15 GB movie to a 125.8 MB file inside node_modules, each with Reveal, Trash and Delete actions',
+          width: 2200,
+          height: 1496,
+          caption:
+            'ClearDisk’s Large Files view on a folder of generated sample files, including a placeholder disk image. It lists files over 100 MB, largest first, with the folder each one sits in.',
+        },
         title: '3. Decide what each result represents',
         paragraphs: [
           'These are our practical review questions, rather than automatic deletion rules. The answer determines whether the next step is removal, a verified copy to another drive, or an application-specific storage workflow.',

@@ -51,6 +51,14 @@ export const systemFolderGuides: Guide[] = [
       },
       {
         id: 'check-your-label',
+        figure: {
+          src: '/guides/macos-storage-settings.jpg',
+          alt: 'macOS 27 Storage settings showing the Macintosh HD usage bar, three Recommendations and category rows for Applications, Developer, Documents and iCloud Drive',
+          width: 1010,
+          height: 1250,
+          caption:
+            'Storage settings on our test Mac running macOS 27.0.1, captured November 29, 2026. The usage bar, the Recommendations and the category rows with their information buttons are all on this one screen.',
+        },
         title: '1. Check which label your Mac uses',
         paragraphs: [
           'On macOS Ventura or later, open System Settings → General → Storage. On earlier versions, choose Apple menu → About This Mac, click Storage, then click Manage to open the Storage Management window. If the bar shows Other, you are on Big Sur or earlier; if it shows System Data, you are on a later release.',
@@ -246,6 +254,14 @@ export const systemFolderGuides: Guide[] = [
       },
       {
         id: 'open-the-views',
+        figure: {
+          src: '/guides/macos-storage-settings.jpg',
+          alt: 'macOS 27 Storage settings showing the Macintosh HD usage bar, three Recommendations and category rows for Applications, Developer, Documents and iCloud Drive',
+          width: 1010,
+          height: 1250,
+          caption:
+            'Storage settings on our test Mac running macOS 27.0.1, captured November 29, 2026. The usage bar, the Recommendations and the category rows with their information buttons are all on this one screen.',
+        },
         title: '1. Open Documents and use its views',
         paragraphs: [
           'Open System Settings → General → Storage and click the information button next to Documents. Apple’s guide describes buttons for large files and for downloads, sorting by Name, Kind, Last Accessed or Size, and a File Browser that shows how much storage various folders use. Sort by Size first; the top of the list is where decisions pay off. Downloads has its own button because it is often the quickest win: installers and archives there have usually served their purpose.',
@@ -324,7 +340,8 @@ export const systemFolderGuides: Guide[] = [
         ],
         links: [
           {
-            label: 'How much storage Apple Intelligence takes inside the macOS category',
+            label:
+              'How much storage Apple Intelligence takes inside the macOS category',
             href: '/apple-intelligence-storage-mac',
           },
         ],
@@ -356,6 +373,14 @@ export const systemFolderGuides: Guide[] = [
       },
       {
         id: 'work-on-what-you-control',
+        figure: {
+          src: '/guides/macos-storage-settings.jpg',
+          alt: 'macOS 27 Storage settings showing the Macintosh HD usage bar, three Recommendations and category rows for Applications, Developer, Documents and iCloud Drive',
+          width: 1010,
+          height: 1250,
+          caption:
+            'Storage settings on our test Mac running macOS 27.0.1, captured November 29, 2026. The usage bar, the Recommendations and the category rows with their information buttons are all on this one screen.',
+        },
         title: '2. Work on the categories you control',
         paragraphs: [
           'If the bar looks larger right after an update, give it time. A snapshot taken before the update and staged update files can inflate figures briefly; the after-update guide covers what settles on its own. Otherwise, treat the macOS figure as fixed overhead and look at Applications, Documents, iOS Files, Trash and System Data, which are the parts your choices affect.',
@@ -849,7 +874,7 @@ export const systemFolderGuides: Guide[] = [
     questions: [
       {
         q: 'Which Caches folder on my Mac is safe to look through?',
-        a: "Start by inspecting ~/Library/Caches in your own account. Inspection does not require deleting anything. Leave shared and protected system caches alone unless the relevant vendor documents a specific procedure.",
+        a: 'Start by inspecting ~/Library/Caches in your own account. Inspection does not require deleting anything. Leave shared and protected system caches alone unless the relevant vendor documents a specific procedure.',
       },
       {
         q: 'How do I know which app a folder in Library/Caches belongs to?',
@@ -871,9 +896,16 @@ export const systemFolderGuides: Guide[] = [
       'clear-browser-cache-mac',
     ],
     sources: [
-      libraryDetails, fileSystemBasics,
-      { label: 'Apple Developer: cache directory and sandbox location', url: 'https://developer.apple.com/documentation/foundation/url/cachesdirectory' },
-      { label: 'Apple: free up storage space on Mac', url: 'https://support.apple.com/en-us/102624' },
+      libraryDetails,
+      fileSystemBasics,
+      {
+        label: 'Apple Developer: cache directory and sandbox location',
+        url: 'https://developer.apple.com/documentation/foundation/url/cachesdirectory',
+      },
+      {
+        label: 'Apple: free up storage space on Mac',
+        url: 'https://support.apple.com/en-us/102624',
+      },
     ],
   },
   {
@@ -962,7 +994,7 @@ export const systemFolderGuides: Guide[] = [
       },
       {
         q: 'Is it worth clearing Mac log files to free up space?',
-        a: "Measure them first. Small totals are unlikely to solve a storage shortage. A large or growing file needs an app-specific investigation; keep logs needed for support, and remember that moving them to Trash does not free their storage immediately.",
+        a: 'Measure them first. Small totals are unlikely to solve a storage shortage. A large or growing file needs an app-specific investigation; keep logs needed for support, and remember that moving them to Trash does not free their storage immediately.',
       },
       {
         q: 'What does it mean if one log file is huge?',

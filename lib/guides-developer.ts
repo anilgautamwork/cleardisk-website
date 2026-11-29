@@ -367,6 +367,14 @@ export const developerGuides: Guide[] = [
       },
       {
         id: 'measure-selected-folder',
+        figure: {
+          src: '/guides/cleardisk-dev-junk.jpg',
+          alt: 'ClearDisk 2.2.1 Dev Junk view listing the node_modules folders of two generated sample projects at 220.2 MB and 100.7 MB, with one selected',
+          width: 2200,
+          height: 1496,
+          caption:
+            'Two generated sample projects scanned with ClearDisk 2.2.1. Each node_modules folder over 50 MB is listed with its path and size, and nothing is selected until you tick it.',
+        },
         title: '2. Measure a folder before deciding',
         paragraphs: [
           'In Finder, open a returned path and use Get Info on node_modules. Alternatively, from the parent projects directory, run du -sh "./your-project/node_modules", replacing the example with the exact path you reviewed. Keep the quotes if names contain spaces. This command reports size without changing the folder.',

@@ -79,6 +79,14 @@ const foundationGuides: Guide[] = [
     sections: [
       {
         id: 'start-with-the-number',
+        figure: {
+          src: '/guides/macos-storage-settings.jpg',
+          alt: 'macOS 27 Storage settings showing the Macintosh HD usage bar, three Recommendations and category rows for Applications, Developer, Documents and iCloud Drive',
+          width: 1010,
+          height: 1250,
+          caption:
+            'Storage settings on our test Mac running macOS 27.0.1, captured November 29, 2026. The usage bar, the Recommendations and the category rows with their information buttons are all on this one screen.',
+        },
         title: '1. Check what is actually running out',
         paragraphs: [
           'Open System Settings → General → Storage. Note the available space and the size of System Data. The second number tells you how macOS grouped some files; the first tells you how much room you have to work.',
@@ -224,6 +232,14 @@ const foundationGuides: Guide[] = [
     sections: [
       {
         id: 'see-system-data',
+        figure: {
+          src: '/guides/macos-storage-settings.jpg',
+          alt: 'macOS 27 Storage settings showing the Macintosh HD usage bar, three Recommendations and category rows for Applications, Developer, Documents and iCloud Drive',
+          width: 1010,
+          height: 1250,
+          caption:
+            'Storage settings on our test Mac running macOS 27.0.1, captured November 29, 2026. The usage bar, the Recommendations and the category rows with their information buttons are all on this one screen.',
+        },
         title: 'How to see System Data in Mac storage',
         paragraphs: [
           'On macOS Ventura 13 or later, choose Apple menu → System Settings → General → Storage. Look for System Data in the category list. On older macOS versions, open About This Mac → Storage instead; the catch-all category may be called Other.',
@@ -348,6 +364,14 @@ const foundationGuides: Guide[] = [
     sections: [
       {
         id: 'check-the-warning',
+        figure: {
+          src: '/guides/macos-storage-settings.jpg',
+          alt: 'macOS 27 Storage settings showing the Macintosh HD usage bar, three Recommendations and category rows for Applications, Developer, Documents and iCloud Drive',
+          width: 1010,
+          height: 1250,
+          caption:
+            'Storage settings on our test Mac running macOS 27.0.1, captured November 29, 2026. The usage bar, the Recommendations and the category rows with their information buttons are all on this one screen.',
+        },
         title: '1. Confirm which storage is full',
         paragraphs: [
           'Read the warning carefully. Your Mac drive, an external drive and your iCloud account have separate capacities. A local cleaner cannot fix a full cloud quota simply by clearing Mac caches.',

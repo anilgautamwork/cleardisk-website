@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Screenshot } from '@/components/screenshot';
 import {
   ArrowUpRight,
   ArrowRight,
@@ -468,6 +469,11 @@ export default async function Home() {
                 </Link>
                 .
               </p>
+              <Screenshot
+                name="large-files"
+                alt="ClearDisk 2.2.1 Large Files list of generated sample files over 100 MB, each with Reveal, Trash and Delete actions"
+                caption="Large Files in ClearDisk 2.2.1 on macOS 27.0.1, scanning a folder of sample files we generated. No personal files are shown."
+              />
             </div>
           </div>
         </section>

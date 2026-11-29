@@ -35,6 +35,14 @@ export const maintenanceGuides: Guide[] = [
       },
       {
         id: 'built-in-recommendations',
+        figure: {
+          src: '/guides/macos-storage-settings.jpg',
+          alt: 'macOS 27 Storage settings showing the Macintosh HD usage bar, three Recommendations and category rows for Applications, Developer, Documents and iCloud Drive',
+          width: 1010,
+          height: 1250,
+          caption:
+            'Storage settings on our test Mac running macOS 27.0.1, captured November 29, 2026. The usage bar, the Recommendations and the category rows with their information buttons are all on this one screen.',
+        },
         title: '2. Use the built-in recommendations, knowing what each does',
         paragraphs: [
           'Read the storage recommendations macOS offers for your setup. Some use iCloud to reduce local storage; others manage downloaded media or automatically remove old items from Trash. Choose an option only after checking what it changes.',
@@ -308,6 +316,14 @@ export const maintenanceGuides: Guide[] = [
       },
       {
         id: 'what-cleardisk-shows',
+        figure: {
+          src: '/guides/cleardisk-treemap.jpg',
+          alt: 'ClearDisk 2.2.1 Treemap of a generated sample folder, with Movies at 1.87 GB, Downloads at 1.19 GB, Projects at 722.5 MB and Photos at 218.1 MB drawn as sized blocks',
+          width: 2200,
+          height: 1496,
+          caption:
+            'ClearDisk 2.2.1 on macOS 27.0.1, scanning a 4 GB folder of sample files we generated on November 29, 2026. Bigger blocks use more space. No personal files are shown.',
+        },
         title: 'What ClearDisk shows, and what it does not',
         paragraphs: [
           'ClearDisk is our own analyzer, so read this section as the maker’s description rather than a review. Scanning is free and unlimited, and everything runs on your Mac; file names and scan results are never uploaded.',
@@ -882,6 +898,14 @@ export const maintenanceGuides: Guide[] = [
     sections: [
       {
         id: 'find-the-installers',
+        figure: {
+          src: '/guides/cleardisk-large-files.jpg',
+          alt: 'ClearDisk 2.2.1 Large Files list of generated sample files over 100 MB, from a 1.15 GB movie to a 125.8 MB file inside node_modules, each with Reveal, Trash and Delete actions',
+          width: 2200,
+          height: 1496,
+          caption:
+            'ClearDisk’s Large Files view on a folder of generated sample files, including a placeholder disk image. It lists files over 100 MB, largest first, with the folder each one sits in.',
+        },
         title: '1. Find the installers',
         paragraphs: [
           'Apple’s download page explains that a full installer from the App Store lands in your Applications folder as an app named Install macOS followed by the version name. Open Applications and sort by size; if it is there, it is usually the largest single item. Storage settings lists it under Applications too.',
@@ -1088,6 +1112,14 @@ export const maintenanceGuides: Guide[] = [
       },
       {
         id: 'our-sample-test',
+        figure: {
+          src: '/guides/cleardisk-treemap.jpg',
+          alt: 'ClearDisk 2.2.1 Treemap of a generated sample folder, with Movies at 1.87 GB, Downloads at 1.19 GB, Projects at 722.5 MB and Photos at 218.1 MB drawn as sized blocks',
+          width: 2200,
+          height: 1496,
+          caption:
+            'ClearDisk 2.2.1 on macOS 27.0.1, scanning a 4 GB folder of sample files we generated on November 29, 2026. Bigger blocks use more space. No personal files are shown.',
+        },
         title: 'What we checked ourselves',
         paragraphs: [
           'On September 30, 2026, we inspected three generated files in Finder and scanned the same folder with ClearDisk 2.0.0 on macOS 27.0.1. Finder showed 134.2 MB, 33.6 MB and 2.1 MB. ClearDisk’s treemap showed all three, while its Large Files view showed only the file above 100 MB. That filter matters if you expect a list of every file.',
@@ -1434,6 +1466,14 @@ export const maintenanceGuides: Guide[] = [
       },
       {
         id: 'read-the-bar',
+        figure: {
+          src: '/guides/macos-storage-settings.jpg',
+          alt: 'macOS 27 Storage settings showing the Macintosh HD usage bar, three Recommendations and category rows for Applications, Developer, Documents and iCloud Drive',
+          width: 1010,
+          height: 1250,
+          caption:
+            'Storage settings on our test Mac running macOS 27.0.1, captured November 29, 2026. The usage bar, the Recommendations and the category rows with their information buttons are all on this one screen.',
+        },
         title: '2. Read the bar',
         paragraphs: [
           'Apple describes the coloured bar as the storage used by different apps and file types, with the amount of free storage shown as Available. Hover over a segment to see its name and size. The categories are macOS’s classification, not folders: a file counts once, under whichever category fits it best.',
@@ -1784,6 +1824,14 @@ export const maintenanceGuides: Guide[] = [
       },
       {
         id: 'delete-to-free-space',
+        figure: {
+          src: '/guides/cleardisk-large-files.jpg',
+          alt: 'ClearDisk 2.2.1 Large Files list of generated sample files over 100 MB, from a 1.15 GB movie to a 125.8 MB file inside node_modules, each with Reveal, Trash and Delete actions',
+          width: 2200,
+          height: 1496,
+          caption:
+            'ClearDisk’s Large Files view on a folder of generated sample files, including a placeholder disk image. It lists files over 100 MB, largest first, with the folder each one sits in.',
+        },
         title: '5. Delete to free space, in the right order',
         paragraphs: [
           'When the goal is room rather than tidiness, delete by size. Storage settings lists large files and downloads under Documents; the large-files guide covers reviewing them, and the check-storage guide covers the categories. Empty the Trash after each round and compare the available figure.',
@@ -1843,6 +1891,14 @@ export const maintenanceGuides: Guide[] = [
     sections: [
       {
         id: 'where-the-recommendations-live',
+        figure: {
+          src: '/guides/macos-storage-settings.jpg',
+          alt: 'macOS 27 Storage settings showing the Macintosh HD usage bar, three Recommendations and category rows for Applications, Developer, Documents and iCloud Drive',
+          width: 1010,
+          height: 1250,
+          caption:
+            'Storage settings on our test Mac running macOS 27.0.1, captured November 29, 2026. The usage bar, the Recommendations and the category rows with their information buttons are all on this one screen.',
+        },
         title: '1. Where the recommendations live',
         paragraphs: [
           'Open System Settings → General → Storage. Apple’s page on optimizing storage space describes the Recommendations shown there and adds a line people miss: when space is needed, macOS also clears caches and logs that are safe to delete on its own. So the recommendations are about your files, not about System Data.',
@@ -1946,6 +2002,14 @@ export const maintenanceGuides: Guide[] = [
     sections: [
       {
         id: 'open-downloads-sorted-by-size',
+        figure: {
+          src: '/guides/cleardisk-large-files.jpg',
+          alt: 'ClearDisk 2.2.1 Large Files list of generated sample files over 100 MB, from a 1.15 GB movie to a 125.8 MB file inside node_modules, each with Reveal, Trash and Delete actions',
+          width: 2200,
+          height: 1496,
+          caption:
+            'ClearDisk’s Large Files view on a folder of generated sample files, including a placeholder disk image. It lists files over 100 MB, largest first, with the folder each one sits in.',
+        },
         title: '1. Find the files and measure the right thing',
         paragraphs: [
           'In Finder, choose Go → Downloads, then View → as List. Click the Size column to bring large files to the top. If the column is missing, enable it in View → Show View Options. A dash beside a folder is not proof that it is empty; select that folder and choose File → Get Info to inspect its size.',

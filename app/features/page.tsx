@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Header, Footer, DownloadButton } from '@/components/brand';
 import { MonitorPreview } from '@/components/monitor-preview';
 import { JsonLd } from '@/components/json-ld';
+import { Screenshot } from '@/components/screenshot';
 import { pageMetadata, webPageSchema } from '@/lib/seo';
 export const metadata = pageMetadata(
   'Mac Performance Monitor & Menu-Bar CPU/Memory Stats | ClearDisk',
@@ -139,6 +140,11 @@ export default function Features() {
               your time.
             </p>
             <Link href="/disk-space-analyzer-mac">How disk analysis works</Link>
+            <Screenshot
+              name="treemap"
+              alt="ClearDisk 2.2.1 Treemap of a generated sample folder, with Movies, Downloads, Projects and Photos drawn as sized blocks"
+              caption="The Treemap in ClearDisk 2.2.1 on macOS 27.0.1, scanning a 4 GB folder of sample files we generated. No personal files are shown."
+            />
           </section>
           <section>
             <h2>System Data, explained</h2>
@@ -161,6 +167,11 @@ export default function Features() {
             <Link href="/clear-xcode-derived-data">
               Read the Xcode storage guide
             </Link>
+            <Screenshot
+              name="dev-junk"
+              alt="ClearDisk 2.2.1 Dev Junk view listing the node_modules folders of two generated sample projects, with one selected"
+              caption="Dev Junk on two generated sample projects. Each node_modules folder is listed with its path and size, and nothing is selected until you tick it."
+            />
           </section>
           <section>
             <h2>iCloud Doctor</h2>
@@ -205,6 +216,11 @@ export default function Features() {
               your iCloud quota.
             </p>
             <Link href="/faq/cleardisk">Read the safety questions</Link>
+            <Screenshot
+              name="removal-review"
+              alt="ClearDisk removal review dialog for one generated sample folder, offering Cancel, Remove Permanently and Move to Trash"
+              caption="The review step before anything is removed, shown for a generated sample folder. Move to Trash is the default, and Cancel leaves everything in place."
+            />
           </section>
           <section>
             <h2>Built for your Mac</h2>

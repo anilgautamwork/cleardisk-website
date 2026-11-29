@@ -626,7 +626,8 @@ export const moreDeveloperGuides: Guide[] = [
     sections: [
       {
         id: 'why-developer-category-appears',
-        title: 'Why the “Developer” storage category appears on Apple Silicon and macOS Ventura+',
+        title:
+          'Why the “Developer” storage category appears on Apple Silicon and macOS Ventura+',
         paragraphs: [
           'On macOS Ventura and later (especially noticeable on Apple Silicon Macs with 256 GB or 512 GB SSDs), System Settings → General → Storage adds a dedicated Developer row as soon as macOS detects Xcode, `/Library/Developer/CommandLineTools`, or `~/Library/Developer` build artifacts. Even if you never installed the full Xcode app, running `git` or Homebrew in Terminal installs the Command Line Tools and makes the Developer category appear.',
           'For step-by-step cleanup of the largest item inside that row, see our dedicated guide to `/clear-xcode-derived-data` alongside the breakdown below.',
@@ -634,6 +635,14 @@ export const moreDeveloperGuides: Guide[] = [
       },
       {
         id: 'open-the-category',
+        figure: {
+          src: '/guides/macos-storage-settings.jpg',
+          alt: 'macOS 27 Storage settings showing the Macintosh HD usage bar, three Recommendations and category rows for Applications, Developer, Documents and iCloud Drive',
+          width: 1010,
+          height: 1250,
+          caption:
+            'Storage settings on our test Mac running macOS 27.0.1, captured November 29, 2026. The usage bar, the Recommendations and the category rows with their information buttons are all on this one screen.',
+        },
         title: '1. Open the Developer category',
         paragraphs: [
           'Choose Apple menu → System Settings, click General, then Storage. After macOS finishes calculating, find Developer in the list and click the info button next to it to see what it contains, with a size for each item. If there is no Developer row, macOS found nothing it counts there.',
@@ -682,6 +691,14 @@ export const moreDeveloperGuides: Guide[] = [
       },
       {
         id: 'what-the-category-misses',
+        figure: {
+          src: '/guides/cleardisk-dev-junk.jpg',
+          alt: 'ClearDisk 2.2.1 Dev Junk view listing the node_modules folders of two generated sample projects at 220.2 MB and 100.7 MB, with one selected',
+          width: 2200,
+          height: 1496,
+          caption:
+            'Two generated sample projects scanned with ClearDisk 2.2.1. Each node_modules folder over 50 MB is listed with its path and size, and nothing is selected until you tick it.',
+        },
         title: 'Developer files the category misses',
         paragraphs: [
           'For package caches and build tools outside Xcode, measure each one with its own command. The related guides cover Homebrew, npm and pnpm, Gradle, CocoaPods, Docker and Python separately.',
