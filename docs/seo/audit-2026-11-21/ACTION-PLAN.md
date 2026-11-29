@@ -24,9 +24,9 @@ From the audit of 2026-11-21 (health score 70/100). Full findings: [FULL-AUDIT-R
 
 ## Phase 3: Content & Authority (Month 2)
 
-- [ ] Add a named author and reviewer, an author page, and a 'Tested on' line to every guide
+- [x] Add a named author and reviewer, an author page, and a 'Tested on' line to every guide
 - [ ] Use Search Console data to resolve competing pages (System Data, storage full, Docker, npm/yarn caches): one page per query, 301 the rest
-- [ ] Retest /best-free-mac-cleaner on macOS 27 and update the stale ClearDisk 1.1 / 2.0.0 passages
+- [x] Retest /best-free-mac-cleaner on macOS 27 and update the stale ClearDisk 1.1 / 2.0.0 passages
 - [ ] Disambiguate the brand: qualified name in schema, Wikidata link, a 'Which ClearDisk?' note, directory listings
 - [ ] Launch /icloud-doctor on Show HN, Product Hunt and Mac forums; pitch the alternative-list editors; offer developer-cache guides to newsletters
 - [ ] Publish one original dataset (e.g. what fills System Data) for Mac press to cite
@@ -111,3 +111,12 @@ From the audit of 2026-11-21 (health score 70/100). Full findings: [FULL-AUDIT-R
 ## Agency drafts, 2026-11-29
 
 Of the nine ClearDisk drafts from the agency chat that looked unpublished (no. 8 and 10 to 17), four were already live: `/reindex-spotlight-mac`, `/windowserver-high-cpu-mac`, `/mac-processes-explained`, and no. 14, which is a rewrite of the existing `/find-what-is-filling-disk-mac` and was not merged. The other five are in `lib/guides-scheduled.ts` and are released one per week by build date: `/clean-mac-before-selling` (Nov 30), `/merge-chrome-windows-mac` (Dec 7), `/free-up-ram-on-mac` (Dec 14), `/is-cleanmymac-safe` (Dec 21), `/mac-menu-bar-system-monitor` (Dec 28). A guide appears only in a deploy made on or after its date; the Monday scheduled task `cleardisk-weekly-guide-release` does that deploy. Third-party claims were checked against their sources on Nov 29; an Apple Community thread and a MacPaw page that could not be read were dropped, and the Setapp, Window Merger shortcut and Tab Reunion permission claims were corrected.
+
+## Phase 3, 2026-11-29
+
+- **Author (done, no reviewer):** guides and blog posts carry "By Anil Gautam", linked to a new author section on `/about`, and Article schema uses a Person author. No reviewer is named because there is none. Guides with screenshots show the Mac, macOS and ClearDisk version the captures came from; guides without a first-hand element have no "tested on" line.
+- **Competing pages (checked, nothing merged):** Search Console, last 28 days to November 27: 87 impressions and 2 clicks for the whole site, and the only queries reported are "cleardisk" (45) and "clear disk" (1). No System Data, storage full, Docker or npm/yarn query has impressions, so there is no evidence for which URL to keep. Recheck when impressions return; do not 301 on guesswork.
+- **/best-free-mac-cleaner (partly done):** ClearDisk was rescanned on November 29 with 2.2.1 and the result added; the 2.0.0 delete-confirmation passages on three guides now say 2.2.1 after checking the app source. The other tools on the page were not retested.
+- **Brand (on-site done):** `disambiguatingDescription` in SoftwareApplication schema, the Wikidata item in Organization `sameAs`, and a "Which ClearDisk is this?" section on `/about`. Directory listings and Wikidata edits need Anil's accounts; text is in `docs/seo/outreach/2026-11-29-phase3-launch-kit.md`.
+- **Launch and outreach (drafted, not posted):** Show HN, Product Hunt, forum post, listing text and two pitch emails are in the same file.
+- **Dataset (open):** ClearDisk collects no scan data, so there is nothing real to publish yet.

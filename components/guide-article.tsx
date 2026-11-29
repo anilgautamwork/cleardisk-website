@@ -68,7 +68,9 @@ export async function GuideArticle({
           <h1>{guide.h1 ?? guide.title}</h1>
           <p className="guide-summary">{guide.summary}</p>
           <div className="guide-byline">
-            <span>By ClearDisk</span>
+            <span>
+              By <Link href="/about#author">Anil Gautam</Link>
+            </span>
             <span>·</span>
             <time dateTime={guide.updated}>
               {new Intl.DateTimeFormat('en-US', {
@@ -93,6 +95,27 @@ export async function GuideArticle({
               )}{' '}
               min read
             </span>
+            {/* Only the November 29, 2026 captures; older sample images have
+                their own dated captions. */}
+            {(() => {
+              const shots = guide.sections.flatMap((s) =>
+                s.figure ? [s.figure.src] : [],
+              );
+              const recent =
+                /\/(cleardisk-|macos-storage-settings|finder-get-info)/;
+              if (!shots.length || !shots.every((src) => recent.test(src)))
+                return null;
+              return (
+                <>
+                  <span>·</span>
+                  <span>
+                    Screenshots taken on a MacBook Pro (M4 Max), macOS 27.0.1
+                    {shots.some((src) => src.includes('cleardisk-')) &&
+                      ', ClearDisk 2.2.1'}
+                  </span>
+                </>
+              );
+            })()}
           </div>
         </header>
         <div className="guide-layout">

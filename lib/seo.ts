@@ -60,7 +60,7 @@ export function pageMetadata(
             type: 'article' as const,
             publishedTime: article.published,
             modifiedTime: article.updated,
-            authors: ['ClearDisk'],
+            authors: [SITE_URL + '/about#author'],
           }
         : { type: 'website' as const }),
       images: [
@@ -140,11 +140,21 @@ const organization = {
     addressCountry: 'IN',
   },
   sameAs: [
+    'https://www.wikidata.org/wiki/Q141806146',
     'https://github.com/anilgautamwork/cleardisk-app',
     'https://github.com/anilgautamwork/cleardisk-website',
   ],
 };
 // Lets Google pick "ClearDisk" as the site name in results.
+// The named author of the guides; matches the author section on /about.
+export const author = {
+  '@type': 'Person',
+  '@id': SITE_URL + '/about#author',
+  name: 'Anil Gautam',
+  url: SITE_URL + '/about#author',
+  jobTitle: 'Developer of ClearDisk',
+  worksFor: { '@id': SITE_URL + '/#organization' },
+};
 export const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -163,6 +173,9 @@ export const softwareSchema = {
   '@type': 'SoftwareApplication',
   name: 'ClearDisk',
   alternateName: 'ClearDisk Mac Cleaner',
+  // Other apps share the name; say which one this is.
+  disambiguatingDescription:
+    'The ClearDisk Mac app made by TechMarbles Web Solutions and downloaded from cleardisk.app.',
   description:
     'Mac cleaner, System Data storage scanner, CPU and memory menu-bar monitor, and iCloud Drive diagnostic utility for macOS 15 or later.',
   operatingSystem: 'macOS 15 or later',
@@ -227,7 +240,7 @@ export function guideSchema(
       inLanguage: 'en',
       datePublished: guide.published,
       dateModified: guide.updated,
-      author: organization,
+      author,
       publisher: organization,
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     },

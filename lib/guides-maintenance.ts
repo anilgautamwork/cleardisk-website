@@ -283,7 +283,7 @@ export const maintenanceGuides: Guide[] = [
     summary:
       'A disk space analyzer for Mac scans your drive and visualizes folder sizes so you can see inside System Data, ~/Library, and developer directories. Start with macOS Storage settings, then use a visual storage analyzer when you need allocated file sizes across hidden folders.',
     published: '2026-09-06',
-    updated: '2026-11-07',
+    updated: '2026-11-29',
     sections: [
       {
         id: 'what-an-analyzer-does',
@@ -332,7 +332,7 @@ export const maintenanceGuides: Guide[] = [
           'A System Data breakdown into named groups, each labelled Safe, Review or Leave it, with a plain explanation of what the files do.',
           'A visual storage map and a largest-files list, with Reveal in Finder for anything you want to inspect before deciding.',
           'Sizes reported as space allocated on disk, and protected system and account folders shown but never offered for removal.',
-          'The $10 one-time cleanup license unlocks Move to Trash and Remove Permanently. In version 2.0.0, type delete and click the red button to confirm permanent removal. This skips the Trash; only the Trash option supports undo while the items remain there.',
+          'The $10 one-time cleanup license unlocks Move to Trash and Remove Permanently. In version 2.2.1, type delete and click the red button to confirm permanent removal. This skips the Trash; only the Trash option supports undo while the items remain there.',
           'Limits: it needs macOS 15 or later, asks for Full Disk Access to read private folders, reports Time Machine local snapshots as a count rather than a size, and does not clean memory, remove malware, guarantee iCloud sync repair or find duplicates. iCloud Doctor inspects accessible Drive metadata and local copies.',
         ],
       },
@@ -363,7 +363,7 @@ export const maintenanceGuides: Guide[] = [
       },
       {
         q: 'Is ClearDisk actually free to scan a Mac?',
-        a: 'According to its own description, scanning is free and unlimited and everything runs on the Mac, with file names and results never uploaded. Removing files needs a one-time $10 license, and permanent removal in version 2.0.0 skips the Trash and cannot be undone.',
+        a: 'According to its own description, scanning is free and unlimited and everything runs on the Mac, with file names and results never uploaded. Removing files needs a one-time $10 license, and permanent removal in version 2.2.1 skips the Trash and cannot be undone.',
       },
       {
         q: 'What should I check before paying for a Mac cleaner app?',
@@ -997,7 +997,7 @@ export const maintenanceGuides: Guide[] = [
     summary:
       'The best free Mac cleaner depends on the job: macOS Storage settings and Finder handle everyday downloads, AppCleaner removes app leftovers, GrandPerspective and OmniDiskSweeper map large files, OnyX runs maintenance scripts, and ClearDisk scans System Data and monitors CPU/memory for free.',
     published: '2026-09-06',
-    updated: '2026-11-07',
+    updated: '2026-11-29',
     sections: [
       {
         id: 'choose-the-job',
@@ -1123,6 +1123,7 @@ export const maintenanceGuides: Guide[] = [
         title: 'What we checked ourselves',
         paragraphs: [
           'On September 30, 2026, we inspected three generated files in Finder and scanned the same folder with ClearDisk 2.0.0 on macOS 27.0.1. Finder showed 134.2 MB, 33.6 MB and 2.1 MB. ClearDisk’s treemap showed all three, while its Large Files view showed only the file above 100 MB. That filter matters if you expect a list of every file.',
+          'We scanned again on November 29, 2026 with ClearDisk 2.2.1 on macOS 27.0.1 (MacBook Pro, M4 Max), this time using a 4 GB folder of generated sample files. The Treemap drew Movies at 1.87 GB, Downloads at 1.19 GB, Projects at 722.5 MB and Photos at 218.1 MB, and Large Files listed only the files above 100 MB, from a 1.15 GB movie down to a 125.8 MB file inside node_modules. The other tools on this page were not retested that day.',
           'We then moved the 134.2 MB sample to Trash through ClearDisk and restored it with Finder’s File → Put Back. We did not empty Trash or measure recovered space. This is a small check of our app’s behaviour, not a speed comparison or a test of the other products above.',
         ],
         links: [
@@ -1790,7 +1791,7 @@ export const maintenanceGuides: Guide[] = [
     summary:
       'To delete files on a Mac, select the item in Finder and press Command-Delete to move it to the Trash, then choose Finder → Empty Trash (Shift-Command-Delete) to actually free the disk space.',
     published: '2026-09-06',
-    updated: '2026-11-07',
+    updated: '2026-11-29',
     sections: [
       {
         id: 'move-to-the-trash',
@@ -1835,7 +1836,7 @@ export const maintenanceGuides: Guide[] = [
         title: '5. Delete to free space, in the right order',
         paragraphs: [
           'When the goal is room rather than tidiness, delete by size. Storage settings lists large files and downloads under Documents; the large-files guide covers reviewing them, and the check-storage guide covers the categories. Empty the Trash after each round and compare the available figure.',
-          'ClearDisk 2.0.0 lets you choose Move to Trash or Remove Permanently in its review dialog. For permanent removal, type delete and click the red Remove Permanently button. You do not need to type a long filename. Check the selected paths first: this action skips Trash and cannot be undone. Move to Trash remains available if you want to keep a way back.',
+          'ClearDisk 2.2.1 lets you choose Move to Trash or Remove Permanently in its review dialog. For permanent removal, type delete and click the red Remove Permanently button. You do not need to type a long filename. Check the selected paths first: this action skips Trash and cannot be undone. Move to Trash remains available if you want to keep a way back.',
         ],
       },
     ],
