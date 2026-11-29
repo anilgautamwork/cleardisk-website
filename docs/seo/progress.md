@@ -1182,3 +1182,8 @@ A November 7 edit reintroduced overbroad advice in the Terminal permissions and 
 ## November 27 — separate deployment verified
 
 Verified GitHub source 1d344be and Worker df83643a-3dc8-4cd9-bbe1-fff8ad035b0c from separate work. All 191 live HTTP SEO routes pass, with download delivery and private analytics protection intact. The original eight guide drafts remain local; reconcile them with the new renderer and overlapping free-space changes before further testing/publication. No source edit or deployment by this review. [Evidence and next review](recovery-review.md#november-27--separate-release-reconciled-pending-corrections-retained).
+
+
+## November 29 — pre-sale draft safety finding
+
+Verified the separate release (Worker 446ccb1b, remote source 6ca558d) with 191 live HTTP SEO routes passed. Found cleanup-before-backup instructions in the separate /clean-mac-before-selling draft scheduled for November 30. Prepared an unapplied patch putting backup verification first; it passes patch-application checking, not unit or visual validation. Correct and validate this before that release. Earlier eight source drafts and the preview limitation remain preserved. [Evidence, patch and exact limits](recovery-review.md#november-29--separate-release-verified-pre-sale-draft-needs-correction).

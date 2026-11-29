@@ -1,0 +1,118 @@
+--- a/lib/guides-scheduled.ts
++++ b/lib/guides-scheduled.ts
+@@ -10,7 +10,7 @@
+     description:
+       'Clean up your Mac before selling: back up, sign out of iCloud, turn off Find My, and use Erase All Content and Settings. Plus steps for older Intel Macs.',
+     summary:
+-      'To clean up your Mac before selling it, back it up first, then go to System Settings > General > Transfer or Reset > Erase All Content and Settings. That one tool signs you out of iCloud, turns off Find My and Activation Lock, and erases every account and file, while keeping macOS installed. It works on Apple silicon Macs and Intel Macs with a T2 chip running macOS Monterey 12 or later. Older Macs need a few manual steps, covered below. The part most people get wrong comes before the erase: moving a cluttered Mac’s junk onto your new one.',
++      'To clean up your Mac before selling it, back it up first, then go to System Settings > General > Transfer or Reset > Erase All Content and Settings. That one tool signs you out of iCloud, turns off Find My and Activation Lock, and erases every account and file, while keeping macOS installed. It works on Apple silicon Macs and Intel Macs with a T2 chip running macOS Monterey 12 or later. Older Macs need a few manual steps, covered below. Before erasing, verify that the backup or transferred files open. Cleanup is optional and should wait until files you need are protected.',
+     published: '2026-11-30',
+     updated: '2026-11-30',
+     sections: [
+@@ -20,7 +20,7 @@
+         paragraphs: [],
+         items: [
+           'Back up first. Erasing is permanent. Use Time Machine or Migration Assistant before anything else.',
+-          'Clean up before you back up, so old caches and leftovers don’t follow you to your next Mac.',
++          'Verify your backup or transferred files before deleting anything. Cleanup is optional when you will erase the Mac.',
+           'Erase All Content and Settings handles iCloud sign-out, Find My and Activation Lock in one step on supported Macs.',
+           'Older Macs need manual sign-outs, an erase from macOS Recovery, a macOS reinstall, and an NVRAM reset on Intel.',
+           'Don’t continue the setup screen after erasing. Shut down at "Hello" so the buyer gets an out-of-box experience.',
+@@ -33,11 +33,8 @@
+         table: {
+           head: ['Step', 'Why it matters'],
+           rows: [
+-            [
+-              'Clean up junk files',
+-              'Smaller, faster backup and a cleaner new Mac',
+-            ],
+             ['Back up or transfer your data', 'Erasing can’t be undone'],
++            ['Verify the copy', 'Open files you need before deleting or erasing anything'],
+             [
+               'Deactivate paid software',
+               'Frees up seats on per-device licenses',
+@@ -59,45 +56,11 @@
+         },
+       },
+       {
+-        id: 'clean-up-before-you-back-up',
+-        title: 'Step 1: Clean up before you back up',
+-        paragraphs: [
+-          'Here’s the step most guides skip. When you erase the Mac, everything on it goes. So why clean first?',
+-          'Because whatever you back up gets restored onto your next Mac. Migration Assistant and Time Machine faithfully copy old app caches, leftover support files from apps you deleted years ago, giant Downloads folders, and duplicate iPhone backups. You pay for that junk twice: in backup time now, and in storage on the new Mac later.',
+-          'Spend 20 minutes on these before backing up:',
+-          'A free ClearDisk scan measures these locations in one view, so you can review them before your backup. It shows sizes and paths; deciding what you no longer need stays with you.',
+-        ],
+-        items: [
+-          'Delete old iPhone and iPad backups you don’t need. They’re often 10 GB or more each. See deleting iPhone backups on Mac.',
+-          'Clear your Downloads folder. Installers and old PDFs add up. See clearing the Downloads folder.',
+-          'Clear app caches your apps will rebuild anyway. See how to clear cache on Mac.',
+-          'Uninstall apps you won’t reinstall, including their leftovers. See how to uninstall apps on Mac.',
+-          'Developers: clear Xcode DerivedData, old simulators, node_modules and Docker images. See Developer storage on Mac.',
+-        ],
+-        links: [
+-          {
+-            label: 'Delete old iPhone backups on Mac',
+-            href: '/delete-iphone-backups-on-mac',
+-          },
+-          {
+-            label: 'Clear the Downloads folder',
+-            href: '/clear-downloads-folder-mac',
+-          },
+-          {
+-            label: 'Uninstall apps and their leftovers',
+-            href: '/uninstall-apps-on-mac',
+-          },
+-          {
+-            label: 'Developer storage on Mac',
+-            href: '/developer-storage-on-mac',
+-          },
+-        ],
+-      },
+-      {
+         id: 'back-up-or-transfer-your-files',
+-        title: 'Step 2: Back up or transfer your files',
++        title: 'Step 1: Back up, transfer and verify your files',
+         paragraphs: [
+           'Apple’s guide to preparing a Mac for sale starts with this: back up your files or transfer them to your new Mac.',
++          'After making a backup or transferring files, open several files you need from the copy. Check that local-only documents, Photos libraries and archives are included before deleting anything from the old Mac.',
+           'You have two options:',
+           'Also check anything that doesn’t live in a normal folder:',
+         ],
+@@ -115,6 +78,18 @@
+             label: 'Choose a Time Machine drive size',
+             href: '/time-machine-drive-size',
+           },
++        ],
++      },
++      {
++        id: 'optional-cleanup-after-backup',
++        title: 'Step 2: Decide whether cleanup is needed',
++        paragraphs: [
++          'You do not need to empty caches or Downloads before erasing the Mac. Erasing removes its data. Protect the files you need first, and leave files you cannot identify alone.',
++          'If you want to review what to transfer, a free ClearDisk scan shows measured sizes and paths without deleting files. Those measurements do not tell you whether a file is disposable.',
++          'After verifying your backup, review only specific files you recognize and no longer need. Keep device backups, local archives and application data unless you have checked their contents and know you can lose them. Follow the relevant app’s own cleanup instructions rather than deleting whole folders.',
++        ],
++        links: [
++          { label: 'Review large files before choosing what to keep', href: '/find-large-files-on-mac' },
+         ],
+       },
+       {
+@@ -225,7 +200,7 @@
+         id: 'the-bottom-line',
+         title: 'The bottom line',
+         paragraphs: [
+-          'Clean up, back up, then erase. On any recent Mac, Erase All Content and Settings does the hard part in one go, including Find My and Activation Lock. Stop at the Hello screen, give it a wipe, and it’s ready for its next owner. If you want a head start on the cleanup, a free ClearDisk scan shows what is taking the space before you back up.',
++          'Back up or transfer your files and verify the copy before erasing. Use Erase All Content and Settings if your Mac supports it; otherwise follow Apple’s instructions for your model. Cleanup is optional. Stop at the setup screen so the next owner can set up the Mac.',
+           '',
+         ],
+       },
+@@ -245,7 +220,7 @@
+       },
+       {
+         q: 'Should I clean up my Mac before erasing it?',
+-        a: 'Clean up before you back up. Erasing removes everything anyway, but anything you back up gets restored onto your next Mac. Clearing caches, old iPhone backups and unused apps first keeps that junk off the new machine.',
++        a: 'No. Make and verify a backup or transfer first. You do not need to clear caches or Downloads before erasing. If you choose to remove individual files after protecting your data, review them carefully and leave anything you cannot identify alone.',
+       },
+       {
+         q: 'Do I need to sign out of iCloud before erasing?',
