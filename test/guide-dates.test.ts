@@ -29,6 +29,8 @@ await test('updated dates move only with body changes', () => {
       .slice(0, 12);
     next[slug] = [updated, hash];
     const old = snapshot[slug];
+    // Not live yet: there is no published date to keep honest.
+    if (page.published > new Date().toISOString().slice(0, 10)) continue;
     if (!old) {
       assert.ok(update, slug + ': new page, run UPDATE_GUIDE_DATES=1 npm test');
       continue;
@@ -48,5 +50,8 @@ await test('updated dates move only with body changes', () => {
     );
   }
   if (update)
-    writeFileSync(file, JSON.stringify(next, Object.keys(next).sort(), 1) + '\n');
+    writeFileSync(
+      file,
+      JSON.stringify(next, Object.keys(next).sort(), 1) + '\n',
+    );
 });

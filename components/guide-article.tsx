@@ -102,7 +102,7 @@ export async function GuideArticle({
                 s.figure ? [s.figure.src] : [],
               );
               const recent =
-                /\/(cleardisk-|macos-storage-settings|finder-get-info)/;
+                /\/(cleardisk-|macos-|finder-get-info|activity-monitor-)/;
               if (!shots.length || !shots.every((src) => recent.test(src)))
                 return null;
               return (

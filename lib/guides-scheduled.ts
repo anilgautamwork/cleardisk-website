@@ -138,6 +138,14 @@ export const scheduledGuides: Guide[] = [
       },
       {
         id: 'erase-all-content-and-settings',
+        figure: {
+          src: '/guides/macos-transfer-or-reset.jpg',
+          alt: 'macOS 27 System Settings, Transfer or Reset pane, showing Migration Assistant and the Erase All Content and Settings button',
+          width: 1010,
+          height: 460,
+          caption:
+            'The Transfer or Reset pane in System Settings on macOS 27.0.1, captured November 29, 2026. Erase All Content and Settings is the button at the bottom. We did not run the erase.',
+        },
         title: 'Step 5: Erase All Content and Settings',
         paragraphs: [
           'This is the main event. It requires macOS Monterey 12 or later on a Mac with Apple silicon or an Intel Mac with the Apple T2 Security Chip.',
@@ -397,6 +405,14 @@ export const scheduledGuides: Guide[] = [
       },
       {
         id: 'does-merging-windows-make-chrome-use',
+        figure: {
+          src: '/guides/cleardisk-why-slow-chrome.jpg',
+          alt: 'ClearDisk 2.2.1 Why Slow process list filtered to Google Chrome, showing one row with 37 helpers, 11.2% CPU and 3.54 GB of memory',
+          width: 2200,
+          height: 1496,
+          caption:
+            'ClearDisk 2.2.1 on macOS 27.0.1, November 29, 2026: Chrome and its 37 helper processes used 3.54 GB on our test Mac. That total follows tabs and extensions, not the number of windows.',
+        },
         title: 'Does merging windows make Chrome use less memory?',
         paragraphs: [
           'Not much on its own. Chrome’s memory use comes mostly from tabs and extensions. One window with 60 tabs uses about as much as 3 windows with 20 tabs each.',
@@ -560,6 +576,14 @@ export const scheduledGuides: Guide[] = [
       },
       {
         id: 'check-memory-pressure-in-activity-monitor',
+        figure: {
+          src: '/guides/activity-monitor-memory.jpg',
+          alt: 'Activity Monitor Memory tab footer on macOS 27 showing a green Memory Pressure graph, 43.14 GB memory used of 128 GB, 21.88 GB cached files and 0 bytes swap used',
+          width: 1240,
+          height: 230,
+          caption:
+            'The bottom of Activity Monitor’s Memory tab on a MacBook Pro (M4 Max, 128 GB) running macOS 27.0.1, November 29, 2026. Pressure is green and Swap Used is 0 bytes, so nothing needs freeing even with 43 GB in use.',
+        },
         title: 'Step 1: Check memory pressure in Activity Monitor',
         paragraphs: [
           'Apple’s guide to checking if your Mac needs more RAM defines the colors:',
@@ -826,6 +850,14 @@ export const scheduledGuides: Guide[] = [
       },
       {
         id: 'what-notarized-by-apple-really-means',
+        figure: {
+          src: '/guides/macos-gatekeeper-setting.jpg',
+          alt: 'macOS 27 Privacy and Security settings, Security section, with Allow applications from set to App Store and Known Developers',
+          width: 1010,
+          height: 150,
+          caption:
+            'The Gatekeeper setting in System Settings → Privacy & Security on macOS 27.0.1. With “App Store & Known Developers” selected, macOS checks a downloaded app’s Developer ID and notarization when you first open it.',
+        },
         title: 'What "notarized by Apple" really means',
         paragraphs: [
           'MacPaw promotes the app as notarized by Apple. That’s true. Here’s what it covers.',
@@ -1168,6 +1200,14 @@ export const scheduledGuides: Guide[] = [
       },
       {
         id: 'activity-monitor-s-dock-icon-the',
+        figure: {
+          src: '/guides/activity-monitor-cpu-history.jpg',
+          alt: 'Activity Monitor CPU History window on a 16-core Apple silicon Mac, with one graph per efficiency and performance core',
+          width: 1624,
+          height: 728,
+          caption:
+            'Activity Monitor’s CPU History window (Window → CPU History) on a MacBook Pro with an M4 Max, macOS 27.0.1, November 29, 2026. It is a built-in per-core view that needs no extra app.',
+        },
         title: '6. Activity Monitor’s Dock icon: the built-in option',
         paragraphs: [
           'If you’d rather not install anything, Activity Monitor can show live data in its Dock icon:',
