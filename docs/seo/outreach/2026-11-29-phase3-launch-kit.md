@@ -6,6 +6,8 @@ Use the qualified name **ClearDisk by TechMarbles** wherever a listing has a nam
 
 ## 1. Show HN (iCloud Doctor)
 
+**Status, November 29:** submission refused. Hacker News is restricting Show HN posts from new accounts ("take some time to get to know the community"). Do not resubmit without the Show HN prefix to get around it. Use the account normally for a few weeks, then try again.
+
 Post from your own account, on a weekday morning US time, and stay in the thread for the first few hours. Hacker News rules: no asking for upvotes, and the title must start with "Show HN:".
 
 **Title**
@@ -46,7 +48,29 @@ Three things I held to: scanning is free and unlimited, nothing about your files
 
 Gallery: use the real captures in `public/guides/` (Treemap, Large Files, Dev Junk, removal review). They show generated sample files only.
 
-## 3. Mac forum post (r/macapps, MacRumors Mac Apps)
+## 3a. MacRumors developer thread
+
+**Status, November 29:** not posted. The new account (anilgautam1180) is awaiting administrator approval; MacRumors emails when that is decided.
+
+MacRumors' Guidelines for Software Developers allow one thread per app in Mac Apps, with the app's name in the title and the developer and company named in the first post. The profile must say you are a software developer and carry the website; yours already does.
+
+**Forum:** Mac Apps and Mac App Store
+
+**Title:** ClearDisk – Mac disk scanner with iCloud Doctor (developer thread)
+
+**Body**
+
+I'm Anil Gautam, the developer of ClearDisk at TechMarbles Web Solutions (https://cleardisk.app). This is the thread for the app; I'll post updates here instead of starting new ones.
+
+ClearDisk scans a Mac's disk and shows what is using the space: a treemap, a large-file list, a System Data breakdown and a view for developer junk such as node_modules. The newest part, iCloud Doctor, lists what macOS reports for each iCloud Drive item (cloud-only, downloaded, waiting, error) and how much local space downloaded copies use.
+
+Scanning and diagnostics are free. A $10 one-time license adds cleanup, which moves files to the Trash first. It needs macOS 15 or later and runs on Apple silicon and Intel. Scan results stay on the Mac.
+
+What it does not do: it cannot repair Apple's iCloud sync, it will not shrink your iCloud quota, and it has no malware scanner or updater.
+
+If something it reports does not match what Finder or Storage settings shows on your Mac, tell me the macOS version and what you saw.
+
+## 3b. r/macapps post
 
 Check each community's self-promotion rule first; r/macapps requires disclosing that you are the developer.
 
