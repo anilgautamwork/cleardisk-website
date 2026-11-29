@@ -33,10 +33,10 @@ From the audit of 2026-11-21 (health score 70/100). Full findings: [FULL-AUDIT-R
 
 ## Phase 4: Monitoring & Iteration (Ongoing)
 
-- [ ] Set lastmod and modified dates only on real body changes
+- [x] Set lastmod and modified dates only on real body changes
 - [ ] Add a free Google API key to claude-seo for field Core Web Vitals and the Lighthouse agentic score, then re-run this audit
-- [ ] Capture a drift baseline (claude-seo drift baseline) after the Phase 1 deploy
-- [ ] Publish in small batches with a first-hand element per guide
+- [x] Capture a drift baseline (claude-seo drift baseline) after the Phase 1 deploy
+- [x] Publish in small batches with a first-hand element per guide
 
 ## All findings by priority
 
@@ -120,3 +120,10 @@ Of the nine ClearDisk drafts from the agency chat that looked unpublished (no. 8
 - **Brand (on-site done):** `disambiguatingDescription` in SoftwareApplication schema, the Wikidata item in Organization `sameAs`, and a "Which ClearDisk is this?" section on `/about`. Directory listings and Wikidata edits need Anil's accounts; text is in `docs/seo/outreach/2026-11-29-phase3-launch-kit.md`.
 - **Launch and outreach (drafted, not posted):** Show HN, Product Hunt, forum post, listing text and two pitch emails are in the same file.
 - **Dataset (open):** ClearDisk collects no scan data, so there is nothing real to publish yet.
+
+## Phase 4, 2026-11-29
+
+- **Dates (done):** `test/guide-dates.test.ts` pairs each guide's `updated` date with a hash of its body in `test/guide-dates.json`. A body change without a new date fails, and so does a new date without a body change. After a real edit, bump `updated` and run `UPDATE_GUIDE_DATES=1 npm test`. Core page dates in the sitemap were corrected to the days `/`, `/features`, `/about` and `/pricing` last changed.
+- **Drift baseline (done):** claude-seo baselines 1 to 13 captured for `/`, `/pricing`, `/features`, `/download`, `/guides`, `/icloud-doctor`, `/about`, the three System Data and storage-full pillars, `/free-up-space-on-mac`, `/best-free-mac-cleaner` and `/find-what-is-filling-disk-mac`, against Worker 446ccb1b. Stored on this Mac in `~/.cache/claude-seo/drift/baselines.db`, without Core Web Vitals. Compare with `claude-seo run drift_compare.py <url> --skip-cwv`.
+- **Small batches (done, first-hand element not):** five agency drafts release one per week through December 28 (see above). They carry no first-hand measurement; add a screenshot or measured result to each when it is next edited.
+- **Google API key (open):** needs a key created in the owner's Google Cloud account. The keyless PageSpeed endpoint returned 429 (shared daily quota exhausted) on November 29, so no field or lab numbers were collected and the audit was not re-run. With 87 search impressions in 28 days, Chrome field data for the site is unlikely to exist yet.
