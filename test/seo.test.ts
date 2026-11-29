@@ -10,10 +10,12 @@ import {
 } from '../lib/seo.ts';
 import {
   guides,
+  releasedBy,
   getGuide,
   guideGroups,
   getGuideCluster,
 } from '../lib/guides.ts';
+import { scheduledGuides } from '../lib/guides-scheduled.ts';
 import { blogPosts } from '../lib/blog.ts';
 import { faqTopics, getFaqTopic } from '../lib/faqs.ts';
 
@@ -78,7 +80,18 @@ await test('all published problems have complete discoverable guides', () => {
     'dasd-high-cpu-memory-mac',
   ];
   for (const slug of required) assert.ok(getGuide(slug));
-  assert.equal(guides.length, 163);
+  const released = scheduledGuides.filter((g) => getGuide(g.slug)).length;
+  assert.equal(guides.length - released, 163);
+  // Scheduled guides stay out until their date, one per week.
+  assert.deepEqual(releasedBy(scheduledGuides, '2026-11-29'), []);
+  assert.equal(releasedBy(scheduledGuides, '2026-12-07').length, 2);
+  assert.equal(releasedBy(scheduledGuides, '2026-12-28').length, 5);
+  scheduledGuides.forEach((g, i) => {
+    const days =
+      (Date.parse(g.published) - Date.parse(scheduledGuides[0].published)) /
+      864e5;
+    assert.equal(days, i * 7, g.slug + ': one release per week');
+  });
   assert.equal(getGuide('system-data-too-large'), undefined);
   assert.equal(getGuide('system-data-keeps-growing'), undefined);
   assert.equal(

@@ -48,6 +48,8 @@ export default defineConfig(async () => {
 
   return {
     define: {
+      // Scheduled guides are released by build date (lib/guides.ts).
+      __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
       'process.env.SITE_INDEXABLE': JSON.stringify(
         process.env.SITE_INDEXABLE ?? 'false',
       ),

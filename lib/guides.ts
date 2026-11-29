@@ -17,6 +17,7 @@ import { spaceQaGuides } from './guides-qa-space.ts';
 import { comparisonGuides } from './guides-comparisons.ts';
 import { novGapGuides } from './guides-nov-gaps.ts';
 import { serpGapGuides } from './guides-serp-gaps.ts';
+import { scheduledGuides } from './guides-scheduled.ts';
 export type GuideSection = {
   id: string;
   title: string;
@@ -501,6 +502,18 @@ const deeperGuides: Record<string, string> = {
 };
 for (const guide of foundationGuides)
   guide.related.push(deeperGuides[guide.slug]);
+// Vite replaces this at build time (vite.config.ts); tests and scripts run
+// unbuilt and fall back to the clock.
+declare const __BUILD_DATE__: string | undefined;
+const buildDate =
+  typeof __BUILD_DATE__ === 'string'
+    ? __BUILD_DATE__
+    : new Date().toISOString().slice(0, 10);
+// ponytail: build-date gate, so a scheduled guide goes live with the first
+// deploy on or after its `published` date. Needs one deploy a week; move the
+// check to request time if deploys stop being regular.
+export const releasedBy = (list: Guide[], date: string): Guide[] =>
+  list.filter((guide) => guide.published <= date);
 export const guides: Guide[] = [
   ...foundationGuides,
   ...maintenanceGuides,
@@ -522,6 +535,7 @@ export const guides: Guide[] = [
   ...comparisonGuides,
   ...novGapGuides,
   ...serpGapGuides,
+  ...releasedBy(scheduledGuides, buildDate),
 ];
 
 export function getGuide(slug: string): Guide | undefined {
@@ -529,10 +543,12 @@ export function getGuide(slug: string): Guide | undefined {
 }
 
 const bySlugs = (slugs: string[]): Guide[] =>
-  slugs.map((slug) => {
+  slugs.flatMap((slug) => {
     const guide = getGuide(slug);
-    if (!guide) throw new Error('Missing guide in cluster: ' + slug);
-    return guide;
+    if (guide) return [guide];
+    // A scheduled guide joins its cluster on release.
+    if (scheduledGuides.some((g) => g.slug === slug)) return [];
+    throw new Error('Missing guide in cluster: ' + slug);
   });
 
 export type GuideGroup = {
@@ -598,6 +614,7 @@ export const guideGroups: GuideGroup[] = [
       'find-what-is-filling-disk-mac',
       'free-up-space-without-deleting-files',
       'how-much-free-space-to-keep-mac',
+      'clean-mac-before-selling',
     ]),
   },
   {
@@ -858,6 +875,7 @@ export const guideGroups: GuideGroup[] = [
       'apple-tv-downloads-mac',
       'apple-music-downloads-mac',
       'podcasts-taking-up-space-mac',
+      'merge-chrome-windows-mac',
     ]),
   },
   {
@@ -883,6 +901,8 @@ export const guideGroups: GuideGroup[] = [
       'free-command-on-mac',
       'purge-command-mac-memory',
       'operation-not-permitted-terminal-mac',
+      'free-up-ram-on-mac',
+      'mac-menu-bar-system-monitor',
     ]),
   },
   {
@@ -929,6 +949,7 @@ export const guideGroups: GuideGroup[] = [
       'cleardisk-vs-cleanmymac',
       'daisydisk-alternative',
       'omnidisksweeper-alternative',
+      'is-cleanmymac-safe',
     ]),
   },
 ];
