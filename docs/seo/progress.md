@@ -1192,3 +1192,8 @@ Verified the separate release (Worker 446ccb1b, remote source 6ca558d) with 191 
 ## November 30 — pre-sale correction resolved in source
 
 Separate commit a5af43f applies the backup-first correction identified yesterday. The pre-sale guide is still absent from the live sitemap and returns 404 under the November 29 production build; no publication claim. All **191 currently published HTTP SEO routes passed**, download HEAD works and anonymous analytics is protected. Weekly GSC refresh remains incomplete because browser inspection was interrupted before account verification; last verified equal windows remain November 23. Original guide drafts are preserved, with no source edit or deployment by this review. Next check December 1. [Evidence and verification limits](recovery-review.md#november-30--backup-order-correction-reconciled-weekly-measurement-incomplete).
+
+
+## November 30 — Monday research refresh
+
+Kept the existing XIP and Recovery guides; published zero duplicate pages. Apple's current Beta 2 notes reconfirm the previously queued Xcode archive-format update. Fresh Search Console comparison remains unavailable after the immediately preceding interrupted account-verification attempt. Existing draft validation and the separate scheduled-guide release need coordination before another source batch. [Sources, coverage decisions and next actions](monday-publishing.md#november-30--source-refresh-no-duplicate-publication).
