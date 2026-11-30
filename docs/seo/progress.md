@@ -1187,3 +1187,8 @@ Verified GitHub source 1d344be and Worker df83643a-3dc8-4cd9-bbe1-fff8ad035b0c f
 ## November 29 — pre-sale draft safety finding
 
 Verified the separate release (Worker 446ccb1b, remote source 6ca558d) with 191 live HTTP SEO routes passed. Found cleanup-before-backup instructions in the separate /clean-mac-before-selling draft scheduled for November 30. Prepared an unapplied patch putting backup verification first; it passes patch-application checking, not unit or visual validation. Correct and validate this before that release. Earlier eight source drafts and the preview limitation remain preserved. [Evidence, patch and exact limits](recovery-review.md#november-29--separate-release-verified-pre-sale-draft-needs-correction).
+
+
+## November 30 — pre-sale correction resolved in source
+
+Separate commit a5af43f applies the backup-first correction identified yesterday. The pre-sale guide is still absent from the live sitemap and returns 404 under the November 29 production build; no publication claim. All **191 currently published HTTP SEO routes passed**, download HEAD works and anonymous analytics is protected. Weekly GSC refresh remains incomplete because browser inspection was interrupted before account verification; last verified equal windows remain November 23. Original guide drafts are preserved, with no source edit or deployment by this review. Next check December 1. [Evidence and verification limits](recovery-review.md#november-30--backup-order-correction-reconciled-weekly-measurement-incomplete).
