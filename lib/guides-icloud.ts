@@ -650,9 +650,9 @@ export const icloudGuides: Guide[] = [
       },
     ],
     related: [
-      'archive-icloud-drive-to-mac',
-      'icloud-desktop-documents-files-missing-mac',
       'icloud-drive-taking-up-space-on-mac',
+      'recover-files-from-trash-mac',
+      'icloud-drive-status-icons-mac',
     ],
     sources: [
       {

@@ -22,7 +22,13 @@ await test('updated dates move only with body changes', () => {
   );
   const next: Record<string, [string, string]> = {};
   for (const [slug, page] of pages) {
-    const { published: _published, updated, ...body } = page;
+    // Link lists are navigation, not body: repointing a link after a guide is
+    // merged or removed must not move the date.
+    const { published: _published, updated, related: _related, ...rest } = page;
+    const body = {
+      ...rest,
+      sections: rest.sections.map(({ links: _links, ...section }) => section),
+    };
     const hash = createHash('sha256')
       .update(JSON.stringify(body))
       .digest('hex')

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { blogPosts } from './blog.ts';
 import { guides, type Guide } from './guides.ts';
+import { guideMerges, removedGuides } from './guides-retired.ts';
 import { faqTopics, type FaqTopic } from './faqs.ts';
 export const SITE_URL = 'https://cleardisk.app';
 export const OG_IMAGE = SITE_URL + '/og.png';
@@ -9,7 +10,15 @@ export const INDEXABLE = process.env.SITE_INDEXABLE === 'true';
 export const mergedGuideRedirects: Record<string, string> = {
   '/system-data-too-large': '/clear-system-data-on-mac',
   '/system-data-keeps-growing': '/clear-system-data-on-mac',
+  ...Object.fromEntries(
+    Object.entries(guideMerges).map(([from, merge]) => [
+      '/' + from,
+      '/' + merge.into,
+    ]),
+  ),
 };
+// Removed for good in the December 2026 cut; the Worker answers 410.
+export const goneGuidePaths = new Set(removedGuides.map((slug) => '/' + slug));
 export const publicPaths = [
   '/',
   '/guides',

@@ -1,6 +1,6 @@
 # Keep, merge and remove list, December 1, 2026
 
-For approval. Nothing here has been applied; no page has been removed, redirected or edited.
+Approved and applied December 1, 2026. See the log at the end.
 
 This sorts all 164 live guides. It does not cover the blog, the FAQ pages or the product pages, which stay as they are.
 
@@ -260,3 +260,11 @@ Proposal: take them offline and let them return one a week after the four schedu
 - Continue the keyword plan: two edits a week on indexed pages, from queries Google already showed.
 - At most one new or returning guide a week.
 - Links from sites you do not own remain the missing piece. Nothing in this list replaces them.
+
+## Log
+
+- **December 1, applied as written.** 16 guides merged (301), 11 held (404), 26 removed (410). The lists live in `lib/guides-retired.ts`; the guide text stays in its source file, so a page returns by deleting its line there.
+- Merges copy selected sections and questions into the target instead of the whole page. Twelve target pages changed and carry `updated: 2026-12-01`. No other page's date moved; the date guard now ignores link lists so repointed links do not count as an edit.
+- Links to retired pages were repointed or dropped everywhere: topic groups, related lists, section links, FAQ answers, one blog post, the pricing page, the iCloud Doctor page and `llms.txt`. The Disks topic group now leads with `/disk-utility-first-aid-mac`.
+- Held guides are not on a timer. Each needs a first-hand measurement or screenshot before its line is removed, at most one a week.
+- Not done yet: links from indexed pages to the group 2 pages, and the rewrite of `/mac-storage-full`.

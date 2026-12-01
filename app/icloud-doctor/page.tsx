@@ -3,6 +3,7 @@ import { ArrowRight, Cloud, FileCheck2, HardDrive, Search } from 'lucide-react';
 import { Header, Footer, DownloadButton } from '@/components/brand';
 import { JsonLd } from '@/components/json-ld';
 import { icloudGuides } from '@/lib/guides-icloud';
+import { isRetired } from '@/lib/guides-retired';
 import { pageMetadata, canonical, SITE_URL } from '@/lib/seo';
 
 export const metadata = pageMetadata(
@@ -22,7 +23,9 @@ export default function ICloudDoctor() {
           <span aria-current="page">iCloud Doctor</span>
         </nav>
         <header className="icloud-heading">
-          <span className="eyebrow">ICLOUD DOCTOR · INSIDE CLEARDISK 2.2.1</span>
+          <span className="eyebrow">
+            ICLOUD DOCTOR · INSIDE CLEARDISK 2.2.1
+          </span>
           <h1>
             iCloud Doctor: see what iCloud Drive
             <br />
@@ -133,10 +136,10 @@ export default function ICloudDoctor() {
               <div>
                 <h3>Make a verified independent copy.</h3>
                 <p>
-                  Archive supported documents and data-only folders to
-                  your dedicated ClearDisk Archives folder. ClearDisk verifies contents and source stability
-                  while retaining the original. Review any later cloud deletion
-                  yourself in Finder.
+                  Archive supported documents and data-only folders to your
+                  dedicated ClearDisk Archives folder. ClearDisk verifies
+                  contents and source stability while retaining the original.
+                  Review any later cloud deletion yourself in Finder.
                 </p>
               </div>
             </article>
@@ -178,19 +181,21 @@ export default function ICloudDoctor() {
             .
           </p>
           <div className="guide-grid">
-            {icloudGuides.map((guide) => (
-              <Link
-                className="guide-card"
-                href={'/' + guide.slug}
-                key={guide.slug}
-              >
-                <h3>{guide.title}</h3>
-                <p>{guide.summary}</p>
-                <span>
-                  Read guide <ArrowRight size={16} />
-                </span>
-              </Link>
-            ))}
+            {icloudGuides
+              .filter((guide) => !isRetired(guide.slug))
+              .map((guide) => (
+                <Link
+                  className="guide-card"
+                  href={'/' + guide.slug}
+                  key={guide.slug}
+                >
+                  <h3>{guide.title}</h3>
+                  <p>{guide.summary}</p>
+                  <span>
+                    Read guide <ArrowRight size={16} />
+                  </span>
+                </Link>
+              ))}
           </div>
         </section>
       </main>

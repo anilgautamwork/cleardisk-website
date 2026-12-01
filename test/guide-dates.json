@@ -1,694 +1,482 @@
 {
- "adobe-creative-cloud-space-mac": [
-  "2026-09-24",
-  "6646e0e89565"
- ],
  "android-studio-disk-space-mac": [
   "2026-11-07",
-  "52aec1f430d1"
+  "2d70324c97fb"
  ],
  "apfs-container-vs-volume": [
   "2026-09-24",
-  "7347350645f9"
- ],
- "apple-intelligence-storage-mac": [
-  "2026-11-17",
-  "6d3ca824c2ab"
+  "7197c38d76ee"
  ],
  "apple-music-downloads-mac": [
   "2026-11-07",
-  "b2ebc5b8a073"
+  "828c5dd547ba"
  ],
  "apple-tv-downloads-mac": [
   "2026-11-07",
-  "f6feb46c1d2e"
+  "920121619db3"
  ],
  "application-support-folder-mac": [
   "2026-11-07",
-  "3ca05e02d5f3"
- ],
- "archive-icloud-drive-to-mac": [
-  "2026-09-09",
-  "22d97d14a4d4"
+  "448cccaddb76"
  ],
  "best-free-mac-cleaner": [
   "2026-11-29",
-  "77299dc76477"
+  "c95969d93eed"
  ],
  "blog/appcleaner-os-x": [
   "2026-11-07",
-  "dd125c58997f"
+  "9e5aa32d54e5"
  ],
  "blog/chrome-using-too-much-memory-mac": [
   "2026-10-24",
-  "7cc02ac21e28"
+  "1f0f21302d3e"
  ],
  "blog/how-should-i-clean-my-mac": [
   "2026-11-07",
-  "12ce9d7e182d"
+  "f8b34c3809f9"
  ],
  "blog/kernel-task-high-cpu-mac": [
   "2026-10-24",
-  "944573a6d58e"
+  "2b167113a530"
  ],
  "blog/networkquality-mac-internet-test": [
   "2026-10-24",
-  "a57d8efac1fa"
- ],
- "brew-uninstall-package": [
-  "2026-11-17",
-  "5d9ebe3c9fac"
- ],
- "change-screenshot-location-mac": [
-  "2026-11-07",
-  "9bba1b22eb76"
+  "be9e991a5bef"
  ],
  "check-disk-space-mac-terminal": [
   "2026-11-07",
-  "6c7c7e9234c2"
- ],
- "chrome-on-device-ai-model-mac": [
-  "2026-09-24",
-  "33f5547d49d4"
+  "53f63ab938d1"
  ],
  "clean-conda-disk-space-mac": [
-  "2026-09-24",
-  "7f54dfe3a1e8"
+  "2026-12-01",
+  "b1d56c8b2bf5"
  ],
  "clean-docker-disk-space-mac": [
-  "2026-11-27",
-  "4e9288175b9e"
+  "2026-12-01",
+  "8adbb46fd10b"
  ],
  "clean-homebrew-cache-mac": [
   "2026-11-07",
-  "170d70b90cc0"
+  "9cd82e9799b6"
  ],
  "clean-mac-before-selling": [
   "2026-11-30",
-  "b3f0f99651cb"
+  "a5a711dca8f0"
  ],
  "cleanmymac-alternative": [
-  "2026-11-13",
-  "00eb03b67f9b"
- ],
- "clear-browser-cache-mac": [
-  "2026-09-05",
-  "16daab5fa889"
+  "2026-12-01",
+  "ccc57846956f"
  ],
  "clear-cache-on-mac": [
   "2026-11-07",
-  "7c99923cf5be"
+  "ba579df50f56"
  ],
  "clear-cargo-cache-mac": [
   "2026-12-01",
-  "46f115466ad7"
+  "8bbe49fa24e3"
  ],
  "clear-cocoapods-cache-mac": [
   "2026-09-24",
-  "4c7c416f4323"
+  "118840aa6120"
  ],
  "clear-davinci-resolve-cache-mac": [
   "2026-11-07",
-  "f1e2e9ad8287"
+  "6b66478ac2de"
  ],
  "clear-docker-build-cache-mac": [
   "2026-09-24",
-  "95471b2dfd8b"
+  "fc51f8f5cb70"
  ],
  "clear-downloads-folder-mac": [
   "2026-11-07",
-  "2a063c654ab3"
- ],
- "clear-gradle-cache-mac": [
-  "2026-09-24",
-  "fb9dc0b7b7ac"
+  "f15770233ad8"
  ],
  "clear-jetbrains-cache-mac": [
   "2026-11-07",
-  "7dd47b3a0a8c"
+  "8f4a21a281f1"
  ],
  "clear-lightroom-cache-mac": [
   "2026-11-07",
-  "ea42aba5823c"
+  "1cfdaf432a41"
  ],
  "clear-npm-cache-mac": [
   "2026-09-06",
-  "efec2f70ca5d"
- ],
- "clear-outlook-cache-mac": [
-  "2026-11-19",
-  "9a6c28c3c3c5"
+  "7f6ae555b42e"
  ],
  "clear-pip-cache-mac": [
-  "2026-09-24",
-  "e318dea731ee"
+  "2026-12-01",
+  "b196ba5b1bff"
  ],
  "clear-premiere-pro-media-cache-mac": [
   "2026-11-07",
-  "912726e526b4"
+  "88c4dae01e96"
  ],
  "clear-slack-cache-mac": [
   "2026-09-24",
-  "5b91fd44d4b3"
- ],
- "clear-spotify-cache-mac": [
-  "2026-09-24",
-  "4dda23ff0948"
+  "601da3e05392"
  ],
  "clear-system-data-on-mac": [
   "2026-11-07",
-  "093e4f1f2b51"
- ],
- "clear-teams-cache-mac": [
-  "2026-09-24",
-  "42864db4c5ac"
+  "adaf1850fad9"
  ],
  "clear-xcode-derived-data": [
   "2026-11-07",
-  "32d6cf6933ac"
+  "9e2387bdc754"
  ],
  "clear-yarn-pnpm-cache-mac": [
   "2026-09-24",
-  "24cccdf6978f"
- ],
- "cleardisk-vs-cleanmymac": [
-  "2026-11-13",
-  "2c2d5ee7962f"
+  "e31e4489fa3f"
  ],
  "cloud-drive-taking-up-space-on-mac": [
   "2026-11-07",
-  "bc5a519122ac"
+  "bc42adc95a07"
  ],
  "com-apple-bird-taking-space": [
   "2026-09-24",
-  "0866719d3f0b"
+  "c129ecab938d"
  ],
  "containers-folder-mac": [
   "2026-11-07",
-  "fdc1c46c65cf"
- ],
- "daisydisk-alternative": [
-  "2026-11-13",
-  "1aef353248fe"
- ],
- "dasd-high-cpu-memory-mac": [
-  "2026-11-21",
-  "7ef2004e9e9c"
- ],
- "delete-built-in-apps-mac": [
-  "2026-09-24",
-  "7bc69278ba3d"
+  "239275c61384"
  ],
  "delete-docker-images-mac": [
-  "2026-11-07",
-  "1095f27c679e"
+  "2026-12-01",
+  "874318f73c3d"
  ],
  "delete-files-on-mac": [
   "2026-11-29",
-  "e1cabca33a56"
+  "b41f782f8cc0"
  ],
  "delete-immediately-skip-trash-mac": [
   "2026-09-24",
-  "7bc7c7144b30"
+  "bded479e2d28"
  ],
  "delete-iphone-backups-on-mac": [
   "2026-09-05",
-  "9c8de8e58280"
+  "db4fd0bcd40c"
  ],
  "delete-macos-installer-mac": [
   "2026-11-07",
-  "6270f830dced"
- ],
- "delete-old-time-machine-backups": [
-  "2026-09-24",
-  "6db3bb501433"
+  "6fc1b8f83d54"
  ],
  "developer-storage-on-mac": [
   "2026-11-07",
-  "37379b68468c"
- ],
- "disk-almost-full-notification-mac": [
-  "2026-09-24",
-  "7641b1811772"
+  "e292665fb86c"
  ],
  "disk-space-analyzer-mac": [
   "2026-11-29",
-  "f144cd2cb700"
+  "e4148de02ac8"
  ],
  "disk-utility-first-aid-mac": [
-  "2026-09-24",
-  "c70fc64a7b66"
- ],
- "disk-utility-mac": [
-  "2026-11-07",
-  "c6778f8e3218"
- ],
- "docker-dangling-vs-unused-images": [
-  "2026-11-07",
-  "528fb10ec8c5"
- ],
- "docker-image-in-use-conflict": [
-  "2026-09-24",
-  "8a65fc0c4056"
- ],
- "docker-overlay2-on-mac": [
-  "2026-09-24",
-  "ffd72ef4a714"
+  "2026-12-01",
+  "843bf06cc4e4"
  ],
  "docker-raw-file-mac": [
-  "2026-09-24",
-  "997cb82182c3"
+  "2026-12-01",
+  "ecd071819e39"
  ],
  "documents-storage-on-mac": [
   "2026-09-24",
-  "dcd24c2cfd3e"
+  "ab39bda3d674"
  ],
  "downloads-folder-missing-mac": [
   "2026-11-07",
-  "ebcfdfdf8aeb"
+  "048880cd5ffe"
  ],
  "ds-store-files-mac": [
   "2026-09-24",
-  "a73b5856bf08"
- ],
- "eject-external-drive-mac": [
-  "2026-09-24",
-  "b6554a4d929f"
+  "3a399f758a99"
  ],
  "empty-trash-automatically-mac": [
   "2026-11-07",
-  "1b31f4d80279"
+  "6c63102f2ec9"
  ],
  "expand-mac-storage-external-ssd": [
   "2026-11-07",
-  "f0d72446fb6b"
+  "dc7b253cefc2"
  ],
  "external-hard-drive-not-showing-up-mac": [
   "2026-11-07",
-  "ea5fc8031829"
- ],
- "final-cut-pro-storage-full": [
-  "2026-09-24",
-  "599ea02a911b"
- ],
- "find-duplicate-files-mac": [
-  "2026-09-24",
-  "7f3f41bb1c82"
- ],
- "find-intel-apps-on-mac": [
-  "2026-11-17",
-  "e1749df20209"
+  "150587dfbb25"
  ],
  "find-large-files-on-mac": [
   "2026-11-07",
-  "884e3ad841f2"
+  "79ea277471b9"
  ],
  "find-node-modules-folders-mac": [
   "2026-09-05",
-  "4abe0973c963"
+  "0ff5639034ee"
  ],
  "find-what-is-filling-disk-mac": [
   "2026-11-29",
-  "419596a5a729"
- ],
- "format-external-hard-drive-mac": [
-  "2026-09-24",
-  "fa7a1569b9e1"
+  "8a45460e14e3"
  ],
  "free-command-on-mac": [
   "2026-10-15",
-  "85d387410f49"
+  "a60442ae50b9"
  ],
  "free-up-ram-on-mac": [
   "2026-12-14",
-  "991bb612c25a"
+  "b9c7bd304aa5"
  ],
  "free-up-space-on-mac": [
   "2026-11-07",
-  "3af3503db85e"
+  "13fc948f19d8"
  ],
  "free-up-space-without-deleting-files": [
   "2026-09-30",
-  "fb8ff2047802"
- ],
- "garageband-sound-library-mac": [
-  "2026-09-24",
-  "33f118f9a363"
+  "86505ec1897f"
  ],
  "google-chrome-taking-up-space-mac": [
   "2026-10-24",
-  "f9a394fbf7a2"
+  "e5720f1043a0"
  ],
  "homebrew-list-installed-packages": [
   "2026-10-20",
-  "38d4d6e5b88a"
- ],
- "how-much-free-space-to-keep-mac": [
-  "2026-09-24",
-  "35a9bb66b138"
+  "1eef9362268a"
  ],
  "how-much-storage-mac": [
   "2026-11-07",
-  "a30790494b26"
+  "2f4b0a251b56"
  ],
  "how-to-check-storage-on-mac": [
-  "2026-11-07",
-  "6bfc1f5edc8c"
- ],
- "icloud-desktop-documents-files-missing-mac": [
-  "2026-09-09",
-  "c5503b999d24"
+  "2026-12-01",
+  "033218322649"
  ],
  "icloud-drive-status-icons-mac": [
   "2026-11-07",
-  "147d34e779f8"
+  "7fbe2864b220"
  ],
  "icloud-drive-stuck-uploading-mac": [
   "2026-11-07",
-  "051ea1cb5978"
+  "d19a525b7a0f"
  ],
  "icloud-drive-taking-up-space-on-mac": [
   "2026-11-07",
-  "f0e089587adb"
+  "6fafcd3629ca"
  ],
  "icloud-remove-download-missing-mac": [
   "2026-11-07",
-  "9e98ba7b024d"
+  "76eb0d36e990"
  ],
  "icloud-storage-full-but-not-mac": [
   "2026-09-09",
-  "87ae36817b54"
- ],
- "imovie-library-taking-up-space": [
-  "2026-09-24",
-  "9c67099c23f2"
- ],
- "install-homebrew-mac": [
-  "2026-11-13",
-  "454faf965c90"
+  "0c1885300f51"
  ],
  "ios-files-on-mac": [
   "2026-11-07",
-  "7b823231bdca"
+  "0d49919feb66"
  ],
  "is-cleanmymac-safe": [
   "2026-12-21",
-  "98fd8ba3489b"
+  "66b1c2950f4e"
  ],
  "keep-icloud-files-downloaded-mac": [
   "2026-11-07",
-  "76a14e36b58e"
+  "f17d3fc9117f"
  ],
  "library-caches-folder-mac": [
   "2026-11-07",
-  "eeab3c58cae4"
+  "4e97880179ee"
  ],
  "list-disks-terminal-mac": [
   "2026-09-24",
-  "3ff6f756b05f"
+  "1cf043e6d45c"
  ],
  "logic-pro-sound-library-space": [
   "2026-11-07",
-  "8e23e1789b02"
+  "daa3bf5b57af"
  ],
  "mac-folder-structure-explained": [
   "2026-11-07",
-  "c4899f39c650"
+  "dd8e9186ded9"
  ],
  "mac-log-files": [
   "2026-11-07",
-  "81f854dbc349"
+  "1a9286e4b8c7"
  ],
  "mac-menu-bar-system-monitor": [
   "2026-12-28",
-  "74a93f96fd51"
+  "46b4ce6ff717"
  ],
  "mac-out-of-application-memory": [
   "2026-11-07",
-  "1116dd121877"
- ],
- "mac-processes-explained": [
-  "2026-11-21",
-  "a98bb9fa3a1e"
+  "5ccefa9a695e"
  ],
  "mac-recovery-partition": [
   "2026-09-24",
-  "88d528bf5e9a"
+  "7c3a08ae91c8"
  ],
  "mac-running-slow-low-storage": [
   "2026-11-07",
-  "78d2efaa0030"
- ],
- "mac-slow-after-macos-update": [
-  "2026-09-24",
-  "260b95be18d6"
+  "8741184d6d3c"
  ],
  "mac-storage-calculating": [
   "2026-11-07",
-  "7cdf59182004"
+  "9171ebb4a12e"
  ],
  "mac-storage-full": [
-  "2026-11-07",
-  "6c2df0c3ba53"
+  "2026-12-01",
+  "1fefaed4e8af"
  ],
  "mac-storage-full-after-macos-update": [
   "2026-11-07",
-  "39eb1cdb4c35"
- ],
- "mac-storage-glossary": [
-  "2026-09-06",
-  "bbf9158d3e90"
+  "870c2fd82fd8"
  ],
  "mac-storage-not-updating-after-deleting-files": [
   "2026-11-07",
-  "d4a94d266eca"
+  "ed8446eb95d9"
  ],
  "mac-swap-memory": [
   "2026-11-07",
-  "a2e3f3688401"
- ],
- "mac-wont-start-disk-full": [
-  "2026-09-24",
-  "bb99260a5301"
- ],
- "macos-storage-category-size": [
-  "2026-09-24",
-  "f104d178550b"
+  "6f584ac15de6"
  ],
  "mail-taking-up-space-on-mac": [
   "2026-09-06",
-  "ee537a139f85"
+  "c8608a5d5f24"
  ],
  "mds-stores-high-cpu-mac": [
   "2026-09-24",
-  "0a5aa62e46b6"
+  "cec2292164ba"
  ],
  "merge-chrome-windows-mac": [
   "2026-12-07",
-  "d9b9fe269756"
- ],
- "messages-taking-up-space-on-mac": [
-  "2026-09-06",
-  "499d515953a7"
+  "59e871f6e810"
  ],
  "move-files-to-trash-terminal-mac": [
   "2026-10-16",
-  "599e8dba4ee6"
+  "b8f6c57825ed"
  ],
  "move-photos-library-to-external-drive": [
   "2026-09-05",
-  "8e3dd202348e"
+  "3c84b6825490"
  ],
  "ncdu-on-mac": [
   "2026-12-01",
-  "9a5b7e6b2cbe"
+  "4e8a899ee23e"
  ],
  "not-enough-space-to-update-macos": [
   "2026-09-06",
-  "45276b76f1ab"
- ],
- "ollama-models-location-mac": [
-  "2026-09-24",
-  "677192fb8d32"
- ],
- "omnidisksweeper-alternative": [
-  "2026-11-19",
-  "ae3b06f2601c"
+  "2d60b36905e0"
  ],
  "operation-not-permitted-terminal-mac": [
   "2026-10-09",
-  "04e2285319e0"
+  "d0aa448e2df7"
  ],
  "optimize-storage-mac": [
   "2026-09-06",
-  "c771f4f4f68f"
- ],
- "other-storage-on-mac": [
-  "2026-11-07",
-  "e38600644ce3"
+  "26fe99dd82ca"
  ],
  "other-volumes-in-container": [
   "2026-11-07",
-  "2d30de07613d"
+  "a06b52d14593"
  ],
  "photos-library-taking-up-space-mac": [
-  "2026-11-07",
-  "45216a67dce8"
- ],
- "photos-optimize-storage-not-working": [
-  "2026-09-24",
-  "823804118a7f"
+  "2026-12-01",
+  "a672cb90f47e"
  ],
  "photoshop-scratch-disk-full-mac": [
   "2026-11-07",
-  "4b869f183844"
- ],
- "pip-no-cache-dir": [
-  "2026-09-24",
-  "f15a70ad4f2a"
- ],
- "podcasts-taking-up-space-mac": [
-  "2026-09-24",
-  "fe31123e0adc"
+  "800a3b02c652"
  ],
  "private-var-folders-mac": [
   "2026-11-07",
-  "9f19259ce3a5"
+  "1f1be2d179db"
  ],
  "purge-command-mac-memory": [
   "2026-10-16",
-  "b9b61ba3e542"
+  "1eb5ff912346"
  ],
  "purgeable-space-on-mac": [
   "2026-11-07",
-  "6d32430a89fd"
+  "ab302521f618"
  ],
  "recover-deleted-icloud-drive-files-mac": [
   "2026-09-15",
-  "884bb0b00156"
+  "24a92d55afd7"
  ],
  "recover-files-from-trash-mac": [
   "2026-09-24",
-  "7b1c5f31e744"
- ],
- "reindex-spotlight-mac": [
-  "2026-11-19",
-  "51488709f095"
+  "500d7cf811c9"
  ],
  "reinstall-command-line-tools-mac": [
   "2026-10-26",
-  "64fd0174979b"
+  "0e65889b2c38"
  ],
  "relocated-items-folder-mac": [
   "2026-09-24",
-  "53a905b2b41e"
+  "b0285da48ff9"
  ],
  "remove-background-items-mac": [
   "2026-09-24",
-  "eac798c9f54e"
- ],
- "remove-boot-camp-partition": [
-  "2026-09-24",
-  "0529a50731aa"
- ],
- "remove-docker-containers-mac": [
-  "2026-09-24",
-  "52739419bb76"
- ],
- "remove-docker-volumes-mac": [
-  "2026-11-07",
-  "ae4f21413df8"
- ],
- "remove-language-files-mac": [
-  "2026-09-24",
-  "e0f32c23b9ce"
- ],
- "remove-unused-ios-simulators": [
-  "2026-11-27",
-  "ba022d67d695"
+  "ed06cf20b7d0"
  ],
  "show-folder-sizes-finder-mac": [
   "2026-09-24",
-  "1f99b6c32179"
+  "2821f62bdb61"
  ],
  "show-hidden-files-mac": [
   "2026-11-07",
-  "502a856c1417"
+  "c322bdd1f17b"
  ],
  "show-library-folder-mac": [
   "2026-09-06",
-  "a4cee6b18402"
- ],
- "sleepimage-file-mac": [
-  "2026-09-24",
-  "51efd4109b83"
+  "32f6eab7c353"
  ],
  "steam-games-storage-mac": [
   "2026-11-07",
-  "e634ae218f94"
+  "9fc376b8fff8"
  ],
  "stop-mac-hidden-files-on-usb": [
   "2026-09-24",
-  "6ce151b5bfac"
- ],
- "telegram-taking-up-space-on-mac": [
-  "2026-09-24",
-  "8bb398fd65b2"
+  "9a9b4503bc4a"
  ],
  "time-machine-backup-disk-full": [
-  "2026-11-07",
-  "da777fd11ebc"
+  "2026-12-01",
+  "b8665f44e3a7"
  ],
  "time-machine-drive-size": [
   "2026-09-24",
-  "c1a77ea4406c"
+  "143e36703c94"
  ],
  "time-machine-snapshots": [
   "2026-09-06",
-  "524704b7b907"
+  "6bc1ff632271"
  ],
  "trash-wont-empty-mac": [
   "2026-09-06",
-  "c64e61a53857"
- ],
- "uninstall-anaconda-mac": [
-  "2026-09-24",
-  "3ba9983d61da"
+  "96c53a604177"
  ],
  "uninstall-apps-on-mac": [
   "2026-11-07",
-  "2f471d528fb5"
+  "6acbd03ae526"
  ],
  "uninstall-homebrew-mac": [
   "2026-09-24",
-  "01490f830046"
+  "7f1d081bec9e"
  ],
  "uninstall-node-js-mac": [
   "2026-10-19",
-  "c1714ad5bdcf"
+  "5ffc7620fa69"
  ],
  "uninstall-rosetta-2-mac": [
   "2026-11-05",
-  "62f41abec52a"
+  "2764a5db3756"
  ],
  "virtual-machine-disk-space-mac": [
   "2026-11-07",
-  "fa38f2f779f9"
+  "0d44c6abd90d"
  ],
  "what-is-system-data-on-mac": [
-  "2026-11-07",
-  "b92358e636b3"
+  "2026-12-01",
+  "693379a0d0f5"
  ],
  "whatsapp-taking-up-space-on-mac": [
   "2026-11-07",
-  "624949b08fe6"
- ],
- "windowserver-high-cpu-mac": [
-  "2026-11-21",
-  "7cd8af5d4035"
+  "1b759fc48003"
  ],
  "xcode-xip-file-mac": [
   "2026-09-24",
-  "c8dbb5483710"
+  "834ce92d3712"
  ]
 }

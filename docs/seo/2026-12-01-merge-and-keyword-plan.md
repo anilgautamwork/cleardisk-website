@@ -95,3 +95,4 @@ Pages that are broad and rank beyond position 30 (`/delete-files-on-mac` 45.5, `
 ## Log
 
 - **December 1, week 1 done:** `/ncdu-on-mac` (baseline 136 impressions, position 6.7) gained "Does ncdu work on macOS?" and a macOS mention in the summary; `/clear-cargo-cache-mac` (171, 7.5) gained "Is there a cargo clear cache command?". Both answers were checked on this Mac (Homebrew ncdu 2.9.2, Cargo 1.98.1). Review on December 15.
+- **December 1, merges done:** all 16 applied in one deploy with the keep, merge and remove list (`2026-12-01-keep-merge-remove-list.md`), not one or two a week as planned above. Week 3's Time Machine questions are still to add.

@@ -5,6 +5,7 @@ import {
   guideSchema,
   faqSchema,
   mergedGuideRedirects,
+  goneGuidePaths,
   shouldIndex,
   sitemapEntries,
 } from '../lib/seo.ts';
@@ -16,6 +17,11 @@ import {
   getGuideCluster,
 } from '../lib/guides.ts';
 import { scheduledGuides } from '../lib/guides-scheduled.ts';
+import {
+  guideMerges,
+  heldGuides,
+  removedGuides,
+} from '../lib/guides-retired.ts';
 import { blogPosts } from '../lib/blog.ts';
 import { faqTopics, getFaqTopic } from '../lib/faqs.ts';
 
@@ -46,7 +52,6 @@ await test('all published problems have complete discoverable guides', () => {
     'mail-taking-up-space-on-mac',
     'clean-homebrew-cache-mac',
     'clear-npm-cache-mac',
-    'messages-taking-up-space-on-mac',
     'cloud-drive-taking-up-space-on-mac',
     'show-library-folder-mac',
     'trash-wont-empty-mac',
@@ -56,7 +61,6 @@ await test('all published problems have complete discoverable guides', () => {
     'best-free-mac-cleaner',
     'time-machine-backup-disk-full',
     'mac-storage-full-after-macos-update',
-    'mac-storage-glossary',
     'how-to-check-storage-on-mac',
     'uninstall-apps-on-mac',
     'show-hidden-files-mac',
@@ -65,23 +69,29 @@ await test('all published problems have complete discoverable guides', () => {
     'clear-downloads-folder-mac',
     'application-support-folder-mac',
     'containers-folder-mac',
-    'install-homebrew-mac',
     'cleanmymac-alternative',
-    'cleardisk-vs-cleanmymac',
-    'daisydisk-alternative',
-    'brew-uninstall-package',
-    'apple-intelligence-storage-mac',
-    'find-intel-apps-on-mac',
-    'omnidisksweeper-alternative',
-    'reindex-spotlight-mac',
-    'windowserver-high-cpu-mac',
-    'clear-outlook-cache-mac',
-    'mac-processes-explained',
-    'dasd-high-cpu-memory-mac',
   ];
   for (const slug of required) assert.ok(getGuide(slug));
   const released = scheduledGuides.filter((g) => getGuide(g.slug)).length;
-  assert.equal(guides.length - released, 163);
+  assert.equal(guides.length - released, 110);
+  // December 2026 cut: merged guides redirect, held and removed ones are gone.
+  for (const slug of [
+    ...Object.keys(guideMerges),
+    ...heldGuides,
+    ...removedGuides,
+  ])
+    assert.equal(getGuide(slug), undefined, slug + ': retired');
+  for (const [from, merge] of Object.entries(guideMerges)) {
+    assert.equal(mergedGuideRedirects['/' + from], '/' + merge.into);
+    assert.ok(getGuide(merge.into), merge.into + ': merge target is live');
+  }
+  assert.equal(goneGuidePaths.size, 26);
+  assert.equal(
+    getGuide('time-machine-backup-disk-full')!.sections.some(
+      (s) => s.id === 'delete-by-timestamp',
+    ),
+    true,
+  );
   // Scheduled guides stay out until their date, one per week.
   assert.deepEqual(releasedBy(scheduledGuides, '2026-11-29'), []);
   assert.equal(releasedBy(scheduledGuides, '2026-12-07').length, 2);
@@ -199,11 +209,7 @@ await test('guide schema emits Article and FAQPage but no retired HowTo', () => 
     explainer.some((s) => s['@type'] === 'HowTo'),
     false,
   );
-  for (const slug of [
-    'cleanmymac-alternative',
-    'daisydisk-alternative',
-    'omnidisksweeper-alternative',
-  ]) {
+  for (const slug of ['cleanmymac-alternative']) {
     const comp = guideSchema(getGuide(slug)!);
     assert.equal(
       comp.some((s) => s['@type'] === 'HowTo'),
@@ -214,32 +220,6 @@ await test('guide schema emits Article and FAQPage but no retired HowTo', () => 
       comp.some((s) => s['@type'] === 'ItemList'),
       true,
       slug + ': comparison emits ItemList',
-    );
-  }
-  for (const slug of [
-    'brew-uninstall-package',
-    'find-intel-apps-on-mac',
-    'reindex-spotlight-mac',
-    'windowserver-high-cpu-mac',
-    'clear-outlook-cache-mac',
-    'dasd-high-cpu-memory-mac',
-  ]) {
-    const howToGuide = guideSchema(getGuide(slug)!);
-    assert.equal(
-      howToGuide.some((s) => s['@type'] === 'FAQPage'),
-      true,
-      slug + ': emits FAQPage',
-    );
-  }
-  for (const slug of [
-    'apple-intelligence-storage-mac',
-    'mac-processes-explained',
-  ]) {
-    const faqOnlySchema = guideSchema(getGuide(slug)!);
-    assert.equal(
-      faqOnlySchema.some((s) => s['@type'] === 'FAQPage'),
-      true,
-      slug + ': emits FAQPage',
     );
   }
 });
@@ -261,7 +241,7 @@ await test('faq topics are unique, link to real guides and sit in the sitemap', 
   assert.equal(getFaqTopic('not-a-topic'), undefined);
 });
 
-await test('iCloud landing and all eight distinct guides are discoverable', () => {
+await test('iCloud landing and all six distinct guides are discoverable', () => {
   assert.equal(shouldIndex(true, '/icloud-doctor'), true);
   assert.ok(
     sitemapEntries(true).some(
@@ -274,8 +254,6 @@ await test('iCloud landing and all eight distinct guides are discoverable', () =
     'icloud-storage-full-but-not-mac',
     'icloud-remove-download-missing-mac',
     'keep-icloud-files-downloaded-mac',
-    'archive-icloud-drive-to-mac',
-    'icloud-desktop-documents-files-missing-mac',
     'recover-deleted-icloud-drive-files-mac',
   ];
   for (const slug of slugs) {

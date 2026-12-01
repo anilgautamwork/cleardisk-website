@@ -98,7 +98,7 @@ export const faqTopics: FaqTopic[] = [
         question: 'Is “Other” storage the same as System Data?',
         answer:
           'Yes for practical purposes. Older macOS versions called the catch-all category Other; current versions call it System Data. Searches for either describe the same problem and the same fixes apply.',
-        guide: 'mac-storage-glossary',
+        guide: 'what-is-system-data-on-mac',
       },
       {
         id: 'library-folder',
@@ -155,7 +155,7 @@ export const faqTopics: FaqTopic[] = [
         question: 'Why do two tools show different free space?',
         answer:
           'Storage settings reports available space, which can include purgeable space; Terminal and some tools report free space, which does not. Both are right; they answer different questions.',
-        guide: 'mac-storage-glossary',
+        guide: 'what-is-system-data-on-mac',
       },
       {
         id: 'trash-wont-empty',
@@ -219,14 +219,14 @@ export const faqTopics: FaqTopic[] = [
         question: 'How do I clear the Safari cache?',
         answer:
           'For cache-only cleanup, use Empty Caches in Safari’s Develop menu after enabling developer features in Advanced settings; wording varies by version. Privacy → Manage Website Data removes cookies and other site data too, can sign you out and is a different action.',
-        guide: 'clear-browser-cache-mac',
+        guide: 'clear-cache-on-mac',
       },
       {
         id: 'chrome',
         question: 'How do I clear the Chrome cache on a Mac?',
         answer:
           'From Chrome’s own settings, under Privacy and security → Delete browsing data, choose cached images and files only if you want to keep logins. Do not delete Chrome’s folders in the Library by hand.',
-        guide: 'clear-browser-cache-mac',
+        guide: 'clear-cache-on-mac',
       },
       {
         id: 'system-cache',
@@ -425,7 +425,6 @@ export const faqTopics: FaqTopic[] = [
         question: 'How do I delete Messages attachments on a Mac?',
         answer:
           'Open a conversation’s details, select the photos or files and delete them, or set Keep messages to 30 days or one year. With Messages in iCloud on, deletions apply to every device, after a 30-day Recently Deleted window.',
-        guide: 'messages-taking-up-space-on-mac',
       },
       {
         id: 'move-photos',
@@ -594,7 +593,7 @@ export const faqTopics: FaqTopic[] = [
         question: 'How do I clear a disk that is completely full?',
         answer:
           'Empty the Trash first, because nothing else frees space until you do. Then delete one large recognizable item so macOS has working room, restart, and continue with the normal order. If the Mac will not start, use macOS Recovery.',
-        guide: 'mac-wont-start-disk-full',
+        guide: 'mac-storage-full',
       },
       {
         id: 'hundred-percent-disk',
@@ -608,7 +607,7 @@ export const faqTopics: FaqTopic[] = [
         question: 'How much free space should a Mac have?',
         answer:
           'Enough for updates and swap: keep roughly 10 to 15 percent free, and never let it drop below a few gigabytes. macOS updates alone can need 20 GB or more of working room.',
-        guide: 'how-much-free-space-to-keep-mac',
+        guide: 'mac-storage-full',
       },
       {
         id: 'safe-to-delete',

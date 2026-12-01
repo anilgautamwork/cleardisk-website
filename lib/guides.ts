@@ -18,6 +18,12 @@ import { comparisonGuides } from './guides-comparisons.ts';
 import { novGapGuides } from './guides-nov-gaps.ts';
 import { serpGapGuides } from './guides-serp-gaps.ts';
 import { scheduledGuides } from './guides-scheduled.ts';
+import {
+  MERGED_ON,
+  guideMerges,
+  isRetired,
+  liveSlug,
+} from './guides-retired.ts';
 export type GuideSection = {
   id: string;
   title: string;
@@ -514,7 +520,7 @@ const buildDate =
 // check to request time if deploys stop being regular.
 export const releasedBy = (list: Guide[], date: string): Guide[] =>
   list.filter((guide) => guide.published <= date);
-export const guides: Guide[] = [
+const allGuides: Guide[] = [
   ...foundationGuides,
   ...maintenanceGuides,
   ...storageGuides,
@@ -537,6 +543,69 @@ export const guides: Guide[] = [
   ...serpGapGuides,
   ...releasedBy(scheduledGuides, buildDate),
 ];
+// Applies the December 2026 cut: folds merged guides into their targets,
+// drops retired ones and repoints every link that named them.
+function retire(all: Guide[]): Guide[] {
+  const find = (slug: string) => {
+    const guide = all.find((g) => g.slug === slug);
+    if (!guide) throw new Error('Missing guide in merge: ' + slug);
+    return guide;
+  };
+  for (const [from, merge] of Object.entries(guideMerges)) {
+    const source = find(from);
+    const target = find(merge.into);
+    const picked = merge.sections.map(([id, title]) => {
+      const section = source.sections.find((s) => s.id === id);
+      if (!section || target.sections.some((s) => s.id === id))
+        throw new Error('Bad merge section: ' + from + '#' + id);
+      return { ...section, title: title ?? section.title };
+    });
+    const at = merge.before
+      ? target.sections.findIndex((s) => s.id === merge.before)
+      : target.sections.length;
+    if (at < 0) throw new Error('Bad merge position: ' + from);
+    target.sections.splice(at, 0, ...picked);
+    target.questions = [
+      ...(target.questions ?? []),
+      ...merge.questions.map((i) => source.questions![i]),
+    ];
+    if (target.updated < MERGED_ON) target.updated = MERGED_ON;
+  }
+  const kept = all.filter((g) => !isRetired(g.slug));
+  const liveHref = (guide: Guide, href: string): string | undefined => {
+    const match = /^\/([a-z0-9-]+)(#.*)?$/.exec(href);
+    if (!match || !all.some((g) => g.slug === match[1])) return href;
+    const slug = liveSlug(match[1]);
+    if (!slug) return undefined;
+    if (slug === match[1]) return href;
+    const anchor = find(slug).sections.some((s) => '#' + s.id === match[2])
+      ? match[2]
+      : '';
+    return slug === guide.slug && !anchor ? undefined : '/' + slug + anchor;
+  };
+  for (const guide of kept) {
+    guide.related = [
+      ...new Set(
+        guide.related
+          .map(liveSlug)
+          .filter((s): s is string => !!s && s !== guide.slug),
+      ),
+    ];
+    for (const section of guide.sections) {
+      if (!section.links) continue;
+      const seen = new Set<string>();
+      section.links = section.links.flatMap((link) => {
+        const href = liveHref(guide, link.href);
+        if (!href || seen.has(href)) return [];
+        seen.add(href);
+        return [{ ...link, href }];
+      });
+      if (!section.links.length) delete section.links;
+    }
+  }
+  return kept;
+}
+export const guides: Guide[] = retire(allGuides);
 
 export function getGuide(slug: string): Guide | undefined {
   return guides.find((guide) => guide.slug === slug);
@@ -548,6 +617,7 @@ const bySlugs = (slugs: string[]): Guide[] =>
     if (guide) return [guide];
     // A scheduled guide joins its cluster on release.
     if (scheduledGuides.some((g) => g.slug === slug)) return [];
+    if (isRetired(slug)) return [];
     throw new Error('Missing guide in cluster: ' + slug);
   });
 
@@ -912,8 +982,8 @@ export const guideGroups: GuideGroup[] = [
     description:
       'Use Disk Utility on Mac, understand APFS containers and Other Volumes, fix external drives not showing up or ejecting, and expand storage with an external SSD.',
     pillar: {
-      href: '/disk-utility-mac',
-      label: 'Disk Utility on Mac',
+      href: '/disk-utility-first-aid-mac',
+      label: 'Disk Utility First Aid on Mac',
     },
     secondaryPillar: {
       href: '/external-hard-drive-not-showing-up-mac',

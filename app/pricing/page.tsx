@@ -95,19 +95,11 @@ export default async function Pricing() {
               <Link href="/terms">license terms and refund policy</Link>.
             </p>
             <p>
-              Comparing Mac cleaners or visual disk scanners? Read{' '}
-              <Link href="/cleardisk-vs-cleanmymac">
-                ClearDisk vs CleanMyMac
-              </Link>
-              ,{' '}
+              Comparing Mac cleaners? Read{' '}
               <Link href="/cleanmymac-alternative">
                 7 CleanMyMac alternatives
               </Link>
-              , or{' '}
-              <Link href="/daisydisk-alternative">
-                6 DaisyDisk alternatives
-              </Link>
-              .
+              , which includes ClearDisk vs CleanMyMac side by side.
             </p>
           </section>
         </div>

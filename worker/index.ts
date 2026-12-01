@@ -1,6 +1,6 @@
 import handler from 'vinext/server/fetch-handler';
 import { publicSnapshot } from '../lib/public-snapshot';
-import { mergedGuideRedirects } from '../lib/seo';
+import { goneGuidePaths, mergedGuideRedirects } from '../lib/seo';
 import { DownloadMetrics } from './download-metrics';
 import {
   aggregateDays,
@@ -365,6 +365,13 @@ const worker = {
       const url = new URL(request.url);
       url.pathname = redirectTarget;
       return Response.redirect(url.toString(), 301);
+    }
+    if (goneGuidePaths.has(path)) {
+      // Same not-found page, but 410 tells crawlers the removal is deliberate.
+      const notFound = await handler.fetch(request, env, ctx);
+      return withSecurityHeaders(
+        new Response(notFound.body, { status: 410, headers: notFound.headers }),
+      );
     }
     const snapshot = await publicSnapshot(request, env.ASSETS);
     if (snapshot) return withSecurityHeaders(snapshot);
