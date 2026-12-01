@@ -1197,3 +1197,8 @@ Separate commit a5af43f applies the backup-first correction identified yesterday
 ## November 30 — Monday research refresh
 
 Kept the existing XIP and Recovery guides; published zero duplicate pages. Apple's current Beta 2 notes reconfirm the previously queued Xcode archive-format update. Fresh Search Console comparison remains unavailable after the immediately preceding interrupted account-verification attempt. Existing draft validation and the separate scheduled-guide release need coordination before another source batch. [Sources, coverage decisions and next actions](monday-publishing.md#november-30--source-refresh-no-duplicate-publication).
+
+
+## December 1 — separate release verified
+
+The backup-first pre-sale guide is now live. Verified the separate 9a13295 consolidation release on Worker 1fc7918e: **139 live HTML SEO routes passed**, plus **37 held/removed status checks**. Sitemap contains 134 URLs after the documented cut; this is not an indexed-page measurement. Download HEAD and anonymous analytics protection pass. Verified the intended Google account, but user browser activity interrupted the weekly date comparison. Retained pending guide drafts without an overlapping deployment. [Exact evidence and limits](recovery-review.md#december-1--separate-consolidation-release-reconciled).
