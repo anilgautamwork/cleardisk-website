@@ -860,7 +860,7 @@ export const moreDeveloperGuides: Guide[] = [
     summary:
       'To clear the Cargo cache on Mac, delete ~/.cargo/registry and ~/.cargo/git while editors are closed, then run cargo clean inside inactive Rust projects to remove their target folders. Cargo re-downloads crates on the next build, while cargo clean reclaims the largest per-project build artifacts.',
     published: '2026-09-24',
-    updated: '2026-11-07',
+    updated: '2026-12-01',
     sections: [
       {
         id: 'measure',
@@ -913,6 +913,10 @@ export const moreDeveloperGuides: Guide[] = [
       },
     ],
     questions: [
+      {
+        q: 'Is there a cargo clear cache command?',
+        a: 'No. Cargo has no built-in cache or clear-cache subcommand; on Cargo 1.98.1 both names return “no such command”. The built-in cargo clean removes a project’s target folder, not the downloaded crates in ~/.cargo/registry. To clear that cache, delete the registry and git folders yourself or let Cargo’s automatic cleaning remove old files.',
+      },
       {
         q: 'Does Cargo clean up its own cache automatically?',
         a: 'Yes, since Rust 1.88. Files downloaded from the network are removed if unused for three months, and files obtained locally after one month, with the cache.auto-clean-frequency setting controlling how often this runs.',
@@ -1151,9 +1155,9 @@ export const moreDeveloperGuides: Guide[] = [
     description:
       'Install and use ncdu on Mac with Homebrew: run ncdu -r -x ~ in Terminal to scan folder sizes in read-only mode and find large directories safely.',
     summary:
-      'To use ncdu on Mac, install it with brew install ncdu and run ncdu -r -x ~ in Terminal to scan your home folder in read-only mode. It sorts every directory by actual disk usage so you can drill down with the arrow keys without risking a permanent d-key deletion.',
+      'ncdu runs on macOS. To use ncdu on a Mac, install it with brew install ncdu and run ncdu -r -x ~ in Terminal to scan your home folder in read-only mode. It sorts every directory by actual disk usage so you can drill down with the arrow keys without risking a permanent d-key deletion.',
     published: '2026-09-24',
-    updated: '2026-11-07',
+    updated: '2026-12-01',
     sections: [
       {
         id: 'install',
@@ -1208,6 +1212,10 @@ export const moreDeveloperGuides: Guide[] = [
       },
     ],
     questions: [
+      {
+        q: 'Does ncdu work on macOS?',
+        a: 'Yes. ncdu is a Terminal program and Homebrew packages it for the Mac, so brew install ncdu is all it needs. We checked on December 1, 2026: Homebrew on macOS 27 offered ncdu 2.9.2 as a prebuilt package for Apple silicon.',
+      },
       {
         q: 'How do I use ncdu without risking deleting files by accident?',
         a: 'Run it as ncdu -r -x ~. The -r flag disables its delete feature, and doubling it as -r -r also disables the shell key, so nothing in that session can change your disk while you browse.',

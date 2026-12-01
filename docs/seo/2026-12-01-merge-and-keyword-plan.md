@@ -91,3 +91,7 @@ Pages that are broad and rank beyond position 30 (`/delete-files-on-mac` 45.5, `
 - Two keyword edits a week from the table, plus at most one or two merges.
 - One new guide a week, as already scheduled.
 - Check the six-month report every Monday for the pages edited two weeks earlier; record impressions and position before and after. If a page does not move in four weeks, stop adding to it.
+
+## Log
+
+- **December 1, week 1 done:** `/ncdu-on-mac` (baseline 136 impressions, position 6.7) gained "Does ncdu work on macOS?" and a macOS mention in the summary; `/clear-cargo-cache-mac` (171, 7.5) gained "Is there a cargo clear cache command?". Both answers were checked on this Mac (Homebrew ncdu 2.9.2, Cargo 1.98.1). Review on December 15.
