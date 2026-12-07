@@ -1202,3 +1202,8 @@ Kept the existing XIP and Recovery guides; published zero duplicate pages. Apple
 ## December 1 — separate release verified
 
 The backup-first pre-sale guide is now live. Verified the separate 9a13295 consolidation release on Worker 1fc7918e: **139 live HTML SEO routes passed**, plus **37 held/removed status checks**. Sitemap contains 134 URLs after the documented cut; this is not an indexed-page measurement. Download HEAD and anonymous analytics protection pass. Verified the intended Google account, but user browser activity interrupted the weekly date comparison. Retained pending guide drafts without an overlapping deployment. [Exact evidence and limits](recovery-review.md#december-1--separate-consolidation-release-reconciled).
+
+
+## December 7 — Monday coverage check
+
+Kept /purge-command-mac-memory and /free-command-on-mac: their existing explanations and FAQs already cover the week-two suggestions in the December 1 keyword plan. Checked Apple sources and the installed purge manual without running purge. No fresh authenticated equal-window Search Console comparison was obtained after browser windows changed during navigation. Seven live delivery samples checked; the existing December 1 Worker remains at 100%. The Chrome-windows guide is still 404 and belongs to the separate scheduled release. No public source edits, publication, deployment or new test-suite claim. Next weekly review December 14. [Evidence, source checks and limits](monday-publishing.md#december-7--memory-guide-coverage-reviewed-no-duplicate-faqs).
