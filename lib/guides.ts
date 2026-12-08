@@ -541,7 +541,9 @@ const allGuides: Guide[] = [
   ...comparisonGuides,
   ...novGapGuides,
   ...serpGapGuides,
-  ...releasedBy(scheduledGuides, buildDate),
+  // Owner paused publishing on 9 Dec 2026: nothing dated after the last live guide
+  // goes out, whenever the site is deployed. Pass buildDate to resume.
+  ...releasedBy(scheduledGuides, '2026-11-30'),
 ];
 // Applies the December 2026 cut: folds merged guides into their targets,
 // drops retired ones and repoints every link that named them.
