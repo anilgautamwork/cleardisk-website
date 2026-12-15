@@ -110,7 +110,9 @@ export function trackPurchase(purchase: AdsPurchase | null) {
     /* Storage blocked: the in-memory set still stops repeats on this page. */
   }
   const fired = dispatchPurchase(purchase, {
-    consent: adsConsent() === 'granted',
+    // Sent for every verified purchase; Consent Mode strips cookies and click
+    // IDs unless the visitor chose Allow all.
+    consent: true,
     ready: window.clearDiskAdsReady === true,
     send: window.gtag,
     sent,

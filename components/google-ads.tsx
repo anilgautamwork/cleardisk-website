@@ -22,7 +22,7 @@ export function GoogleAds({ publicPaths }: { publicPaths: string[] }) {
   const [enabled, setEnabled] = useState(false);
   const [configured, setConfigured] = useState(false);
   const lastPage = useRef<string | null>(null);
-  const adsConfigured = useRef(false);
+  const adsConfigured = useRef<boolean | null>(null);
   const gaConfigured = useRef(false);
   useEffect(() => {
     setEnabled(
@@ -49,7 +49,6 @@ export function GoogleAds({ publicPaths }: { publicPaths: string[] }) {
       !analytics;
     window.gtag?.('consent', 'update', consentParameters(ads, analytics));
     if (!analytics) lastPage.current = null;
-    if (!ads && !analytics) return;
     if (!window.gtag) {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () {
@@ -75,16 +74,19 @@ export function GoogleAds({ publicPaths }: { publicPaths: string[] }) {
       page_referrer: referrer,
       page_title: 'ClearDisk',
     };
-    if (ads && !adsConfigured.current) {
+    // The Ads tag loads for every visitor (Consent Mode). Without Allow all
+    // it runs with storage denied: no cookies, no click IDs, cookieless pings.
+    // Configure again when the choice changes so click IDs follow consent.
+    if (adsConfigured.current !== ads) {
       const url = new URL(safeConfig.page_location);
       const query = new URLSearchParams(window.location.search);
-      for (const key of ['gclid', 'gbraid', 'wbraid']) {
+      for (const key of ads ? ['gclid', 'gbraid', 'wbraid'] : []) {
         const value = query.get(key);
         if (value && /^[A-Za-z0-9_.:-]{1,200}$/.test(value))
           url.searchParams.set(key, value);
       }
       window.gtag('config', ADS_ID, { ...safeConfig, page_location: url.href });
-      adsConfigured.current = true;
+      adsConfigured.current = ads;
     }
     if (analytics && !gaConfigured.current) {
       window.gtag('config', GA_ID, {
@@ -111,20 +113,22 @@ export function GoogleAds({ publicPaths }: { publicPaths: string[] }) {
     setConfigured(true);
   }, [enabled, consent, pathname, publicPaths]);
   useEffect(() => {
-    if (!enabled || !consent || consent === 'denied') return;
+    if (!enabled) return;
     const trackDownload = (event: MouseEvent) => {
       const page = measurementPage(window.location.href, publicPaths);
       const link =
         event.target instanceof Element ? event.target.closest('a') : null;
-      if (!page || !link || measurementConsent() === 'denied') return;
+      if (!page || !link) return;
       const url = new URL(link.href);
-      // Ads-only event for a future Download conversion; needs Allow all.
+      // Ads-only event for a future Download conversion. Consent Mode decides
+      // whether it carries cookies.
       if (
-        measurementConsent() === 'granted' &&
         url.origin === 'https://cleardisk.app' &&
         url.pathname === '/download'
       )
         window.gtag?.('event', 'download_click', { send_to: ADS_ID });
+      const choice = measurementConsent();
+      if (!choice || choice === 'denied') return;
       if (
         url.origin === 'https://cleardisk.app' &&
         url.pathname === '/ClearDisk.dmg'
@@ -159,14 +163,11 @@ export function GoogleAds({ publicPaths }: { publicPaths: string[] }) {
   }
   return (
     <>
-      {enabled && configured && consent && consent !== 'denied' ? (
+      {enabled && configured ? (
         <Script
           id="cleardisk-google-ads"
           strategy="afterInteractive"
-          src={
-            'https://www.googletagmanager.com/gtag/js?id=' +
-            (consent === 'granted' ? ADS_ID : GA_ID)
-          }
+          src={'https://www.googletagmanager.com/gtag/js?id=' + ADS_ID}
           onReady={() => {
             window.clearDiskAdsReady = true;
             window.dispatchEvent(new Event(CONSENT_EVENT));
@@ -180,8 +181,9 @@ export function GoogleAds({ publicPaths }: { publicPaths: string[] }) {
         >
           <p>
             Help us understand what works? Google Analytics measures page visits
-            and download clicks. Allow all also measures ad clicks and
-            purchases. We never send your email, license key or Mac files.
+            and download clicks. Allow all also lets Google Ads use cookies to
+            link ad clicks to purchases. We never send your email, license key
+            or Mac files.
           </p>
           <div>
             <button

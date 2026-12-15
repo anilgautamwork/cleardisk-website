@@ -46,10 +46,9 @@ export default function Privacy() {
         <p>
           Internet readings inspect the connection and available per-app
           traffic. The speed test is optional: after confirmation it runs
-          Apple’s networkQuality tool against Apple’s servers and transfers
-          test data. Apple receives the network request; the result is saved
-          locally. This test consumes bandwidth and is separate from local
-          disk scanning.
+          Apple’s networkQuality tool against Apple’s servers and transfers test
+          data. Apple receives the network request; the result is saved locally.
+          This test consumes bandwidth and is separate from local disk scanning.
         </p>
         <h2>The website preview</h2>
         <p>
@@ -87,18 +86,23 @@ export default function Privacy() {
         </p>
         <h2>Ad measurement</h2>
         <p>
-          Google Ads loads only if you choose Allow all. Your choice is saved in
-          this browser and can be changed using Privacy settings. If allowed, ad
-          click identifiers and campaign labels are stored locally for up to 90
-          days and attached to Stripe checkout. After a verified live payment,
-          Google receives the order value, currency and an anonymous order
-          identifier. We do not send your email, payment details or license key.
-          We do not enable personalized ads or enhanced conversions. Declining
-          clears our stored ad attribution and stops new purchase events.
-          Consented ad-linked orders are also retained on our server for up to
-          90 days for offline conversion reconciliation when a buyer does not
-          return from Stripe; changing your browser choice does not undo records
-          already collected.
+          The Google Ads tag loads on every page so we can tell whether our ads
+          lead to downloads and purchases. Unless you choose Allow all, it runs
+          with storage denied: it sets no cookies, reads no ad click identifiers
+          and sends Google only cookieless signals, which include your IP
+          address and browser details as with any request. After a verified live
+          payment, Google receives the order value, currency and an anonymous
+          order identifier, and a click on our download link is reported as an
+          event. If you choose Allow all, Google Ads may also set cookies, and
+          ad click identifiers and campaign labels are stored locally for up to
+          90 days and attached to Stripe checkout. Your choice is saved in this
+          browser and can be changed using Privacy settings. We do not send your
+          email, payment details or license key. We do not enable personalized
+          ads or enhanced conversions. Declining clears our stored ad
+          attribution and Google cookies. Consented ad-linked orders are also
+          retained on our server for up to 90 days for offline conversion
+          reconciliation when a buyer does not return from Stripe; changing your
+          browser choice does not undo records already collected.
         </p>
         <h2>Payments</h2>
         <p>
