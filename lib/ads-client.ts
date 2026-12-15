@@ -101,10 +101,23 @@ export function dispatchPurchase(
 const sent = new Set<string>();
 export function trackPurchase(purchase: AdsPurchase | null) {
   if (!window.gtag || window.location.hostname !== 'cleardisk.app') return;
-  dispatchPurchase(purchase, {
+  // Survive a refresh of the license page: one conversion per tab session.
+  const key = 'cleardisk.ads-sent.' + purchase?.transaction_id;
+  try {
+    if (purchase && sessionStorage.getItem(key))
+      sent.add(purchase.transaction_id);
+  } catch {
+    /* Storage blocked: the in-memory set still stops repeats on this page. */
+  }
+  const fired = dispatchPurchase(purchase, {
     consent: adsConsent() === 'granted',
     ready: window.clearDiskAdsReady === true,
     send: window.gtag,
     sent,
   });
+  try {
+    if (fired) sessionStorage.setItem(key, '1');
+  } catch {
+    /* Same as above. */
+  }
 }

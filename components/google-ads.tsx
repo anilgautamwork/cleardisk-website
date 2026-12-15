@@ -118,6 +118,13 @@ export function GoogleAds({ publicPaths }: { publicPaths: string[] }) {
         event.target instanceof Element ? event.target.closest('a') : null;
       if (!page || !link || measurementConsent() === 'denied') return;
       const url = new URL(link.href);
+      // Ads-only event for a future Download conversion; needs Allow all.
+      if (
+        measurementConsent() === 'granted' &&
+        url.origin === 'https://cleardisk.app' &&
+        url.pathname === '/download'
+      )
+        window.gtag?.('event', 'download_click', { send_to: ADS_ID });
       if (
         url.origin === 'https://cleardisk.app' &&
         url.pathname === '/ClearDisk.dmg'
