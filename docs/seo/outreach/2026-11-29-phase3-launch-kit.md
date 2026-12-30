@@ -1,5 +1,7 @@
 # Phase 3 launch kit
 
+**Sections 1 to 4 and 6 are replaced by [the December 30 drafts](2026-12-30-post-drafts.md).**
+
 Prepared November 29, 2026, for Anil to post or send. Nothing here has been posted or sent. Every claim below is on the live site or in the app source as of that date; re-check versions and the price before posting.
 
 Use the qualified name **ClearDisk by TechMarbles** wherever a listing has a name field, because other apps are also called ClearDisk. Link to `https://cleardisk.app/about#which-cleardisk` if anyone confuses them.
