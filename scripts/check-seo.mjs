@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { guides } from '../lib/guides.ts';
 import { blogPosts } from '../lib/blog.ts';
 import { faqTopics } from '../lib/faqs.ts';
+import { googleHiddenPaths } from '../lib/google-hidden.ts';
 import { mergedGuideRedirects } from '../lib/seo.ts';
 const origin = process.env.SITE_CHECK_ORIGIN || 'http://localhost:3001';
 const indexable = process.env.SITE_CHECK_INDEXABLE === 'true';
@@ -90,6 +91,11 @@ for (const path of pages) {
     path + ': robots',
   );
   if (indexable && !privatePage) assert.ok(!robots.includes('noindex'), path);
+  assert.equal(
+    meta(head, 'name', 'googlebot')?.includes('noindex') ?? false,
+    googleHiddenPaths.has(path),
+    path + ': hidden from Google only when listed',
+  );
   const blogPost = blogPosts.find((post) => '/' + post.slug === path);
   const guide = blogPost || guides.find((g) => '/' + g.slug === path);
   assert.equal(meta(head, 'property', 'og:title'), title, path + ': og:title');
@@ -273,8 +279,17 @@ const lastmods = [...xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map(
 );
 assert.equal(
   urls.length,
-  indexable ? guides.length + blogPosts.length + 10 + 1 + faqTopics.length : 0,
+  indexable
+    ? guides.length +
+        blogPosts.length +
+        10 +
+        1 +
+        faqTopics.length -
+        googleHiddenPaths.size
+    : 0,
 );
+for (const path of googleHiddenPaths)
+  assert.ok(!urls.includes(site + path), path + ': hidden page in sitemap');
 assert.equal(lastmods.length, urls.length, 'sitemap: every url has lastmod');
 for (const path of [
   '/thanks',

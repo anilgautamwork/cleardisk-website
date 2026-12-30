@@ -6,6 +6,8 @@ import {
   faqSchema,
   mergedGuideRedirects,
   goneGuidePaths,
+  pageMetadata,
+  publicPaths,
   shouldIndex,
   sitemapEntries,
 } from '../lib/seo.ts';
@@ -23,6 +25,7 @@ import {
   removedGuides,
 } from '../lib/guides-retired.ts';
 import { blogPosts } from '../lib/blog.ts';
+import { googleHiddenPaths } from '../lib/google-hidden.ts';
 import { faqTopics, getFaqTopic } from '../lib/faqs.ts';
 
 await test('canonicals use the production domain and omit query data', () => {
@@ -146,8 +149,25 @@ await test('sitemap advertises only canonical published pages when indexing enab
       entry.url + ': valid lastModified',
     );
   }
+  // Hidden pages must be real pages, stay out of the sitemap and never include
+  // a product page; every other guide stays listed.
+  assert.equal(googleHiddenPaths.size, 89);
+  for (const path of googleHiddenPaths) {
+    assert.ok(publicPaths.includes(path), path + ': hidden page exists');
+    assert.ok(!urls.includes(canonical(path)), path + ': not in sitemap');
+    assert.deepEqual(
+      (pageMetadata('t', 'd', path).robots as { googleBot?: unknown })
+        .googleBot,
+      { index: false, follow: true },
+    );
+  }
+  for (const path of ['/', '/pricing', '/features', '/download', '/support'])
+    assert.ok(!googleHiddenPaths.has(path));
   for (const guide of guides)
-    assert.ok(urls.includes(canonical('/' + guide.slug)));
+    assert.equal(
+      urls.includes(canonical('/' + guide.slug)),
+      !googleHiddenPaths.has('/' + guide.slug),
+    );
   for (const path of [
     '/thanks',
     '/buy-now',
@@ -228,7 +248,10 @@ await test('faq topics are unique, link to real guides and sit in the sitemap', 
   const urls = sitemapEntries(true).map((entry) => entry.url);
   assert.ok(urls.includes(canonical('/faq')));
   for (const topic of faqTopics) {
-    assert.ok(urls.includes(canonical('/faq/' + topic.slug)));
+    assert.equal(
+      urls.includes(canonical('/faq/' + topic.slug)),
+      !googleHiddenPaths.has('/faq/' + topic.slug),
+    );
     assert.ok(topic.title.length < 60, topic.slug + ': title under 60');
     assert.ok(topic.description.length <= 158, topic.slug + ': description');
     assert.equal(
@@ -289,10 +312,10 @@ await test('product navigation pages are indexable and present in the sitemap', 
 
 await test('blog posts have canonical discovery, source links and blog breadcrumbs', () => {
   const urls = sitemapEntries(true).map((entry) => entry.url);
-  assert.ok(urls.includes(canonical('/blog')));
+  for (const path of ['/blog', ...blogPosts.map((p) => '/' + p.slug)])
+    assert.equal(urls.includes(canonical(path)), !googleHiddenPaths.has(path));
   for (const post of blogPosts) {
     assert.ok(shouldIndex(true, '/' + post.slug));
-    assert.ok(urls.includes(canonical('/' + post.slug)));
     assert.ok(
       !getGuide(post.slug),
       'blog posts are not duplicate guide routes',

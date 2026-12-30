@@ -3,6 +3,7 @@ import { blogPosts } from './blog.ts';
 import { guides, type Guide } from './guides.ts';
 import { guideMerges, removedGuides } from './guides-retired.ts';
 import { faqTopics, type FaqTopic } from './faqs.ts';
+import { googleHiddenPaths } from './google-hidden.ts';
 export const SITE_URL = 'https://cleardisk.app';
 export const OG_IMAGE = SITE_URL + '/og.png';
 // Vite replaces this exact expression at build time; preview defaults closed.
@@ -58,7 +59,13 @@ export function pageMetadata(
     title,
     description,
     alternates: { canonical: url },
-    robots: { index: shouldIndex(INDEXABLE, path), follow: true },
+    robots: {
+      index: shouldIndex(INDEXABLE, path),
+      follow: true,
+      ...(googleHiddenPaths.has(path)
+        ? { googleBot: { index: false, follow: true } }
+        : {}),
+    },
     openGraph: {
       title,
       description,
@@ -125,7 +132,7 @@ export function sitemapEntries(indexable = INDEXABLE) {
       url: canonical('/faq/' + topic.slug),
       lastModified: topic.updated,
     })),
-  ];
+  ].filter(({ url }) => !googleHiddenPaths.has(new URL(url).pathname));
 }
 export function jsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
