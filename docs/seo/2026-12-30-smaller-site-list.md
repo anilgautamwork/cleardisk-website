@@ -1,8 +1,8 @@
 # Smaller-site list, December 30, 2026
 
-**Proposal. Not applied.** Nothing on the site has changed.
+**Approved and applied December 30, 2026.** See the log at the end.
 
-This would cut the pages offered to Google from 134 to 45. The other 89 would be marked noindex and leave the sitemap. They stay online and readable, and one line per page brings them back.
+This cuts the pages offered to Google from 134 to 45. The other 89 are marked noindex for Google and leave the sitemap. They stay online and readable, and one line per page brings them back.
 
 "Impressions" and "Clicks" are the six-month Search Console figures read December 1. "Google, Dec 25" says whether the page was in Search Console's "Crawled - currently not indexed" list. "Not excluded" means it was not in that list; a few of those may be in the smaller "Discovered" group instead of the index.
 
@@ -185,3 +185,8 @@ These have no screenshots and largely cover the same subjects as the guides. The
 - `/homebrew-list-installed-packages` had the most impressions of any guide (878) but no clicks, so it is hidden.
 - Google has to recrawl a page before it sees the noindex. Only 20 of the 146 excluded pages were recrawled between December 2 and 24.
 - Whether a smaller site recovers cannot be shown in advance.
+
+## Log
+
+- December 30, 2026: applied in commit cdd4de3. The list lives in `lib/google-hidden.ts`; deleting a line brings a page back. Hidden pages carry `<meta name="googlebot" content="noindex, follow">`, so the tag applies to Google only and Bing can still index them. Live check passed on 139 routes; the sitemap lists 45 URLs.
+- Review at the end of March 2027, after the January 2027 core update: compare indexed count and non-brand impressions with December 25 (33 indexed).
