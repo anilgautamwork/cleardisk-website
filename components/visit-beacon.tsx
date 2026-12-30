@@ -36,12 +36,14 @@ export function VisitBeacon() {
       ? query.get('utm_source') || query.get('source')
       : null;
     // Kept for this tab only, so a later checkout can carry its source label.
+    // First arrival wins: a return from Stripe or a typed address must not replace it.
     if (arrival)
       try {
-        sessionStorage.setItem(
-          ARRIVAL_KEY,
-          JSON.stringify({ host, source, path: pathname }),
-        );
+        if (!sessionStorage.getItem(ARRIVAL_KEY))
+          sessionStorage.setItem(
+            ARRIVAL_KEY,
+            JSON.stringify({ host, source, path: pathname }),
+          );
       } catch {
         /* Storage blocked: the sale shows as "Not recorded". */
       }
