@@ -189,4 +189,6 @@ These have no screenshots and largely cover the same subjects as the guides. The
 ## Log
 
 - December 30, 2026: applied in commit cdd4de3. The list lives in `lib/google-hidden.ts`; deleting a line brings a page back. Hidden pages carry `<meta name="googlebot" content="noindex, follow">`, so the tag applies to Google only and Bing can still index them. Live check passed on 139 routes; the sitemap lists 45 URLs.
+- December 30, 2026 (commit 1c51930): rewrote `/mac-storage-full` around a sample-disk test and new screenshots. Added first-hand evidence to six of the 13 kept guides that had no screenshot: macOS update space, Photos and Time Machine (screenshots); USB hidden files, Rosetta and Cargo (test results). Corrected the USB guide: on ExFAT, `dot_clean -n` removed every `._` file, not only orphans. Eleven kept guides had no link from another kept guide; `extraRelated` in `lib/guides.ts` fixes that, and hubs and related lists now show kept guides first.
+- Still without a screenshot or new test: ncdu, Lightroom, Logic Pro, Steam (not installed on the test Mac), WhatsApp (private chats), Apple TV (blocked for automation), `/private/var/folders` (already has a dated command test).
 - Review at the end of March 2027, after the January 2027 core update: compare indexed count and non-brand impressions with December 25 (33 indexed).
