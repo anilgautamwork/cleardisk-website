@@ -428,7 +428,7 @@ export const systemQaGuides: Guide[] = [
     summary:
       'Apple’s current user guidance documents installing Rosetta, but provides no uninstall procedure. Leave its protected files alone. To reduce your reliance on Rosetta, update Intel apps and their plug-ins. Measuring a few visible folders does not tell you the total space used by translated code.',
     published: '2026-09-24',
-    updated: '2026-11-05',
+    updated: '2026-12-30',
     sections: [
       {
         id: 'what-rosetta-is',
@@ -457,6 +457,7 @@ export const systemQaGuides: Guide[] = [
         paragraphs: [
           'The du command below measures two program locations. It does not measure all Rosetta storage. Apple documents a separate cache of translated code in a protected Data Vault. A small result for these program folders cannot establish the size of that cache or how much space could be reclaimed.',
           'If a path is missing or access is denied, keep the error visible and treat the measurement as incomplete. The ls command displays file flags; a restricted flag identifies system protection. Do not change permissions or disable System Integrity Protection to complete a size estimate.',
+          'These folders also do not show that Rosetta is installed. On our M4 Max Mac with macOS 27.0.1, checked December 30, 2026, the arch test failed with “Bad CPU type in executable” and there was no Rosetta receipt or running service. Both folders were still there, at 540K and 680K. Deleting them would not be worth the risk even if macOS allowed it.',
         ],
         code: [
           'du -sh /Library/Apple/usr/libexec/oah /usr/libexec/rosetta',

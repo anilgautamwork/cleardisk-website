@@ -9,6 +9,7 @@ import {
   type Guide,
 } from '@/lib/guides';
 import { blogPosts } from '@/lib/blog';
+import { googleHiddenPaths } from '@/lib/google-hidden';
 import { guideSchema, softwareSchema } from '@/lib/seo';
 import { visitorPrice } from '@/lib/visitor-price';
 import { JsonLd } from './json-ld';
@@ -35,7 +36,13 @@ export async function GuideArticle({
   ];
   // Link each page to the next four in its cluster (or blog), wrapping round,
   // so every guide is linked from its neighbours and not only from the hub.
-  const group = collection === 'blog' ? blogPosts : (cluster?.guides ?? []);
+  const group =
+    collection === 'blog'
+      ? blogPosts
+      : (cluster?.guides ?? []).filter(
+          (item) =>
+            item.slug === guide.slug || !googleHiddenPaths.has('/' + item.slug),
+        );
   const at = group.findIndex((item) => item.slug === guide.slug);
   const listed = new Set([
     guide.slug,
@@ -95,14 +102,13 @@ export async function GuideArticle({
               )}{' '}
               min read
             </span>
-            {/* Only the November 29, 2026 captures; older sample images have
+            {/* Only captures from November 29, 2026 on; older sample images have
                 their own dated captions. */}
             {(() => {
               const shots = guide.sections.flatMap((s) =>
                 s.figure ? [s.figure.src] : [],
               );
-              const recent =
-                /\/(cleardisk-|macos-|finder-get-info|activity-monitor-)/;
+              const recent = /\/(cleardisk-|macos-|finder-|activity-monitor-)/;
               if (!shots.length || !shots.every((src) => recent.test(src)))
                 return null;
               return (

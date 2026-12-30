@@ -72,8 +72,8 @@
   "ba579df50f56"
  ],
  "clear-cargo-cache-mac": [
-  "2026-12-01",
-  "8bbe49fa24e3"
+  "2026-12-30",
+  "b0b1b62e2571"
  ],
  "clear-cocoapods-cache-mac": [
   "2026-09-24",
@@ -316,8 +316,8 @@
   "9171ebb4a12e"
  ],
  "mac-storage-full": [
-  "2026-12-01",
-  "1fefaed4e8af"
+  "2026-12-30",
+  "2acc159a1e9a"
  ],
  "mac-storage-full-after-macos-update": [
   "2026-11-07",
@@ -356,8 +356,8 @@
   "4e8a899ee23e"
  ],
  "not-enough-space-to-update-macos": [
-  "2026-09-06",
-  "2d60b36905e0"
+  "2026-12-30",
+  "efeb965bab15"
  ],
  "operation-not-permitted-terminal-mac": [
   "2026-10-09",
@@ -372,8 +372,8 @@
   "a06b52d14593"
  ],
  "photos-library-taking-up-space-mac": [
-  "2026-12-01",
-  "a672cb90f47e"
+  "2026-12-30",
+  "022402ebd925"
  ],
  "photoshop-scratch-disk-full-mac": [
   "2026-11-07",
@@ -428,12 +428,12 @@
   "9fc376b8fff8"
  ],
  "stop-mac-hidden-files-on-usb": [
-  "2026-09-24",
-  "9a9b4503bc4a"
+  "2026-12-30",
+  "ae3765b08872"
  ],
  "time-machine-backup-disk-full": [
-  "2026-12-01",
-  "b8665f44e3a7"
+  "2026-12-30",
+  "218c9703c2bf"
  ],
  "time-machine-drive-size": [
   "2026-09-24",
@@ -460,8 +460,8 @@
   "5ffc7620fa69"
  ],
  "uninstall-rosetta-2-mac": [
-  "2026-11-05",
-  "2764a5db3756"
+  "2026-12-30",
+  "35230d03d1ec"
  ],
  "virtual-machine-disk-space-mac": [
   "2026-11-07",

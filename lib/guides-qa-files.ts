@@ -648,7 +648,7 @@ export const fileQaGuides: Guide[] = [
     summary:
       'To clean hidden Mac files off a USB drive or SD card, empty the Trash while the drive is connected to clear .Trashes, exclude the volume in Spotlight Privacy to stop .Spotlight-V100 indexing, and run dot_clean -m /Volumes/NAME in Terminal to remove ._ AppleDouble files before ejecting.',
     published: '2026-09-24',
-    updated: '2026-09-24',
+    updated: '2026-12-30',
     sections: [
       {
         id: 'what-they-are',
@@ -690,10 +690,11 @@ export const fileQaGuides: Guide[] = [
         id: 'dot-clean',
         title: '3. Clean up ._ files with dot_clean',
         paragraphs: [
-          'On ExFAT and FAT32 drives, a file copied from a Mac can get a ._ companion. macOS includes dot_clean for these. With -n it deletes only the ._ files whose matching file no longer exists; with -m it deletes all of them. Run it just before ejecting, when you’re done copying.',
-          'What you lose with -m is the Mac-only information those files carried, such as Finder tags, for the copies on that drive. The originals on your Mac are untouched. If you want the drive to keep that metadata, format it as APFS or Mac OS Extended, which store it natively, though other devices may not be able to read those formats.',
+          'On ExFAT and FAT32 drives, a file copied from a Mac can get a ._ companion. macOS includes dot_clean for these. Run it just before ejecting, when you’re done copying.',
+          'The manual describes -n as deleting ._ files that have no matching file, which sounds gentler than -m, which always deletes them. In our test it was not. On December 30, 2026, on an ExFAT disk image in macOS 27.0.1, we ran -n, -m and a plain merge on three identical folders. All three removed every ._ file, including the one that still had its matching file. All three also removed the extended attributes from the copied file. We have not tested FAT32.',
+          'What you lose, whichever option you use, is the Mac-only information those files carried, such as Finder tags, for the copies on that drive. The originals on your Mac are untouched. If you want the drive to keep that metadata, format it as APFS or Mac OS Extended, which store it natively, though other devices may not be able to read those formats.',
         ],
-        code: ['dot_clean -n /Volumes/NAME', 'dot_clean -m /Volumes/NAME'],
+        code: ['dot_clean -m /Volumes/NAME'],
       },
       {
         id: 'what-stays',

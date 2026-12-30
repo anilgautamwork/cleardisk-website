@@ -394,14 +394,23 @@ export const maintenanceGuides: Guide[] = [
     summary:
       'The update needs more room than its download size because the installer unpacks and macOS stages files. Clear what you recognise first, prefer Software Update to a full installer, and let macOS thin its own caches and snapshots.',
     published: '2026-09-06',
-    updated: '2026-09-06',
+    updated: '2026-12-30',
     sections: [
       {
         id: 'read-the-number',
+        figure: {
+          src: '/guides/macos-software-update-size.jpg',
+          alt: 'macOS Software Update offering macOS 27.3.1 at 7.35 GB on a Mac running macOS 27.0.1',
+          width: 976,
+          height: 760,
+          caption:
+            'Software Update on our test Mac, December 30, 2026: going from macOS 27.0.1 to 27.3.1 is listed as 7.35 GB.',
+        },
         title: '1. Read the number in the message, then check Storage',
         paragraphs: [
           'The update dialog states how much space it needs. Compare that with System Settings → General → Storage. Apple’s update-error page is blunt about this case: if the message says your Mac does not have enough storage space, free up storage space. There is no setting that makes the installer smaller.',
           'If Storage shows more available space than the message asks for, remember what the figure includes. Disk Utility explains that available space can include purgeable space, which macOS frees only when it needs to, and files sitting in the Trash keep their space until you empty it. The installer also needs more than its download size, because it unpacks and macOS keeps staging copies while it installs. Treat the number in the message as the real requirement.',
+          'Your update may be much smaller than a full installer. On December 30, 2026, Software Update listed macOS 27.3.1 as 7.35 GB on our Mac, which was running 27.0.1. Apple’s full installer for the same version was listed as 17,587,505 KiB, about 18 GB.',
         ],
       },
       {
@@ -423,8 +432,10 @@ export const maintenanceGuides: Guide[] = [
         title: '3. Prefer Software Update to a full installer',
         paragraphs: [
           'Apple’s download-and-install page says Software Update is the fastest and easiest way to get macOS updates and upgrades, and that it can use less storage space to download and install them. A full installer from the App Store lands in your Applications folder as a separate multi-gigabyte app and needs room of its own before the update even begins.',
+          'To see full installer sizes before downloading one, run the command below in Terminal. It only prints a list. Sizes are in KiB; divide by about 976,563 for GB.',
           'So if you have both a partly downloaded update in Software Update and a full installer in Applications, keep one route. Apple only recommends deleting and re-downloading an installer when it is damaged, so do not chase the problem by downloading again unless installation fails for that reason.',
         ],
+        code: ['softwareupdate --list-full-installers'],
       },
       {
         id: 'safe-mode',

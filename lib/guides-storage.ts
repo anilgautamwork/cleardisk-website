@@ -880,7 +880,7 @@ export const storageGuides: Guide[] = [
     summary:
       'To stop the Photos library taking up space on your Mac without losing pictures, turn on Optimize Mac Storage in Photos → Settings → iCloud or move the Photos Library package to an external APFS SSD.',
     published: '2026-09-06',
-    updated: '2026-11-07',
+    updated: '2026-12-30',
     sections: [
       {
         id: 'see-the-library-size',
@@ -892,6 +892,14 @@ export const storageGuides: Guide[] = [
       },
       {
         id: 'optimize-mac-storage',
+        figure: {
+          src: '/guides/macos-photos-icloud-settings.jpg',
+          alt: 'Photos iCloud settings with iCloud Photos turned off and the Download Originals and Optimize Mac Storage choices greyed out',
+          width: 1080,
+          height: 545,
+          caption:
+            'Photos → Settings → iCloud on macOS 27.0.1. With iCloud Photos off, as here, both storage choices are greyed out: Optimize Mac Storage does nothing until you turn iCloud Photos on.',
+        },
         title: '2. Turn on Optimize Mac Storage',
         paragraphs: [
           'In Photos, choose Settings → iCloud, turn on iCloud Photos if you want to use it, and select Optimize Mac Storage. When local space is limited, Photos can keep smaller versions on the Mac while full-size originals remain in iCloud. Download Originals to this Mac keeps full-size copies locally and needs room for them.',
@@ -980,10 +988,18 @@ export const storageGuides: Guide[] = [
     summary:
       'A full Time Machine backup disk on Mac is normal because Time Machine fills the drive and then deletes the oldest backups automatically. You only need to exclude large folders or switch to a larger drive if a new backup fails to complete.',
     published: '2026-09-06',
-    updated: '2026-11-07',
+    updated: '2026-12-30',
     sections: [
       {
         id: 'what-full-means',
+        figure: {
+          src: '/guides/macos-time-machine-no-disk.jpg',
+          alt: 'Time Machine settings explaining that the oldest backups and any local snapshots are deleted as space is needed',
+          width: 976,
+          height: 310,
+          caption:
+            'Time Machine settings on macOS 27.0.1, on a Mac with no backup disk added. macOS says here that the oldest backups are deleted as space is needed.',
+        },
         title: '1. Know what “full” means for Time Machine',
         paragraphs: [
           'Apple’s Time Machine page sets the expectation: it makes hourly backups for the past 24 hours, daily backups for the past month and weekly backups for all previous months, and the oldest backups are deleted when your backup disk is full. Apple’s full-disk page says the same in the present tense: as the disk fills up, Time Machine deletes older backups to make room for new ones.',

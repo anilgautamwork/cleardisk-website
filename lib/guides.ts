@@ -18,6 +18,7 @@ import { comparisonGuides } from './guides-comparisons.ts';
 import { novGapGuides } from './guides-nov-gaps.ts';
 import { serpGapGuides } from './guides-serp-gaps.ts';
 import { scheduledGuides } from './guides-scheduled.ts';
+import { googleHiddenPaths } from './google-hidden.ts';
 import {
   MERGED_ON,
   guideMerges,
@@ -363,26 +364,26 @@ const foundationGuides: Guide[] = [
     title: 'Mac Storage Full? What to Delete First (Safe Order)',
     h1: 'Mac storage full: what to check and delete first',
     description:
-      'Mac storage full and not sure what to delete first? Follow this safe sequence to check usable space, clear large files, empty Trash, and inspect System Data.',
+      'Mac storage full? Delete in this order: Trash, Downloads, large videos, unused apps, old backups, then System Data. With test results and real screenshots.',
     summary:
-      'When your Mac storage is full, start with files you recognize in Downloads and Applications, empty the Trash, and then inspect System Data and large folders before deleting anything else.',
+      'When your Mac storage is full, empty the Trash first, then clear old installers in Downloads, large videos, unused apps and old device backups. Leave System Data until last. Moving a file to the Trash frees nothing until you empty it.',
     published: '2026-09-05',
-    updated: '2026-11-07',
+    updated: '2026-12-30',
     sections: [
       {
         id: 'check-the-warning',
         figure: {
-          src: '/guides/macos-storage-settings.jpg',
-          alt: 'macOS 27 Storage settings showing the Macintosh HD usage bar, three Recommendations and category rows for Applications, Developer, Documents and iCloud Drive',
-          width: 1010,
-          height: 1250,
+          src: '/guides/macos-storage-nearly-full.jpg',
+          alt: 'macOS Storage settings on a nearly full Mac: 940.66 GB of 994.66 GB used, with Documents and System Data as the largest parts of the bar',
+          width: 966,
+          height: 974,
           caption:
-            'Storage settings on our test Mac running macOS 27.0.1, captured November 29, 2026. The usage bar, the Recommendations and the category rows with their information buttons are all on this one screen.',
+            'Our own nearly full Mac, macOS 27.0.1, December 30, 2026. Documents and System Data fill most of the bar; Applications is 93.4 GB and Developer 8.07 GB.',
         },
-        title: '1. Confirm which storage is full',
+        title: '1. Confirm which storage is full, and wait for the number',
         paragraphs: [
-          'Read the warning carefully. Your Mac drive, an external drive and your iCloud account have separate capacities. A local cleaner cannot fix a full cloud quota simply by clearing Mac caches.',
-          'Open System Settings → General → Storage and look at available space. If a download or installer needs more room, use its stated requirement rather than a universal target copied from a cleanup article.',
+          'Open System Settings → General → Storage. If the warning mentions iCloud, stop here: iCloud space is separate, and clearing files that exist only on your Mac will not fix it.',
+          'Let the page finish before you act on it. On our Mac it first said 950.45 GB used while part of the bar still read Calculating. When we checked again after it finished, it said 940.66 GB. We had deleted nothing. The longest colour in the finished bar tells you where to look first.',
         ],
         links: [
           {
@@ -397,52 +398,117 @@ const foundationGuides: Guide[] = [
       },
       {
         id: 'recover-working-room',
-        title: '2. Review familiar files first',
+        title: '2. Delete in this order',
         paragraphs: [
-          'Start with obvious candidates you can evaluate: old downloads, installers you can obtain again, or large files you have independently backed up. Inspect the file before deciding; size does not make something unimportant.',
-          'If you choose to move work to another drive, verify the destination copy opens before removing the original. Be particularly careful with libraries and synced folders, which may need an application-specific move workflow.',
+          'Work from files you can judge at a glance to files you cannot. Stop as soon as you have the room you need; there is no prize for reaching the last row.',
         ],
-        items: [
-          'Review Downloads and files you intentionally saved.',
-          'Use an application’s own controls to remove offline downloads or unused content.',
-          'Keep required backups and original project files.',
-          'Avoid changing protected system folders to make space.',
-        ],
+        table: {
+          head: ['Order', 'What to check', 'Before you delete it'],
+          rows: [
+            [
+              '1. Trash',
+              'Everything already in it still takes up space',
+              'Look through it once; emptying is permanent',
+            ],
+            [
+              '2. Downloads',
+              'Used .dmg and .pkg installers, old .zip files',
+              'Keep anything you cannot download again',
+            ],
+            [
+              '3. Large videos and exports',
+              'Finished recordings and project exports',
+              'Copy to another drive and open the copy first',
+            ],
+            [
+              '4. Apps you no longer use',
+              'Applications, sorted by size',
+              'Save any documents kept inside the app',
+            ],
+            [
+              '5. Old iPhone and iPad backups',
+              'Finder → your device → Manage Backups',
+              'Keep the newest backup of each device',
+            ],
+            [
+              '6. App and developer caches',
+              'Clear them with the app’s own setting or command',
+              'Quit the app first; it may need to download data again',
+            ],
+            [
+              '7. System Data',
+              'Find the actual files behind the number',
+              'Do not delete a folder because it is big or unfamiliar',
+            ],
+          ],
+        },
         links: [
+          {
+            label: 'Clear the Downloads folder, largest files first',
+            href: '/clear-downloads-folder-mac',
+          },
           {
             label: 'Find large files: built-in tools and our sample scan',
             href: '/find-large-files-on-mac#sample-scan',
           },
           {
-            label: 'Keep your photos while reducing local storage',
-            href: '/free-up-space-without-deleting-files#keep-your-photos',
+            label: 'Shrink a large Photos library',
+            href: '/photos-library-taking-up-space-mac',
           },
         ],
       },
       {
         id: 'after-deleting',
-        title: '3. If storage is still full after deleting files',
+        figure: {
+          src: '/guides/finder-sample-disk-file-in-trash.jpg',
+          alt: 'Finder window of a 2 GB sample disk showing 199.1 MB available after a 600 MiB installer was moved to the Trash',
+          width: 1840,
+          height: 928,
+          caption:
+            'Our sample disk after moving a 600 MiB installer to the Trash. Finder still reports 199.1 MB available.',
+        },
+        title: '3. Empty the Trash: what our test showed',
         paragraphs: [
-          'Check Trash. A move to Trash is reversible storage relocation, not immediate space recovery. Review everything in it before choosing permanent removal.',
-          'If Trash is already empty, compare the same available-space measurement again and inspect the remaining large paths. Another app may be writing new data while you clean.',
+          'We filled a 2 GB sample disk to 92% and tried to save a 300 MB file. It failed partway with “No space left on device”. We then moved a 600 MiB installer to the Trash. The disk did not gain any usable room: the file had only changed folders.',
+          'Deleting that file from the Trash took Finder’s figure from 199.1 MB available to 828.2 MB, the full size of the file. So if you have been deleting for an hour and the number has not moved, open the Trash before you delete anything else.',
         ],
         links: [
           {
-            label: 'See what Move to Trash and Put Back actually do',
-            href: '/mac-storage-not-updating-after-deleting-files#sample-trash',
-          },
-          {
-            label: 'How to free up space on Mac when the disk stays full',
-            href: '/free-up-space-on-mac',
+            label: 'Deleted files but still no space? Five other causes',
+            href: '/mac-storage-not-updating-after-deleting-files',
           },
         ],
       },
       {
-        id: 'find-what-remains',
-        title: '4. Investigate the unexplained remainder',
+        id: 'duplicates',
+        figure: {
+          src: '/guides/finder-sample-disk-trash-emptied.jpg',
+          alt: 'Finder window of the same sample disk showing 828.2 MB available after the installer was permanently deleted',
+          width: 1840,
+          height: 928,
+          caption:
+            'The same disk after permanently deleting the installer and removing a test duplicate: 828.2 MB available.',
+        },
+        title: '4. Don’t count on duplicates',
         paragraphs: [
-          'If the biggest remaining category is System Data, switch from deleting familiar files to identifying its contributors. ClearDisk’s free scan can show named groups, paths and large files without uploading your scan results.',
-          'You remain responsible for choosing what to remove. Some files support active applications or system operation. The scanner is useful because it helps make that choice informed, not because everything it finds should go.',
+          'Deleting a duplicate can free nothing at all. On the same disk we made an APFS clone of a 700 MiB video. The folder now listed two 700 MiB files, but the disk stayed 62% full. Deleting the copy left it at 62%.',
+          'Finder’s Duplicate command normally makes this kind of copy on an APFS disk, because both files share the same stored data until one is edited. Copies that arrived separately, such as the same video downloaded twice, do use space twice.',
+        ],
+      },
+      {
+        id: 'find-what-remains',
+        figure: {
+          src: '/guides/cleardisk-treemap.jpg',
+          alt: 'ClearDisk 2.2.1 Treemap of a generated sample folder, with Movies at 1.87 GB, Downloads at 1.19 GB, Projects at 722.5 MB and Photos at 218.1 MB drawn as sized blocks',
+          width: 2200,
+          height: 1496,
+          caption:
+            'ClearDisk 2.2.1 on macOS 27.0.1, scanning a 4 GB folder of sample files we generated on November 29, 2026. Bigger blocks use more space. No personal files are shown.',
+        },
+        title: '5. If System Data is the biggest part',
+        paragraphs: [
+          'System Data is a total, not a folder, so there is nothing to select and delete. You need to find which files are inside it on your Mac: common ones are app caches, developer tools, old backups and virtual machines.',
+          'You can do that folder by folder in Finder, or with a disk scanner. ClearDisk’s free scan runs on your Mac, shows the largest folders and files with their paths, and marks system folders Leave it. The scan is free; removing files from inside ClearDisk needs a license, but you can delete what you find in Finder yourself.',
         ],
         links: [
           {
@@ -450,26 +516,31 @@ const foundationGuides: Guide[] = [
             href: '/clear-system-data-on-mac',
           },
           {
-            label: 'Compare built-in tools, file scanners and Mac cleaners',
+            label: 'Compare free and paid disk space analyzers',
+            href: '/disk-space-analyzer-mac',
+          },
+          {
+            label: 'Compare free Mac cleaners',
             href: '/best-free-mac-cleaner',
-          },
-          {
-            label: 'How should I clean my Mac? A safe monthly checklist',
-            href: '/blog/how-should-i-clean-my-mac',
-          },
-          {
-            label:
-              'Compare OmniDiskSweeper alternatives and visual disk analyzers',
-            href: '/omnidisksweeper-alternative',
           },
         ],
       },
       {
         id: 'before-updating',
-        title: '5. Before trying the install or update again',
+        title: '6. If the Mac is too full to work',
         paragraphs: [
-          'Save your work, verify important files are backed up, and confirm that the required space is available. If the Mac has no room even for a small utility, use its built-in Storage and Finder tools first.',
-          'Apple’s storage guidance includes additional built-in options for temporary working space. If storage errors persist or the disk behaves abnormally, seek support rather than repeatedly removing unfamiliar files.',
+          'Quit apps you are not using, then restart. If you still cannot save a file, empty the Trash and delete one large installer or video you are sure about before trying anything else. Do not install a cleaner on a disk with no room left.',
+          'If you were making room for a macOS update, go by the size that update asks for, not a general target. If space keeps disappearing after you clear it, an app is probably writing new files, so find out which one before you delete more.',
+        ],
+        links: [
+          {
+            label: 'Not enough space to update macOS: what to free first',
+            href: '/not-enough-space-to-update-macos',
+          },
+          {
+            label: 'Find out what keeps filling the disk',
+            href: '/find-what-is-filling-disk-mac',
+          },
         ],
       },
     ],
@@ -492,11 +563,11 @@ const foundationGuides: Guide[] = [
       },
     ],
     related: [
-      'disk-almost-full-notification-mac',
       'clear-system-data-on-mac',
-      'how-to-check-storage-on-mac',
+      'free-up-space-on-mac',
       'not-enough-space-to-update-macos',
-      'mac-storage-full-after-macos-update',
+      'photos-library-taking-up-space-mac',
+      'time-machine-backup-disk-full',
     ],
     sources: [storage],
   },
@@ -609,12 +680,45 @@ function retire(all: Guide[]): Guide[] {
 }
 export const guides: Guide[] = retire(allGuides);
 
+// Guides Google can index that no other indexable guide linked to
+// (December 30, 2026).
+const extraRelated: Record<string, string[]> = {
+  'free-up-space-on-mac': [
+    'whatsapp-taking-up-space-on-mac',
+    'find-what-is-filling-disk-mac',
+  ],
+  'find-large-files-on-mac': [
+    'steam-games-storage-mac',
+    'find-what-is-filling-disk-mac',
+  ],
+  'optimize-storage-mac': ['apple-tv-downloads-mac'],
+  'photos-library-taking-up-space-mac': ['clear-lightroom-cache-mac'],
+  'clear-lightroom-cache-mac': ['logic-pro-sound-library-space'],
+  'best-free-mac-cleaner': ['cleanmymac-alternative'],
+  'disk-space-analyzer-mac': ['cleanmymac-alternative'],
+  'delete-files-on-mac': [
+    'clean-mac-before-selling',
+    'stop-mac-hidden-files-on-usb',
+  ],
+  'developer-storage-on-mac': [
+    'clear-cargo-cache-mac',
+    'uninstall-rosetta-2-mac',
+  ],
+};
+const hiddenLast = (a: string, b: string) =>
+  Number(googleHiddenPaths.has('/' + a)) -
+  Number(googleHiddenPaths.has('/' + b));
+for (const guide of guides)
+  guide.related = [
+    ...new Set([...guide.related, ...(extraRelated[guide.slug] ?? [])]),
+  ].sort(hiddenLast);
+
 export function getGuide(slug: string): Guide | undefined {
   return guides.find((guide) => guide.slug === slug);
 }
 
 const bySlugs = (slugs: string[]): Guide[] =>
-  slugs.flatMap((slug) => {
+  [...slugs].sort(hiddenLast).flatMap((slug) => {
     const guide = getGuide(slug);
     if (guide) return [guide];
     // A scheduled guide joins its cluster on release.
