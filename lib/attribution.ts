@@ -11,6 +11,23 @@ export const ATTRIBUTION_KEYS = [
   'source',
 ] as const;
 const VALUE = /^[A-Za-z0-9_.:-]{1,200}$/;
+/** Where a buyer first arrived from, as written to Stripe metadata at checkout. */
+export function arrivalFromMetadata(metadata: unknown): {
+  source: string | null;
+  landing: string | null;
+} {
+  const m = (
+    metadata && typeof metadata === 'object' ? metadata : {}
+  ) as Record<string, unknown>;
+  const text = (v: unknown) =>
+    typeof v === 'string' && v.length > 0 && v.length <= 120 ? v : null;
+  const source = text(m.arrival_source);
+  const host = text(m.arrival_host);
+  return {
+    source: source && host ? source + ' · ' + host : source,
+    landing: text(m.arrival_page),
+  };
+}
 export function cleanAttribution(input: unknown): Record<string, string> {
   const out: Record<string, string> = {};
   if (!input || typeof input !== 'object') return out;

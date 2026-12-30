@@ -74,6 +74,9 @@ export type LicenseRecord = {
   status: 'active' | 'revoked';
   createdAt: string;
   revokedAt?: string;
+  /** Where the buyer first arrived from; absent on sales before 2026-12-30. */
+  source?: string;
+  landing?: string;
   activations: Activation[];
 };
 export const readRecord = async (kv: KVLike, key: string) => {
@@ -85,7 +88,13 @@ const writeRecord = (kv: KVLike, r: LicenseRecord) =>
 export async function issueKey(
   kv: KVLike,
   secret: string,
-  session: { id: string; email: string | null; paymentIntent: string | null },
+  session: {
+    id: string;
+    email: string | null;
+    paymentIntent: string | null;
+    source?: string | null;
+    landing?: string | null;
+  },
 ): Promise<LicenseRecord> {
   const key = await deriveKey(secret, session.id);
   const existing = await readRecord(kv, key);
@@ -96,6 +105,8 @@ export async function issueKey(
     paymentIntent: session.paymentIntent,
     status: 'active',
     createdAt: new Date().toISOString(),
+    ...(session.source ? { source: session.source } : {}),
+    ...(session.landing ? { landing: session.landing } : {}),
     activations: [],
   };
   if (!existing) await writeRecord(kv, record);
@@ -111,6 +122,8 @@ type StripeSession = {
   paid: boolean;
   email: string | null;
   paymentIntent: string | null;
+  source?: string | null;
+  landing?: string | null;
 };
 type KeySessionResult =
   | { status: 400; body: { error: string } }

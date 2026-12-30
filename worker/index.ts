@@ -15,6 +15,7 @@ import {
   type Source,
 } from '../lib/download-metrics';
 import { dashboard, type DashboardData } from './dashboard';
+import { readRecord } from '../lib/license';
 import { publicStatsPage, type PublicStatsData } from './public-stats';
 export { DownloadMetrics };
 type Env = {
@@ -59,6 +60,34 @@ async function purchaseCount(kv?: KVNamespace): Promise<number | null> {
       cursor = page.list_complete ? undefined : page.cursor;
     } while (cursor);
     return n;
+  } catch {
+    return null;
+  }
+}
+/** Live sales, newest first, with no buyer details: date, source label, first page, status. */
+async function recentSales(kv?: KVNamespace): Promise<DashboardData['sales']> {
+  if (!kv) return null;
+  try {
+    // ponytail: two KV reads per sale on every dashboard load; cache or page past a few hundred sales.
+    const { keys } = await kv.list({ prefix: 'session:cs_live_' });
+    const rows = await Promise.all(
+      keys.map(async ({ name }) => {
+        const key = await kv.get(name);
+        const r = key ? await readRecord(kv, key) : null;
+        return r
+          ? {
+              date: r.createdAt,
+              source: r.source ?? null,
+              landing: r.landing ?? null,
+              status: r.status,
+            }
+          : null;
+      }),
+    );
+    return rows
+      .filter((r) => r !== null)
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, 50);
   } catch {
     return null;
   }
@@ -312,6 +341,7 @@ const worker = {
           github,
           purchases,
           countries,
+          sales: await recentSales(env.LICENSES),
           updated: new Date().toISOString(),
         };
         if (path === '/api/analytics')

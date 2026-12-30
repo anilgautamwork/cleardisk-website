@@ -1,5 +1,6 @@
 import { verifiedPurchase, type AdsPurchase } from './ads-purchase.ts';
-import { cleanAttribution } from './attribution.ts';
+import { arrivalFromMetadata, cleanAttribution } from './attribution.ts';
+import { classify, normalizePagePath } from './download-metrics.ts';
 export type CheckoutEnvironment = {
   STRIPE_SECRET_KEY?: string;
   STRIPE_PRICE_ID?: string;
@@ -96,6 +97,27 @@ export async function startCheckout(
     form.set(`metadata[${key}]`, value);
     form.set(`payment_intent_data[metadata][${key}]`, value);
   }
+  // Where this tab first arrived from, reduced to the same fixed labels the
+  // visit counter uses, so the owner dashboard can show a source per sale.
+  const arrival = (body as { arrival?: unknown } | null)?.arrival as
+    | { host?: unknown; source?: unknown; path?: unknown }
+    | null
+    | undefined;
+  if (arrival && typeof arrival === 'object') {
+    const host =
+      typeof arrival.host === 'string' &&
+      /^[a-z0-9.-]{1,100}$/i.test(arrival.host)
+        ? arrival.host.toLowerCase()
+        : '';
+    const label = classify(
+      typeof arrival.source === 'string' ? arrival.source : null,
+      host,
+    );
+    form.set('metadata[arrival_source]', label);
+    if (label === 'Other referral') form.set('metadata[arrival_host]', host);
+    const page = normalizePagePath(arrival.path);
+    if (page) form.set('metadata[arrival_page]', page);
+  }
   try {
     const response = await requestFetch(
       'https://api.stripe.com/v1/checkout/sessions',
@@ -155,6 +177,8 @@ export async function retrieveSession(
   email: string | null;
   paymentIntent: string | null;
   purchase: AdsPurchase | null;
+  source: string | null;
+  landing: string | null;
 } | null> {
   const key = secret(env.STRIPE_SECRET_KEY);
   const mode = keyMode(key);
@@ -181,6 +205,7 @@ export async function retrieveSession(
       return null;
     return {
       purchase: await verifiedPurchase(s as Record<string, unknown>),
+      ...arrivalFromMetadata(s.metadata),
       id: sessionId,
       paid: s.payment_status === 'paid',
       email: s.customer_details?.email ?? null,

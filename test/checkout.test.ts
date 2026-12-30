@@ -201,8 +201,59 @@ void test('retrieveSession returns null for another product and paid details for
   assert.deepEqual(session, {
     id: 'cs_test_example',
     purchase: null,
+    source: null,
+    landing: null,
     paid: true,
     email: 'buyer@example.com',
     paymentIntent: 'pi_1',
   });
+});
+void test('a sale carries its arrival source from checkout to the session lookup', async () => {
+  const start = (arrival: unknown) =>
+    new Request(origin + '/api/checkout', {
+      method: 'POST',
+      headers: { origin, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ arrival }),
+    });
+  let metadata: Record<string, string> = {};
+  const capture: typeof fetch = async (_, init) => {
+    const body = new URLSearchParams(init?.body as URLSearchParams);
+    metadata = Object.fromEntries(
+      [...body]
+        .filter(([k]) => k.startsWith('metadata['))
+        .map(([k, v]) => [k.slice(9, -1), v]),
+    );
+    return session({ livemode: false });
+  };
+  await startCheckout(
+    start({
+      host: 'www.google.com',
+      source: null,
+      path: '/mac-storage-full?x=1',
+    }),
+    env,
+    capture,
+  );
+  assert.equal(metadata.arrival_source, 'Google');
+  assert.equal(metadata.arrival_host, undefined);
+  assert.equal(metadata.arrival_page, '/mac-storage-full');
+  await startCheckout(
+    start({
+      host: 'News.Example.com',
+      source: 'evil<script>',
+      path: '/thanks',
+    }),
+    env,
+    capture,
+  );
+  assert.equal(metadata.arrival_source, 'Other referral');
+  assert.equal(metadata.arrival_host, 'news.example.com');
+  assert.equal(metadata.arrival_page, undefined);
+  const found = await retrieveSession('cs_test_example', env, async () =>
+    Response.json({ livemode: false, payment_status: 'paid', metadata }),
+  );
+  assert.equal(found?.source, 'Other referral · news.example.com');
+  assert.equal(found?.landing, null);
+  await startCheckout(start(null), env, capture);
+  assert.equal(metadata.arrival_source, undefined);
 });

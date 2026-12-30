@@ -6,6 +6,15 @@ export type DashboardData = Record<Kind, Series> & {
   purchases: number | null;
   /** Two-letter country codes per step; counting began 2026-09-26. */
   countries: Record<'visits' | 'downloads' | 'checkouts', Series>;
+  /** Live sales, newest first; source is null for sales before 2026-12-30. */
+  sales?:
+    | {
+        date: string;
+        source: string | null;
+        landing: string | null;
+        status: string;
+      }[]
+    | null;
   updated: string;
 };
 const escape = (value: unknown) =>
@@ -98,11 +107,20 @@ export function dashboard(data: DashboardData) {
     .reverse()
     .map((r) => `<tr>${r.map((v) => `<td>${escape(v)}</td>`).join('')}</tr>`)
     .join('');
+  const sales = data.sales
+    ? data.sales
+        .map(
+          (s) =>
+            `<tr><td>${escape(s.date.slice(0, 16).replace('T', ' '))}</td><td>${escape(s.source ?? 'Not recorded')}</td><td>${escape(s.landing ?? '—')}</td><td>${escape(s.status === 'active' ? 'Paid' : 'Refunded or disputed')}</td></tr>`,
+        )
+        .join('') || '<tr><td colspan="4">No sales yet.</td></tr>'
+    : '<tr><td colspan="4">License store unavailable.</td></tr>';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Owner dashboard — ClearDisk</title><style>
   *{box-sizing:border-box}body{margin:0;background:#f7f7fa;color:#202027;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1180px;margin:0 auto;padding:40px 24px}a{color:#6340b2}header{display:flex;justify-content:space-between;align-items:center;gap:20px}.eyebrow{font-size:12px;letter-spacing:.12em;color:#655b77;text-transform:uppercase}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:12px 0}h2{font-size:22px;letter-spacing:-.02em}p{color:#63616d}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:30px 0}.card,.panel{background:#fff;border:1px solid #e7e4ee;border-radius:18px;padding:22px}.card span{display:block;color:#3b3748;font-size:14px;font-weight:600}.card strong{display:block;font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1.3}.card small{display:block;color:#6b6574;font-size:12.5px}.card .rate{color:#5b36b0;font-weight:600;margin-top:6px}.card.buy{background:#5b36b0;border-color:#5b36b0}.card.buy span,.card.buy strong,.card.buy small{color:#fff}.panel{margin:20px 0}.panel svg{width:100%;height:auto}.axis{display:flex;justify-content:space-between;color:#6b6574;font-size:12px}.key{display:flex;gap:18px;font-size:13px;color:#4d4858}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;border-bottom:1px solid #eceaf0;padding:9px 4px}th:first-child,td:first-child{text-align:left}.empty{padding:18px;background:#f5f2fa;border-radius:12px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}summary{cursor:pointer;font-weight:600}.button{border:1px solid #dfd9ea;border-radius:99px;padding:8px 18px;text-decoration:none;font-size:14px}@media(max-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.cards{grid-template-columns:1fr 1fr}.columns{grid-template-columns:1fr}main{padding:24px 16px}.card{padding:16px}.card strong{font-size:30px}}
   </style></head><body><main><header><div><span class="eyebrow">ClearDisk · owner dashboard</span><h1>Visitors to buyers, last 30 days.</h1></div><a class="button" href="/analytics">Refresh</a></header><p>UTC days. Each step is counted on its own, so a buyer who never came through the website is only in Purchased.</p>
   <section class="cards" aria-label="Funnel totals, last 30 days">${cards}<div class="card buy"><span>Purchased</span><strong>${data.purchases === null ? '—' : data.purchases}</strong><small>Live licenses issued, all time</small><small>Refunds not subtracted</small><small class="rate">${data.purchases === null ? 'License store unavailable' : '&nbsp;'}</small></div></section>
   <section class="panel"><h2>Visitors and downloads started · per day</h2>${sum(visits) + sum(downloads) === 0 ? '<p class="empty">Nothing counted yet. The graph fills as people arrive. Zero is real data; no sample traffic is included.</p>' : ''}<div class="key"><span><i style="background:#b9a6e6"></i>Visitors</span><span><i style="background:#5b36b0"></i>Downloads started</span></div><svg viewBox="0 0 900 200" role="img" aria-label="Daily visitors and download starts; exact values are in the table below"><line x1="0" y1="181" x2="900" y2="181" stroke="#e6e1ee"/>${bars}</svg><div class="axis"><span>${escape(visits[0].day)}</span><span>Daily scale: 0–${maximum}</span><span>${escape(visits.at(-1)!.day)}</span></div></section>
+  <section class="panel"><h2>Recent sales</h2><table><thead><tr><th>Date (UTC)</th><th>Came from</th><th>First page</th><th>Status</th></tr></thead><tbody>${sales}</tbody></table><p>Source and first page are recorded for sales from 30 December 2026, and only when the buyer reached checkout in the same tab they arrived in.</p></section>
   <section class="panel"><h2>Every day</h2><table><thead><tr><th>Date (UTC)</th><th>Visitors</th><th>Download started</th><th>Downloaded</th><th>Checkout opened</th></tr></thead><tbody>${rows}</tbody></table></section>
   <div class="columns"><section class="panel"><h2>Where visitors came from</h2><table><thead><tr><th>Source</th><th>Visitors</th></tr></thead><tbody>${sources(visits)}</tbody></table></section><section class="panel"><h2>Where downloads came from</h2><table><thead><tr><th>Source</th><th>Started</th></tr></thead><tbody>${sources(downloads)}</tbody></table></section></div>
   ${data.pages ? `<section class="panel"><h2>Top pages (last 30 days)</h2><table><thead><tr><th>Page</th><th>Views</th></tr></thead><tbody>${sources(data.pages)}</tbody></table></section>` : ''}

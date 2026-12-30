@@ -67,7 +67,10 @@ export default function Privacy() {
           your IP address, filenames, raw referring URL or a unique visitor
           identifier, and does not set analytics cookies. Counts are not proof
           of installation or a count of unique people. GitHub separately reports
-          downloads from its releases.
+          downloads from its releases. If you buy, the source label and first
+          page of your visit, and for an unlisted referring site its domain
+          name, are kept in this browser tab and saved with your purchase
+          record.
         </p>
         <h2>Optional Google Analytics</h2>
         <p>

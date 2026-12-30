@@ -1,4 +1,5 @@
 import { recordOfflinePurchase } from './ads-purchase.ts';
+import { arrivalFromMetadata } from './attribution.ts';
 import { issueKey, revokeByPaymentIntent, type KVLike } from './license.ts';
 const enc = new TextEncoder();
 const hex = (buf: ArrayBuffer) =>
@@ -75,6 +76,7 @@ export async function handleStripeEvent(
       email,
       paymentIntent:
         typeof o.payment_intent === 'string' ? o.payment_intent : null,
+      ...arrivalFromMetadata(o.metadata),
     });
     if (record.email)
       await deps

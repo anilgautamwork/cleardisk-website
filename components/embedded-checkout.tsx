@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { adsConsent, CONSENT_EVENT } from '@/lib/ads-client';
 import { storedAttribution } from './click-attribution';
+import { storedArrival } from './visit-beacon';
 type EmbeddedCheckout = { mount(target: HTMLElement): void; destroy(): void };
 type StripeJs = (publishableKey: string) => {
   initEmbeddedCheckout(options: {
@@ -62,6 +63,7 @@ export function EmbeddedCheckoutCard({ label }: { label: string }) {
         body: JSON.stringify({
           attribution: storedAttribution(),
           adsConsent: adsConsent(),
+          arrival: storedArrival(),
         }),
       });
       const data = (await r.json()) as CheckoutResponse;
